@@ -1,0 +1,9 @@
+<!-- Zabbix 8 envía la hora de trazas, métricas y logs como época con decimales (1796933980.520060928):
+     sin esto ClickHouse rechaza cada inserción con «garbage after DateTime64». -->
+<clickhouse>
+  <profiles>
+    <default>
+      <date_time_input_format>best_effort</date_time_input_format>
+    </default>
+  </profiles>
+</clickhouse>

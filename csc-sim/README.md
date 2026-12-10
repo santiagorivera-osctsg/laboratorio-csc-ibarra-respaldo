@@ -116,6 +116,28 @@ Usa unos 3 núcleos. Para bajarlo, sube `INTERVALO_S` en `analitica.py`, o deten
 Créditos: videos de [intel-iot-devkit/sample-videos](https://github.com/intel-iot-devkit/sample-videos) (CC BY 4.0), escalados a
 640×360 y 10 cuadros por segundo. Modelo [YOLOX-s](https://github.com/Megvii-BaseDetection/YOLOX) (Apache 2.0).
 
+## Laboratorio · Etapa 5 (todos los módulos con datos)
+
+`csc-sim/etapa5.py` llena los módulos de Zabbix que el resto no usaba. Todo es ficticio y se recrea al arrancar `csc-sim`.
+
+| Módulo de Zabbix | Qué muestra | Pieza |
+|---|---|---|
+| **APM** (Trazas, Métricas, Logs) | 10 servicios: portal ciudadano → API → CAD → BD, VMS, LPR, ECU 911. Lentitud y errores siguen a las fallas activas | `apm` (OpenTelemetry) → `proxy-csc:4317` → **ClickHouse 26.8** |
+| Notificaciones y registro de acciones | Correos de alarmas, recuperaciones y escalamiento | **Mailpit** `http://localhost:8025` |
+| Usuarios y grupos | 6 usuarios ficticios: operadores, supervisión, Dirección (contraseña en `.env`, `ZBX_LAB_CLAVE_USUARIOS`) | — |
+| Acciones | Problemas (graves → supervisión, escala a Dirección a los 20 min sin reconocer; medias → operadores), servicio, descubrimiento, autorregistro e internas | — |
+| Autorregistro | 3 servidores reales (`agente-srv-*`) que se registran solos con la plantilla Linux | Agente Zabbix 2 |
+| Descubrimiento | Barrido de la red del CSC cada 10 min (ICMP y puertos) | proxy-csc |
+| Monitoreo web | Mosaico, bitácora, video HLS y buzón, cada minuto | host `WEB-LAB` |
+| Mantenimiento | Mensual del CAD, semanal de la red, uno en curso (PTZ rurales), uno terminado y uno programado | — |
+| Correlación, grupo de proxies, conector | 2 reglas (1 activa), grupo «Centrales CSC Ibarra», conector de eventos hacia `fallas` | — |
+| **Reporte estratégico** | Dashboard de 5 páginas: resumen ejecutivo, capacidad, operación, analítica, energía y seguridad | — |
+| Reportes programados | PDF diario y semanal (lunes 08:00) a Supervisión y Dirección | **zabbix-web-service** |
+
+Notas: la telemetría de Zabbix 8.0 exige ClickHouse 26.8.17.4 o posterior (con 25.x o 26.3 rechaza cada inserción). Solo los roles
+de tipo Administrador pueden gestionar reportes programados: por eso Supervisión y Dirección usan el rol «CSC · Supervisión y
+Dirección», limitado por los permisos de su grupo. La primera ejecución de un reporte nuevo queda para el día siguiente.
+
 ## Instalación
 
 ```bash

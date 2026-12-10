@@ -9,6 +9,7 @@ import sys
 
 import diagnostico
 import inventario as inv
+import etapa5
 import plantillas_lab
 import snmpred
 from plantillas import HISTORY, PLANTILLAS, SLA_TRIGGERS, TRENDS, VALUEMAPS
@@ -416,20 +417,41 @@ def gfields(gids, prefix="groupids"):
     return [{"type": 2, "name": f"{prefix}.{i}", "value": g} for i, g in enumerate(gids)]
 
 
-def create_dashboard(api, name, widgets, display_period=30):
-    for d in api.call("dashboard.get", {"filter": {"name": [name]}, "output": ["dashboardid"]}):
-        api.call("dashboard.delete", [d["dashboardid"]])
-    limpio = [{k: v for k, v in w.items() if k != "_alt"} for w in widgets]
-    params = {"name": name, "display_period": display_period, "auto_start": 0,
-              "pages": [{"widgets": limpio}]}
+def _sin_alt(widgets):
+    return [{k: v for k, v in w.items() if k != "_alt"} for w in widgets if w]
+
+
+def create_dashboard(api, name, widgets=None, display_period=30, paginas=None):
+    """paginas: [(nombre, widgets)] para un dashboard de varias páginas; si no, una sola página con `widgets`."""
+    paginas = paginas or [("", widgets)]
+    # público (solo lectura) para que los usuarios del CSC lo vean; se actualiza en su lugar porque los reportes
+    # programados lo referencian y Zabbix no deja borrarlo
+    params = {"name": name, "display_period": display_period, "auto_start": 0, "private": 0,
+              "pages": [dict({"widgets": _sin_alt(w)}, **({"name": n} if n else {})) for n, w in paginas]}
     try:
-        api.call("dashboard.create", params)
+        _crear_o_actualizar(api, params)
         log("dashboard creado:", name)
         return
     except ZabbixError as e:
         log(f"aviso: dashboard completo rechazado ({e}); probando widget por widget")
+    params["pages"] = [dict({"widgets": _widgets_validos(api, name, w)}, **({"name": n} if n else {})) for n, w in paginas]
+    if any(p["widgets"] for p in params["pages"]):
+        _crear_o_actualizar(api, params)
+        log(f"dashboard creado: {name} (con widgets omitidos)")
+
+
+def _crear_o_actualizar(api, params):
+    actual = api.call("dashboard.get", {"filter": {"name": [params["name"]]}, "output": ["dashboardid"]})
+    if actual:
+        api.call("dashboard.update", dict(params, dashboardid=actual[0]["dashboardid"]))
+    else:
+        api.call("dashboard.create", params)
+
+
+def _widgets_validos(api, name, widgets):
+    """Prueba cada widget (y sus variantes _alt) en un dashboard temporal y devuelve los que Zabbix acepta."""
     ok = []
-    for w in widgets:
+    for w in [w for w in widgets if w]:
         variantes = [w] + [dict(w, fields=f) for f in w.get("_alt", [])]
         for v in variantes:
             v = {k: val for k, val in v.items() if k != "_alt"}
@@ -443,10 +465,7 @@ def create_dashboard(api, name, widgets, display_period=30):
                 err = e
         else:
             log(f"  widget omitido '{w['name']}': {err}")
-    if ok:
-        params["pages"] = [{"widgets": ok}]
-        api.call("dashboard.create", params)
-        log(f"dashboard creado: {name} ({len(ok)}/{len(widgets)} widgets)")
+    return ok
 
 
 def build_dashboards(api, gcache, hid, mapid):
@@ -748,6 +767,8 @@ def provision(api, inicio=None, con_proxies=None, compresion=True):
         log("aviso: no se pudieron crear los dashboards:", e)
     if lab2:
         opcional("dashboard de analítica", build_dashboard_analitica, api)
+    if os.environ.get("ETAPA5", "0") == "1":
+        etapa5.crear(api, gcache, ensure_hostgroup, create_dashboard, widget, gfields, grafica, opcional)
     if compresion:
         compresion_timescaledb(api)
     opcional("host de la Mac", host_mac, api, gcache)

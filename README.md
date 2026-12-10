@@ -8,6 +8,7 @@ video de muestra con conteo de personas y vehículos, y registro de fallas en un
 | Zabbix | http://localhost:8080 |
 | Mosaico con las 5 cámaras de video | http://localhost:8090 |
 | Bitácora local · Fallas técnicas | http://localhost:8091 |
+| Buzón de correo de Zabbix (Mailpit) | http://localhost:8025 |
 
 ## Arranque
 

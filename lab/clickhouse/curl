@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Sustituto mínimo de curl para los scripts de esquema de Zabbix (clickhouse.sh): envía el SQL de la entrada estándar
+# con clickhouse-client e imita la salida que el script espera (cuerpo, salto de línea y código HTTP).
+if [ "${1:-}" = "--version" ]; then echo "curl (sustituto con clickhouse-client)"; exit 0; fi
+if salida=$(clickhouse-client --host clickhouse --user "$CLICKHOUSE_USER" --password "$CLICKHOUSE_PASSWORD" --multiquery 2>&1); then
+  printf '%s\n200' "$salida"
+else
+  printf '%s\n500' "$salida"
+fi

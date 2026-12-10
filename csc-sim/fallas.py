@@ -33,6 +33,7 @@ SEVERIDAD_MIN = 4        # 4 = alta, 5 = desastre
 MAX_CUERPO = 8192
 MAX_TEXTO = 1000
 MAX_LISTA = 500
+MAX_CONECTOR = 5 * 1024 * 1024
 SEVERIDADES = {4: "Alta", 5: "Crítica"}
 
 NODO = {h: c for c in inv.CAMARAS for h in (c["id"], c["sw"], c["ont_host"])}
@@ -222,11 +223,15 @@ def crear_servidor(reg, estado, puerto=PUERTO):
             self.wfile.write(cuerpo)
 
         def do_GET(self):
+            if self.path == "/conector":
+                return self.responder(200, dict(conector))
             if self.path != "/fallas":
                 return self.responder(404, {"error": "Ruta no encontrada."})
             self.responder(200, {"conectado": time.time() - estado["ok"] < 60, "fallas": reg.listar()})
 
         def do_POST(self):
+            if self.path == "/conector":
+                return self.recibir_conector()
             m = re.fullmatch(r"/fallas/(FT-\d{5,12})/(gestion|nota)", self.path)
             if not m:
                 return self.responder(404, {"error": "Ruta no encontrada."})
@@ -246,9 +251,20 @@ def crear_servidor(reg, estado, puerto=PUERTO):
             gestion = m[2] == "gestion"
             self.responder(*reg.anotar(m[1], por, "Falla tomada en gestión" if gestion else "Nota: " + nota, gestion))
 
+        def recibir_conector(self):
+            """Conector de Zabbix (un evento JSON por línea): solo se cuentan, como ejemplo de integración."""
+            n = int(self.headers.get("Content-Length", 0) or 0)
+            if not 0 < n <= MAX_CONECTOR:
+                return self.responder(413, {"error": "Contenido vacío o demasiado largo."})
+            lineas = [x for x in self.rfile.read(n).splitlines() if x.strip()]
+            conector["eventos"] += len(lineas)
+            conector["ultimo"] = iso(time.time())
+            self.responder(200, {"recibidos": len(lineas)})
+
         def log_message(self, *a):
             pass
 
+    conector = {"eventos": 0, "ultimo": None}
     return ThreadingHTTPServer(("", puerto), Manejador)
 
 

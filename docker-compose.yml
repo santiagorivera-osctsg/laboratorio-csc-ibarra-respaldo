@@ -29,6 +29,9 @@ x-server-env: &server-env
   ZBX_TRENDCACHESIZE: 64M
   ZBX_VALUECACHESIZE: 256M
   ZBX_STARTDBSYNCERS: 8
+  ZBX_STARTREPORTWRITERS: "1"                          # reportes programados en PDF
+  ZBX_STARTCONNECTORS: "1"                             # conectores: eventos hacia el servicio de fallas
+  ZBX_WEBSERVICEURL: http://zabbix-web-service:10053/report
 
 x-camara: &camara               # cámara IP "real": publica un flujo H.264 de prueba en MediaMTX
   image: bluenviron/mediamtx:latest-ffmpeg
@@ -52,6 +55,7 @@ x-proxy-env: &proxy-env
   ZBX_PROXYCONFIGFREQUENCY: "10"
   ZBX_STARTTRAPPERS: "5"
   ZBX_CACHESIZE: 64M
+  ZBX_STARTAPMCOLLECTOR: "1"                           # recibe trazas, métricas y logs OpenTelemetry (puerto 4317)
 
 services:
   postgres:
@@ -136,6 +140,9 @@ services:
       ZBX_PORT: "10051"
       LAB_PROXIES: "1"
       SNMP_AGENTE: "1"                       # agente SNMP emulado: puertos UDP 16101-16122
+      ETAPA5: "1"                            # módulos con datos simulados (etapa5.py)
+      CLICKHOUSE_CLAVE: ${CLICKHOUSE_CLAVE:-}
+      ZBX_LAB_CLAVE_USUARIOS: ${ZBX_LAB_CLAVE_USUARIOS:-}
       RTSP_API: http://mediamtx:9997
       HISTORICO_AUTO: "1"
       MAC_AGENT_HOST: ${MAC_AGENT_HOST:-Mac-Santiago}
@@ -226,6 +233,104 @@ services:
     depends_on: [mediamtx, proxy-csc]
     restart: unless-stopped
 
+  # ---------------- Etapa 5 · todos los módulos con datos simulados
+  clickhouse:             # base de trazas, métricas y logs del módulo APM (Zabbix 8 la exige)
+    image: clickhouse/clickhouse-server:26.8      # la telemetría de Zabbix 8.0 exige ClickHouse 26.8.17.4 o posterior
+    environment:
+      CLICKHOUSE_DB: zabbix
+      CLICKHOUSE_USER: zabbix
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_CLAVE:?falta CLICKHOUSE_CLAVE en .env}
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: "0"
+    ulimits:
+      nofile: { soft: 262144, hard: 262144 }
+    volumes:
+      - clickhouse-datos:/var/lib/clickhouse
+      - ./lab/clickhouse/zabbix-apm.xml:/etc/clickhouse-server/users.d/zabbix-apm.xml:ro
+    networks: [core]
+    restart: unless-stopped
+
+  clickhouse-esquema:     # se ejecuta una vez al arrancar y termina
+    image: clickhouse/clickhouse-server:26.8      # la telemetría de Zabbix 8.0 exige ClickHouse 26.8.17.4 o posterior
+    entrypoint: ["/esquema-bin/crear-esquema.sh"]
+    environment:
+      CLICKHOUSE_DB: zabbix
+      CLICKHOUSE_USER: zabbix
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_CLAVE:?falta CLICKHOUSE_CLAVE en .env}
+    volumes:
+      - ./lab/clickhouse/esquema:/esquema:ro
+      - ./lab/clickhouse/curl:/esquema-bin/curl:ro
+      - ./lab/clickhouse/crear-esquema.sh:/esquema-bin/crear-esquema.sh:ro
+    networks: [core]
+    depends_on: [clickhouse]
+    restart: "no"
+
+  apm:                    # tráfico simulado de las aplicaciones (CAD, portal, VMS, LPR, ECU 911) → módulo APM
+    build:
+      context: ./csc-sim
+      dockerfile: Dockerfile.apm
+    environment:
+      OTLP_DESTINO: proxy-csc:4317
+      ZBX_URL: http://zabbix-web:8080/api_jsonrpc.php
+      ZBX_USER: ${ZBX_USER:-Admin}
+      ZBX_PASSWORD: ${ZBX_PASSWORD:-zabbix}
+      TZ: America/Guayaquil
+    networks: [core, lan-csc]
+    depends_on: [proxy-csc, zabbix-web]
+    restart: unless-stopped
+
+  mailpit:                # buzón local: aquí llegan los correos de Zabbix · http://localhost:8025
+    image: axllent/mailpit:latest
+    environment:
+      MP_MAX_MESSAGES: "5000"
+    ports:
+      - "127.0.0.1:8025:8025"
+    networks: [core]
+    restart: unless-stopped
+
+  agente-srv-ops-01:      # servidor que se autorregistra en Zabbix (métricas reales del contenedor)
+    image: zabbix/zabbix-agent2:alpine-8.0-latest
+    hostname: srv-ops-01
+    environment:
+      ZBX_HOSTNAME: SRV-OPS-01
+      ZBX_SERVER_HOST: proxy-csc
+      ZBX_METADATA: csc-ibarra-servidor consola de operaciones
+      ZBX_PASSIVE_ALLOW: "false"
+    networks: [lan-csc]
+    depends_on: [proxy-csc]
+    restart: unless-stopped
+
+  agente-srv-ops-02:      # servidor que se autorregistra en Zabbix (métricas reales del contenedor)
+    image: zabbix/zabbix-agent2:alpine-8.0-latest
+    hostname: srv-ops-02
+    environment:
+      ZBX_HOSTNAME: SRV-OPS-02
+      ZBX_SERVER_HOST: proxy-csc
+      ZBX_METADATA: csc-ibarra-servidor consola de operaciones
+      ZBX_PASSIVE_ALLOW: "false"
+    networks: [lan-csc]
+    depends_on: [proxy-csc]
+    restart: unless-stopped
+
+  agente-srv-reportes-01:      # servidor que se autorregistra en Zabbix (métricas reales del contenedor)
+    image: zabbix/zabbix-agent2:alpine-8.0-latest
+    hostname: srv-reportes-01
+    environment:
+      ZBX_HOSTNAME: SRV-REPORTES-01
+      ZBX_SERVER_HOST: proxy-csc
+      ZBX_METADATA: csc-ibarra-servidor reportes
+      ZBX_PASSIVE_ALLOW: "false"
+    networks: [lan-csc]
+    depends_on: [proxy-csc]
+    restart: unless-stopped
+
+  zabbix-web-service:     # genera los PDF de los reportes programados
+    image: zabbix/zabbix-web-service:alpine-8.0-latest
+    environment:
+      ZBX_ALLOWEDIP: zabbix-server-a,zabbix-server-b
+    cap_add: [SYS_ADMIN]
+    networks: [core]
+    restart: unless-stopped
+
 networks:
   core:
   lan-csc:
@@ -233,6 +338,7 @@ networks:
   lan-car:
 
 volumes:
+  clickhouse-datos:
   fallas-datos:
   pgdata-ts:
   pgdata:        # base anterior (sin TimescaleDB); se conserva por si quieres volver

@@ -16,7 +16,8 @@ Repo GitHub privado `santiagorivera-osctsg/laboratorio-csc-ibarra` (rama `main`)
 | Mosaico de las 5 cámaras con recuadros | `lab/mosaico/` (servicio `mosaico`) | 127.0.0.1:8090 |
 | Analítica (personas, bicicletas, vehículos) | `csc-sim/analitica.py` (servicio `analitica`) | interno 8098 |
 
-Etapas: 1 plataforma HA, 2 SNMP emulado + video RTSP, 3 alarmas a la bitácora, 4 analítica de video.
+Etapas: 1 plataforma HA, 2 SNMP emulado + video RTSP, 3 alarmas a la bitácora, 4 analítica de video, 5 todos los módulos
+de Zabbix con datos (APM con ClickHouse, correo, usuarios, acciones, descubrimiento, web, mantenimientos, reportes PDF).
 
 ## Reglas que no se negocian
 
@@ -41,6 +42,10 @@ Etapas: 1 plataforma HA, 2 SNMP emulado + video RTSP, 3 alarmas a la bitácora, 
   arrancar `csc-sim`. Una plantilla SNMP necesita la interfaz SNMP antes de enlazarse; Zabbix 8 no tiene
   `hostinterface.create` (usar `host.massadd`).
 - Respaldo de archivos y base (`pg_dump`) en `respaldos/<fecha>-antes-…` antes de cada etapa o cambio grande.
+
+- **Etapa 5:** ClickHouse debe ser 26.8.17.4 o posterior (lo exige la telemetría de Zabbix 8.0). Reportes programados: en la API
+  `status` 0 es activo; solo un rol tipo Administrador puede gestionarlos. El dashboard estratégico se actualiza en su lugar
+  porque los reportes lo referencian. Los usuarios ficticios usan `ZBX_LAB_CLAVE_USUARIOS` de `.env`: no mostrarla.
 
 ## Pruebas
 
