@@ -29,6 +29,10 @@ lab/reporte-pdf.sh         # reporte ejecutivo en PDF con marca OSC y QR de veri
 lab/modo.sh liviano        # apaga video, analítica y APM para ahorrar recursos (lab/modo.sh completo para volver)
 ```
 
+## Nube
+
+Guía de despliegue con HTTPS, claves propias y respaldo diario: [docs/despliegue-nube.md](docs/despliegue-nube.md) (`lab/nube/instalar.sh`).
+
 ## Carpetas
 
 | Carpeta | Contenido |

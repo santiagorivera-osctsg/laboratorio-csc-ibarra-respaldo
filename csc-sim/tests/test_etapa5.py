@@ -98,3 +98,18 @@ class Historia(unittest.TestCase):
         dia = T0 - T0 % 86400 + 15 * 3600 + 5 * 3600      # 15:00 en Ecuador
         madrugada = T0 - T0 % 86400 + 3 * 3600 + 5 * 3600  # 03:00
         self.assertGreater(h.actividad(dia), h.actividad(madrugada))
+
+
+class Correo(unittest.TestCase):
+    def test_mailpit_por_defecto_y_smtp_real_con_variables(self):
+        api = ApiFalsa({"mediatype": [{"mediatypeid": "1"}]})
+        with mock.patch.dict(os.environ, {"SMTP_SERVIDOR": "", "SMTP_USUARIO": ""}):
+            etapa5.correo(api)
+        d = [p for m, p in api.llamadas if m == "mediatype.update"][-1]
+        self.assertEqual((d["smtp_server"], d["smtp_port"], d["smtp_authentication"]), ("mailpit", 1025, 0))
+        with mock.patch.dict(os.environ, {"SMTP_SERVIDOR": "smtp.ejemplo.ec", "SMTP_PUERTO": "587", "SMTP_SEGURIDAD": "starttls",
+                                          "SMTP_USUARIO": "avisos", "SMTP_CLAVE": "x", "SMTP_REMITENTE": "zabbix@ejemplo.ec"}):
+            etapa5.correo(api)
+        d = [p for m, p in api.llamadas if m == "mediatype.update"][-1]
+        self.assertEqual((d["smtp_server"], d["smtp_port"], d["smtp_security"], d["smtp_authentication"], d["username"]),
+                         ("smtp.ejemplo.ec", 587, 1, 1, "avisos"))

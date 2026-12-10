@@ -8,7 +8,7 @@
 x-db: &db
   DB_SERVER_HOST: postgres
   POSTGRES_USER: zabbix
-  POSTGRES_PASSWORD: zabbix_pwd
+  POSTGRES_PASSWORD: ${POSTGRES_CLAVE:-zabbix_pwd}
   POSTGRES_DB: zabbix
 
 x-server: &server
@@ -62,7 +62,7 @@ services:
     image: timescale/timescaledb:latest-pg16
     environment:
       POSTGRES_USER: zabbix
-      POSTGRES_PASSWORD: zabbix_pwd
+      POSTGRES_PASSWORD: ${POSTGRES_CLAVE:-zabbix_pwd}
       POSTGRES_DB: zabbix
     volumes:
       - pgdata-ts:/var/lib/postgresql/data

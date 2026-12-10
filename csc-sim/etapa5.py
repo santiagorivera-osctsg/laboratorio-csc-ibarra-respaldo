@@ -84,9 +84,17 @@ def apm(api):
 
 # ------------------------------------------------------------------ correo, usuarios y grupos
 def correo(api):
+    """Por defecto el buzón local Mailpit. En la nube, SMTP_SERVIDOR y compañía apuntan a un servidor de correo real."""
     m = _uno(api, "mediatype.get", {"name": ["Email"]}, ["mediatypeid"])
-    api.call("mediatype.update", {"mediatypeid": m["mediatypeid"], "status": 0, "smtp_server": "mailpit", "smtp_port": 1025,
-                                  "smtp_helo": DOMINIO, "smtp_email": f"zabbix@{DOMINIO}", "smtp_security": 0, "smtp_authentication": 0})
+    e = os.environ.get
+    datos = {"mediatypeid": m["mediatypeid"], "status": 0, "smtp_server": e("SMTP_SERVIDOR") or "mailpit",
+             "smtp_port": int(e("SMTP_PUERTO") or 1025), "smtp_helo": e("SMTP_HELO") or DOMINIO,
+             "smtp_email": e("SMTP_REMITENTE") or f"zabbix@{DOMINIO}",
+             "smtp_security": {"": 0, "starttls": 1, "ssl": 2}.get((e("SMTP_SEGURIDAD") or "").lower(), 0),
+             "smtp_authentication": 0}
+    if e("SMTP_USUARIO"):
+        datos.update(smtp_authentication=1, username=e("SMTP_USUARIO"), passwd=e("SMTP_CLAVE", ""))
+    api.call("mediatype.update", datos)
     return m["mediatypeid"]
 
 

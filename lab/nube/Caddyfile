@@ -1,0 +1,58 @@
+# Entrada HTTPS del laboratorio en la nube. Caddy obtiene y renueva los certificados solo (Let's Encrypt).
+# Para DOMINIO=*.localhost usa su propia autoridad local (pruebas en el equipo).
+{
+	email {$ACME_EMAIL}
+}
+
+(acceso) {
+	basic_auth {
+		{$ACCESO_USUARIO} {$ACCESO_HASH}
+	}
+}
+
+(cabeceras) {
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+}
+
+# Zabbix tiene su propio inicio de sesión
+zabbix.{$DOMINIO} {
+	import cabeceras
+	reverse_proxy zabbix-web:8080
+}
+
+# La bitácora local no pide contraseña: la protege el acceso de Caddy
+bitacora.{$DOMINIO} {
+	import cabeceras
+	import acceso
+	reverse_proxy bitacora:80 {
+		header_up Host localhost
+	}
+}
+
+# El mosaico va protegido; la verificación de documentos (/v/…) queda pública para que el QR funcione
+mosaico.{$DOMINIO} {
+	import cabeceras
+	handle /v/* {
+		reverse_proxy mosaico:80 {
+			header_up Host localhost
+		}
+	}
+	handle {
+		import acceso
+		reverse_proxy mosaico:80 {
+			header_up Host localhost
+		}
+	}
+}
+
+# Buzón del laboratorio (solo si no se configuró un servidor de correo real)
+correo.{$DOMINIO} {
+	import cabeceras
+	import acceso
+	reverse_proxy mailpit:8025
+}

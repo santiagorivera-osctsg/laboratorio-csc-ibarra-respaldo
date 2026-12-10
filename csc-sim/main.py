@@ -11,7 +11,7 @@ import time
 import historico
 import provision
 import simulate
-from zbx import API
+from zbx import API, ZabbixError
 
 
 def log(*a):
@@ -31,7 +31,29 @@ def tiene_historia(api):
     return bool(tr)
 
 
+def asegurar_clave_admin(log=print):
+    """Instalación nueva: Zabbix arranca con Admin/zabbix. Si ZBX_PASSWORD es otra y la inicial todavía sirve,
+    se cambia a ZBX_PASSWORD (así ninguna instalación queda con la contraseña de fábrica)."""
+    nueva = os.environ.get("ZBX_PASSWORD", "zabbix")
+    inicial = os.environ.get("ZBX_CLAVE_INICIAL", "zabbix")
+    if nueva == inicial:
+        return False
+    url, usuario = os.environ.get("ZBX_URL"), os.environ.get("ZBX_USER", "Admin")
+    try:
+        API(url, usuario, nueva).wait_ready(log=log)
+        return False                                  # ya tiene la contraseña definitiva
+    except ZabbixError:
+        pass
+    api = API(url, usuario, inicial)
+    api.wait_ready(log=log)                           # si tampoco sirve la inicial, falla con un error claro
+    uid = api.call("user.get", {"filter": {"username": [usuario]}, "output": ["userid"]})[0]["userid"]
+    api.call("user.update", {"userid": uid, "current_passwd": inicial, "passwd": nueva})
+    log(f"contraseña inicial de {usuario} reemplazada por la de ZBX_PASSWORD")
+    return True
+
+
 def main():
+    asegurar_clave_admin(log)
     api = API(os.environ.get("ZBX_URL"), os.environ.get("ZBX_USER", "Admin"), os.environ.get("ZBX_PASSWORD", "zabbix"))
     for intento in range(1, 6):
         try:

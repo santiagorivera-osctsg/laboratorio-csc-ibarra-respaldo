@@ -1,0 +1,40 @@
+# Despliegue en una máquina en la nube: se usa junto al compose del laboratorio.
+#   docker compose -f docker-compose.yml -f docker-compose.nube.yml up -d --build
+# Lo prepara lab/nube/instalar.sh. Guía completa: docs/despliegue-nube.md
+services:
+  caddy:                  # única entrada desde Internet: HTTPS en 443 (y 80 para obtener el certificado)
+    image: caddy:2-alpine
+    environment:
+      DOMINIO: ${DOMINIO:?falta DOMINIO en .env}
+      ACME_EMAIL: ${ACME_EMAIL:?falta ACME_EMAIL en .env}
+      ACCESO_USUARIO: ${ACCESO_USUARIO:?falta ACCESO_USUARIO en .env}
+      ACCESO_HASH: ${ACCESO_HASH:?falta ACCESO_HASH en .env}
+    ports:
+      - "${PUERTO_HTTP:-80}:80"
+      - "${PUERTO_HTTPS:-443}:443"
+    volumes:
+      - ./lab/nube/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-datos:/data
+      - caddy-config:/config
+    networks: [core, lan-csc]
+    depends_on: [zabbix-web, bitacora, mosaico, mailpit]
+    restart: unless-stopped
+
+  csc-sim:
+    environment:
+      VERIFICACION_URL: https://mosaico.${DOMINIO}/v/      # el QR de los PDF apunta a la dirección pública
+      SMTP_SERVIDOR: ${SMTP_SERVIDOR:-}
+      SMTP_PUERTO: ${SMTP_PUERTO:-}
+      SMTP_SEGURIDAD: ${SMTP_SEGURIDAD:-}
+      SMTP_USUARIO: ${SMTP_USUARIO:-}
+      SMTP_CLAVE: ${SMTP_CLAVE:-}
+      SMTP_REMITENTE: ${SMTP_REMITENTE:-}
+      SMTP_HELO: ${SMTP_HELO:-}
+
+  verificacion:
+    environment:
+      VERIFICACION_URL: https://mosaico.${DOMINIO}/v/
+
+volumes:
+  caddy-datos:
+  caddy-config:

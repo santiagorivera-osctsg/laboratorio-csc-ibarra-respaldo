@@ -15,3 +15,6 @@ dist/
 # videos de muestra y modelo: se bajan con lab/descargar-analitica.sh
 lab/analitica/videos/
 lab/analitica/modelo/
+
+# plantillas de datos: la versión completada con datos reales es sensible
+entregables/*.xlsx

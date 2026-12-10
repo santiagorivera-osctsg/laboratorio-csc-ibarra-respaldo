@@ -52,6 +52,8 @@ de Zabbix con datos (APM con ClickHouse, correo, usuarios, acciones, descubrimie
   Zabbix en `lab/marca/` (archivo montado: si se edita con `sed -i`, reiniciar `zabbix-web`). Las demos de fibra y anillo
   bajan el SLA simulado. La analítica histórica no pasa de 7 días por la compresión de TimescaleDB.
 
+- **Nube:** `docker-compose.nube.yml` + `lab/nube/` (Caddy HTTPS, acceso básico en bitácora/mosaico/correo, `/v/` público), `lab/respaldo.sh` y `lab/restaurar.sh`, guía en `docs/despliegue-nube.md`. `POSTGRES_CLAVE` solo vale al crear la base. Con `ZBX_PASSWORD` distinta de la de fábrica, el simulador cambia la clave inicial de Admin.
+
 ## Pruebas
 
 ```bash
