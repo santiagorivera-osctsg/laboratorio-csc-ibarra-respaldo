@@ -11,3 +11,7 @@ __pycache__/
 node_modules/
 dist/
 .DS_Store
+
+# videos de muestra y modelo: se bajan con lab/descargar-analitica.sh
+lab/analitica/videos/
+lab/analitica/modelo/

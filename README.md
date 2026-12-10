@@ -1,7 +1,7 @@
 # Laboratorio CSC Ibarra
 
 Simulación del Centro de Seguridad Ciudadana de Ibarra sobre Zabbix 8.0: 145 cámaras con datos ficticios, red GPON e IP/MPLS,
-video de prueba y registro de fallas en una copia local de la bitácora.
+video de muestra con conteo de personas y vehículos, y registro de fallas en una copia local de la bitácora.
 
 | Servicio | Dirección |
 |---|---|
@@ -13,6 +13,7 @@ video de prueba y registro de fallas en una copia local de la bitácora.
 
 ```bash
 cp .env.example .env          # y escribir la contraseña de Admin de Zabbix (en una instalación nueva es «zabbix»)
+lab/descargar-analitica.sh    # videos de muestra y modelo de detección (51 MB)
 docker compose up -d --build
 docker compose logs -f csc-sim
 ```
@@ -31,6 +32,7 @@ En una instalación nueva, el primer arranque carga 60 días de historia sintét
 
 ```bash
 docker run --rm -v "$PWD/csc-sim:/app" -w /app zabbix-csc-sim python -m unittest discover -s tests
+docker run --rm -v "$PWD/csc-sim:/app" zabbix-analitica python -m unittest tests/test_analitica.py
 ```
 
 Solo para uso local: la base usa una clave de laboratorio y el video (puertos 8554 y 8888) no pide contraseña.

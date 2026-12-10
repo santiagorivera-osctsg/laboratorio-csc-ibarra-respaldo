@@ -60,7 +60,7 @@ lab/corte-anillo.sh CAR 5     # lo mismo con Caranqui (E02+E03)
 Zabbix descubre solo las interfaces (IF-MIB) y las **ONT de cada OLT** (LLD), y diagnostica la causa de cada caída:
 **LOS** (corte de fibra), **dying gasp** (nodo sin energía) o **LOF** (señal degradada). Nuevo escenario: `falla_energia_nodo` con objetivo `SWN-U046`.
 
-**Video RTSP real.** MediaMTX con 5 cámaras que transmiten imagen de prueba (CAM-U046, U101, U071, U078, U058):
+**Video RTSP real.** MediaMTX con 5 cámaras que transmiten video de muestra (CAM-U046, U101, U071, U078, U058):
 
 ```bash
 lab/camara-real.sh                  # estado de los 5 flujos
@@ -90,6 +90,31 @@ y la cierran solas cuando Zabbix confirma la recuperación.
 - Si el servicio estuvo detenido, no registra las alarmas que se abrieron y cerraron mientras tanto.
 
 Prueba: `lab/camara-real.sh off CAM-U101` → en ~1 min aparece la falla → `lab/camara-real.sh on CAM-U101` → se cierra en ~1 min.
+
+## Laboratorio · Etapa 4 (analítica de video)
+
+Cuatro cámaras (CAM-U046, U101, U071, U078) transmiten video de muestra en bucle y el servicio `analitica` cuenta **personas,
+bicicletas y vehículos**. CAM-U058 conserva la imagen de prueba. Todo se procesa en el equipo, en CPU: no identifica
+personas, no lee placas ni guarda imágenes.
+
+```bash
+lab/descargar-analitica.sh      # una sola vez: 4 videos y el modelo, 51 MB (no están en git)
+docker compose up -d --build
+```
+
+| Dónde | Qué se ve |
+|---|---|
+| Mosaico `http://localhost:8090` | Recuadros y conteos. El video va ~3 s detrás para que cada recuadro caiga sobre su imagen |
+| Zabbix → «CSC Ibarra · Analítica de video» | Máximo simultáneo de cada clase, cada 30 s |
+
+Alertas: **posible aglomeración** (dos envíos seguidos con `{$PERSONAS.MAX}` personas o más; por defecto 5) y **analítica
+detenida** (3 min sin datos). Los videos de muestra llegan a 3 personas: para la demo, crea en el host CAM-U101 la macro
+`{$PERSONAS.MAX}` = 1. Se borra al reiniciar `csc-sim`. Son de severidad media o menor, así que no pasan a la bitácora.
+
+Usa unos 3 núcleos. Para bajarlo, sube `INTERVALO_S` en `analitica.py`, o detenlo: `docker compose stop analitica`.
+
+Créditos: videos de [intel-iot-devkit/sample-videos](https://github.com/intel-iot-devkit/sample-videos) (CC BY 4.0), escalados a
+640×360 y 10 cuadros por segundo. Modelo [YOLOX-s](https://github.com/Megvii-BaseDetection/YOLOX) (Apache 2.0).
 
 ## Instalación
 

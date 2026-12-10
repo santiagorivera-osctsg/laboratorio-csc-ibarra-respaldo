@@ -15,7 +15,7 @@ from plantillas import HISTORY, PLANTILLAS, SLA_TRIGGERS, TRENDS, VALUEMAPS
 from zbx import API, ZabbixError
 
 MAPA = "CSC Ibarra · Topología de red"
-DASH = ["CSC Ibarra · Centro de operaciones", "CSC Ibarra · Cámaras", "CSC Ibarra · SLA e histórico"]
+DASH = ["CSC Ibarra · Centro de operaciones", "CSC Ibarra · Cámaras", "CSC Ibarra · SLA e histórico", "CSC Ibarra · Analítica de video"]
 SLA_NOMBRES = ["SLA global CSC Ibarra (periodo)", "SLA global CSC Ibarra (mensual)", "SLA por servicio (mensual)"]
 ORIGEN = {"tag": "origen", "value": "csc-sim"}
 TPL_GROUP = "Templates/CSC Simulación"
@@ -135,6 +135,8 @@ def tpl_ids_for(h, tids):
             out.append(tids["snmp_ont"])
     if "rtsp" in tids and h["host"] in plantillas_lab.CAMARAS_REALES:
         out.append(tids["rtsp"])
+        if h["host"] in plantillas_lab.CAMARAS_IA:
+            out.append(tids["analitica"])
     return out
 
 
@@ -555,6 +557,30 @@ def build_slas(api, inicio):
     return out, excl
 
 
+def grafica(nombre, x, y, w, h, series, desde="now-60d"):
+    """series: [(nombre visible del host, item, color)]"""
+    f = [{"type": 1, "name": "time_period.from", "value": desde}, {"type": 1, "name": "time_period.to", "value": "now"}]
+    alt = [{"type": 1, "name": "time_from", "value": desde}, {"type": 1, "name": "time_to", "value": "now"}]
+    for i, (host, item, color) in enumerate(series):
+        for lst in (f, alt):
+            lst += [{"type": 1, "name": f"ds.{i}.hosts.0", "value": host},
+                    {"type": 1, "name": f"ds.{i}.items.0", "value": item},
+                    {"type": 1, "name": f"ds.{i}.color", "value": color}]
+    wd = widget("svggraph", nombre, x, y, w, h, f)
+    wd["_alt"] = [alt]
+    return wd
+
+
+def build_dashboard_analitica(api):
+    colores = ["1E88E5", "FB8C00", "43A047", "8E24AA"]
+    clases = [("Personas", "Analítica · Personas*"), ("Vehículos", "Analítica · Vehículos*"), ("Bicicletas", "Analítica · Bicicletas*"),
+              ("Cuadros analizados por segundo", "Analítica · Cuadros*")]
+    create_dashboard(api, DASH[3], [
+        grafica(f"{titulo} · última hora", 36 * (i % 2), 8 * (i // 2), 36, 8,
+                [(f"{c}*", item, color) for c, color in zip(plantillas_lab.CAMARAS_IA, colores)], "now-1h")
+        for i, (titulo, item) in enumerate(clases)])
+
+
 def build_sla_dashboard(api, hid, slas, servicios):
     raiz = servicios.get(inv.SERVICIO_RAIZ)
 
@@ -568,26 +594,14 @@ def build_sla_dashboard(api, hid, slas, servicios):
         wd["_alt"] = [alt]
         return wd
 
-    def graf(nombre, x, y, w, h, series):
-        f = [{"type": 1, "name": "time_period.from", "value": "now-60d"}, {"type": 1, "name": "time_period.to", "value": "now"}]
-        alt = [{"type": 1, "name": "time_from", "value": "now-60d"}, {"type": 1, "name": "time_to", "value": "now"}]
-        for i, (host, item, color) in enumerate(series):
-            for lst in (f, alt):
-                lst += [{"type": 1, "name": f"ds.{i}.hosts.0", "value": host},
-                        {"type": 1, "name": f"ds.{i}.items.0", "value": item},
-                        {"type": 1, "name": f"ds.{i}.color", "value": color}]
-        wd = widget("svggraph", nombre, x, y, w, h, f)
-        wd["_alt"] = [alt]
-        return wd
-
     w = [
         sla_w("SLA global · últimos 60 días (meta 99.97 %)", 0, 0, 36, 5, slas[SLA_NOMBRES[0]], raiz, 1),
         sla_w("SLA global por mes", 36, 0, 36, 5, slas[SLA_NOMBRES[1]], raiz, 3),
         sla_w("SLA por servicio · mes actual", 0, 5, 72, 9, slas[SLA_NOMBRES[2]], None, 1),
-        graf("Disponibilidad de cámaras · 60 días", 0, 14, 36, 8, [("CSC Ibarra · Indicadores generales", "Disponibilidad de cámaras", "1E88E5")]),
-        graf("Video recibido en el CSC · 60 días", 36, 14, 36, 8, [("CSC Ibarra · Indicadores generales", "Video total recibido en el CSC", "43A047")]),
-        graf("Tráfico del anillo IP/MPLS · 60 días", 0, 22, 36, 8, [("Enlace E01*", "Tráfico entrante", "FB8C00"), ("Enlace E02*", "Tráfico entrante", "8E24AA"), ("Enlace E03*", "Tráfico entrante", "00ACC1")]),
-        graf("Tiempo de respuesta del CAD · 60 días", 36, 22, 36, 8, [("Sistema de despacho*", "Tiempo de respuesta", "E53935")]),
+        grafica("Disponibilidad de cámaras · 60 días", 0, 14, 36, 8, [("CSC Ibarra · Indicadores generales", "Disponibilidad de cámaras", "1E88E5")]),
+        grafica("Video recibido en el CSC · 60 días", 36, 14, 36, 8, [("CSC Ibarra · Indicadores generales", "Video total recibido en el CSC", "43A047")]),
+        grafica("Tráfico del anillo IP/MPLS · 60 días", 0, 22, 36, 8, [("Enlace E01*", "Tráfico entrante", "FB8C00"), ("Enlace E02*", "Tráfico entrante", "8E24AA"), ("Enlace E03*", "Tráfico entrante", "00ACC1")]),
+        grafica("Tiempo de respuesta del CAD · 60 días", 36, 22, 36, 8, [("Sistema de despacho*", "Tiempo de respuesta", "E53935")]),
     ]
     create_dashboard(api, DASH[2], w)
 
@@ -719,6 +733,11 @@ def provision(api, inicio=None, con_proxies=None, compresion=True):
         build_dashboards(api, gcache, hid, mapid)
     except ZabbixError as e:
         log("aviso: no se pudieron crear los dashboards:", e)
+    if lab2:
+        try:
+            build_dashboard_analitica(api)
+        except ZabbixError as e:
+            log("aviso: dashboard de analítica:", e)
     if compresion:
         compresion_timescaledb(api)
     try:

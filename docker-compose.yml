@@ -35,6 +35,8 @@ x-camara: &camara               # cámara IP "real": publica un flujo H.264 de p
   entrypoint: ["ffmpeg"]
   networks: [lan-csc]
   depends_on: [mediamtx]
+  volumes:
+    - ./lab/analitica/videos:/videos:ro      # se bajan con lab/descargar-analitica.sh
   restart: unless-stopped
 
 x-proxy: &proxy
@@ -170,16 +172,16 @@ services:
 
   cam-u046:
     <<: *camara
-    command: ["-hide_banner", "-loglevel", "error", "-re", "-f", "lavfi", "-i", "testsrc2=size=640x360:rate=10", "-c:v", "libx264", "-preset", "ultrafast", "-tune", "zerolatency", "-g", "20", "-b:v", "500k", "-pix_fmt", "yuv420p", "-f", "rtsp", "-rtsp_transport", "tcp", "rtsp://mediamtx:8554/CAM-U046"]
+    command: ["-hide_banner", "-loglevel", "error", "-re", "-stream_loop", "-1", "-i", "/videos/person-bicycle-car-detection.mp4", "-an", "-vf", "scale=640:360,fps=10", "-c:v", "libx264", "-preset", "veryfast", "-tune", "zerolatency", "-g", "20", "-b:v", "700k", "-pix_fmt", "yuv420p", "-f", "rtsp", "-rtsp_transport", "tcp", "rtsp://mediamtx:8554/CAM-U046"]
   cam-u101:
     <<: *camara
-    command: ["-hide_banner", "-loglevel", "error", "-re", "-f", "lavfi", "-i", "smptehdbars=size=640x360:rate=10", "-c:v", "libx264", "-preset", "ultrafast", "-tune", "zerolatency", "-g", "20", "-b:v", "500k", "-pix_fmt", "yuv420p", "-f", "rtsp", "-rtsp_transport", "tcp", "rtsp://mediamtx:8554/CAM-U101"]
+    command: ["-hide_banner", "-loglevel", "error", "-re", "-stream_loop", "-1", "-i", "/videos/people-detection.mp4", "-an", "-vf", "scale=640:360,fps=10", "-c:v", "libx264", "-preset", "veryfast", "-tune", "zerolatency", "-g", "20", "-b:v", "700k", "-pix_fmt", "yuv420p", "-f", "rtsp", "-rtsp_transport", "tcp", "rtsp://mediamtx:8554/CAM-U101"]
   cam-u071:
     <<: *camara
-    command: ["-hide_banner", "-loglevel", "error", "-re", "-f", "lavfi", "-i", "testsrc=size=640x360:rate=10", "-c:v", "libx264", "-preset", "ultrafast", "-tune", "zerolatency", "-g", "20", "-b:v", "500k", "-pix_fmt", "yuv420p", "-f", "rtsp", "-rtsp_transport", "tcp", "rtsp://mediamtx:8554/CAM-U071"]
+    command: ["-hide_banner", "-loglevel", "error", "-re", "-stream_loop", "-1", "-i", "/videos/one-by-one-person-detection.mp4", "-an", "-vf", "scale=640:360,fps=10", "-c:v", "libx264", "-preset", "veryfast", "-tune", "zerolatency", "-g", "20", "-b:v", "700k", "-pix_fmt", "yuv420p", "-f", "rtsp", "-rtsp_transport", "tcp", "rtsp://mediamtx:8554/CAM-U071"]
   cam-u078:
     <<: *camara
-    command: ["-hide_banner", "-loglevel", "error", "-re", "-f", "lavfi", "-i", "rgbtestsrc=size=640x360:rate=10", "-c:v", "libx264", "-preset", "ultrafast", "-tune", "zerolatency", "-g", "20", "-b:v", "500k", "-pix_fmt", "yuv420p", "-f", "rtsp", "-rtsp_transport", "tcp", "rtsp://mediamtx:8554/CAM-U078"]
+    command: ["-hide_banner", "-loglevel", "error", "-re", "-stream_loop", "-1", "-i", "/videos/car-detection.mp4", "-an", "-vf", "scale=640:360,fps=10", "-c:v", "libx264", "-preset", "veryfast", "-tune", "zerolatency", "-g", "20", "-b:v", "700k", "-pix_fmt", "yuv420p", "-f", "rtsp", "-rtsp_transport", "tcp", "rtsp://mediamtx:8554/CAM-U078"]
   cam-u058:
     <<: *camara
     command: ["-hide_banner", "-loglevel", "error", "-re", "-f", "lavfi", "-i", "yuvtestsrc=size=640x360:rate=10", "-c:v", "libx264", "-preset", "ultrafast", "-tune", "zerolatency", "-g", "20", "-b:v", "500k", "-pix_fmt", "yuv420p", "-f", "rtsp", "-rtsp_transport", "tcp", "rtsp://mediamtx:8554/CAM-U058"]
@@ -207,6 +209,21 @@ services:
       - "127.0.0.1:8091:80"      # solo esta Mac
     networks: [core]
     depends_on: [fallas]
+    restart: unless-stopped
+
+  # ---------------- Etapa 4 · analítica de video: personas, bicicletas y vehículos (sin rostros ni placas)
+  analitica:
+    build:
+      context: ./csc-sim
+      dockerfile: Dockerfile.analitica
+    environment:
+      ZBX_SERVER: proxy-csc
+      RTSP_URL: rtsp://mediamtx:8554
+      TZ: America/Guayaquil
+    volumes:
+      - ./lab/analitica/modelo:/modelo:ro
+    networks: [lan-csc]
+    depends_on: [mediamtx, proxy-csc]
     restart: unless-stopped
 
 networks:

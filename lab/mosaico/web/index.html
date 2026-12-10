@@ -10,7 +10,7 @@
 <body>
 <header>
   <img src="osc-logo.png" alt="OSC Top Solutions Group" class="logo">
-  <div class="titulo"><h1>Mosaico de cámaras</h1><p>CSC Ibarra · laboratorio con imagen de prueba</p></div>
+  <div class="titulo"><h1>Mosaico de cámaras</h1><p>CSC Ibarra · laboratorio con video de muestra</p></div>
   <time id="reloj"></time>
 </header>
 <main id="mosaico" aria-label="Cámaras en vivo">
@@ -19,17 +19,20 @@
     <p class="cifra"><span id="vivas">–</span><small> de <span id="total"></span> en vivo</small></p>
     <p id="detalle">Consultando el servidor de video…</p>
     <p id="aviso" role="status" aria-atomic="true" class="solo-lector"></p>
+    <label class="opcion"><input type="checkbox" id="recuadros" checked> Mostrar recuadros de detección</label>
     <a id="zabbix" class="boton" target="_blank" rel="noopener">Ver las 145 cámaras en Zabbix</a>
+    <p class="credito">Videos de muestra de <a href="https://github.com/intel-iot-devkit/sample-videos" target="_blank" rel="noopener">Intel</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>, adaptados. No son imágenes de Ibarra.</p>
   </section>
 </main>
 <template id="tpl">
   <article class="camara" data-estado="cargando">
     <div class="imagen">
       <video muted playsinline></video>
+      <canvas aria-hidden="true"></canvas>
       <div class="mensaje"><strong></strong><span></span></div>
     </div>
     <footer>
-      <div><h2></h2><p class="zona"></p></div>
+      <div><h2></h2><p class="zona"></p><p class="conteo"></p></div>
       <span class="estado"></span>
       <button type="button" class="boton">Ampliar</button>
     </footer>

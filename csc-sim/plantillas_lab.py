@@ -9,6 +9,7 @@ TPL_RTSP = "CSC Flujo RTSP REAL"
 NOMBRES = [TPL_SNMP, TPL_ONT, TPL_RTSP]
 
 CAMARAS_REALES = ["CAM-U046", "CAM-U101", "CAM-U071", "CAM-U078", "CAM-U058"]
+CAMARAS_IA = CAMARAS_REALES[:4]        # con video en movimiento y analítica; CAM-U058 conserva la imagen de prueba
 RTSP_API = os.environ.get("RTSP_API", "http://mediamtx:9997")
 
 MAPAS = {

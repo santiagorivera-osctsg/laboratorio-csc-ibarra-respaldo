@@ -42,6 +42,17 @@ def nodata(key, minutos=5):
 
 
 PLANTILLAS = {
+    "analitica": T("Analitica de video", "CSC · Analítica de video (personas y vehículos)", [
+        ("csc.ia.estado", "Analítica · Recibe video", U, "", "analítica", SINO),
+        ("csc.ia.personas", "Analítica · Personas (máximo simultáneo)", U, "", "analítica", None),
+        ("csc.ia.bicicletas", "Analítica · Bicicletas (máximo simultáneo)", U, "", "analítica", None),
+        ("csc.ia.vehiculos", "Analítica · Vehículos (máximo simultáneo)", U, "", "analítica", None),
+        ("csc.ia.fps", "Analítica · Cuadros analizados por segundo", F, "", "analítica", None),
+    ], [
+        ("Posible aglomeración en {HOST.NAME} ({$PERSONAS.MAX} personas o más)", "min(/@T/csc.ia.personas,#2)>={$PERSONAS.MAX}", 2, "analítica"),
+        ("Analítica de video detenida en {HOST.NAME}", "nodata(/@T/csc.ia.estado,3m)=1", 3, "analítica"),
+    ], {"{$PERSONAS.MAX}": "5"}),
+
     "camara": T("Camara IP", "CSC · Cámara IP + ONT (simulada)", [
         ("csc.cam.online", "Estado de conexión", U, "", "conectividad", EST),
         ("csc.cam.latency", "Latencia ICMP", F, "ms", "conectividad", None),

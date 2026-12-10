@@ -1,7 +1,11 @@
+import { iniciarDetecciones } from "./detecciones.js";
+
 const CAMARAS = ["CAM-U046", "CAM-U101", "CAM-U071", "CAM-U078", "CAM-U058"].map((id) => ({ id, zona: "Urbano Centro" }));
 const CONSULTA_MS = 3000;
 const CONGELADA_MS = 10000;      // sin avance de imagen: se reconecta
 const REINTENTO_MS = 2000;
+const RETRASO_S = 3;             // margen para que las detecciones lleguen antes que su imagen
+const ATRASO_MAX_S = 8;          // el navegador pausa el video con la página oculta: al volver se salta a la imagen en vivo
 const $ = (id) => document.getElementById(id);
 
 // hls.js viene incluido en MediaMTX: el mosaico funciona sin Internet
@@ -23,6 +27,8 @@ class Camara {
     this.video.setAttribute("aria-label", `Video en vivo de ${id}`);
     this.el.querySelector("h2").textContent = id;
     this.el.querySelector(".zona").textContent = zona;
+    this.canvas = this.el.querySelector("canvas");
+    this.conteo = this.el.querySelector(".conteo");
     this.boton = this.el.querySelector("button");
     this.boton.setAttribute("aria-label", `Ampliar ${id}`);
     this.boton.onclick = () => ampliar(this.el.classList.contains("ampliada") ? null : this);
@@ -48,7 +54,7 @@ class Camara {
   conectar(Hls) {
     this.mostrar("cargando", "Conectando", "Esperando la imagen");
     this.avance = Date.now();
-    const hls = new Hls({ maxLiveSyncPlaybackRate: 1.5 });
+    const hls = new Hls({ maxLiveSyncPlaybackRate: 1.5, lowLatencyMode: false, liveSyncDuration: RETRASO_S, liveMaxLatencyDuration: ATRASO_MAX_S + RETRASO_S });
     this.hls = hls;
     hls.on(Hls.Events.ERROR, (_, e) => {
       if (!e.fatal || this.hls !== hls) return;
@@ -59,6 +65,13 @@ class Camara {
     hls.on(Hls.Events.MANIFEST_PARSED, () => this.video.play().catch(() => {}));
     hls.loadSource(`/video/${this.id}/index.m3u8`);
     hls.attachMedia(this.video);
+  }
+
+  ponerAlDia() {
+    const vivo = this.hls?.liveSyncPosition;
+    if (document.hidden || !vivo) return;
+    if (vivo - this.video.currentTime > ATRASO_MAX_S) this.video.currentTime = vivo;
+    if (this.video.paused) this.video.play().catch(() => {});
   }
 
   desconectar() {
@@ -75,6 +88,7 @@ class Camara {
     }
     if (this.hls && !document.hidden && Date.now() - this.avance > CONGELADA_MS) this.desconectar();
     if (!this.hls && Date.now() >= (this.pausaHasta ?? 0)) this.conectar(Hls);
+    else this.ponerAlDia();
   }
 
   sinServidor() {
@@ -138,7 +152,11 @@ function reloj() {
   $("reloj").textContent = new Date().toLocaleTimeString("es-EC", { hour12: false });
 }
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") ampliar(null); });
-document.addEventListener("visibilitychange", () => camaras.forEach((c) => { c.avance = Date.now(); }));
+document.addEventListener("visibilitychange", () => camaras.forEach((c) => {
+  c.avance = Date.now();
+  c.ponerAlDia();
+}));
+iniciarDetecciones(camaras, $("recuadros"));
 reloj();
 setInterval(reloj, 1000);
 consultar();
