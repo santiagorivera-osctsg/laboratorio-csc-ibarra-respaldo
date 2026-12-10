@@ -76,6 +76,27 @@ class Ciclo(unittest.TestCase):
         f, = self.ciclo(14)
         self.assertEqual((f["equipo"], f["titulo"], len(f["alarmas"])), ("FDT-003", "Posible corte de fibra", 2))
 
+    def test_gabinete_que_llega_despues_absorbe_las_fallas_de_sus_camaras(self):
+        cam = next(c for c in fallas.inv.CAMARAS if c["fdt"] == "FDT-003")
+        self.z.alarma("10", cam["id"], "Cámara sin conexión")
+        self.ciclo(14)
+        self.z.alarma("11", "FDT-003", "Posible corte de fibra", T0 + 30)
+        f, = self.ciclo(45)
+        self.assertEqual((f["equipo"], f["inicio"], len(f["alarmas"])), ("FDT-003", fallas.iso(T0), 2))
+        self.assertTrue(any("Se une FT-00001" in t["e"] for t in f["traza"]))
+
+    def test_alarma_cerrada_a_mano_no_reabre_su_falla(self):
+        self.z.alarma("10", "CAM-U046", "Caída")
+        self.ciclo(15)
+        self.z.eventos["10"]["r_eventid"] = "c10"            # cierre manual: el trigger sigue en problema
+        self.z.eventos["c10"] = {"eventid": "c10", "r_eventid": "0", "clock": str(T0 + 20)}
+        for t in (25, 30, 35):
+            self.ciclo(t)
+        self.assertEqual([f["estado"] for f in self.r.listar()], ["Cerrada"])
+
+    def test_hora_con_zona(self):
+        self.assertRegex(fallas.iso(T0), r"[+-]\d\d:\d\d$")
+
     def test_ont_de_un_nodo_se_agrupa_con_su_camara(self):
         self.z.alarma("10", "CAM-U017", "Cámara sin conexión")
         self.z.alarma("11", "OLT-001", "CAM-U017: nodo sin energía (dying gasp) en pon1/10")
@@ -153,6 +174,11 @@ class Http(unittest.TestCase):
         self.assertEqual(self.pedir("/fallas/FT-00099/nota", {"por": "A", "nota": "x"})[0], 404)
         self.assertEqual(self.pedir("/fallas/FT-00001/gestion", {"por": "A"}, "text/plain")[0], 415)
         self.assertEqual(self.pedir("/fallas/FT-00001/nota", {"por": "A", "nota": "x" * 9000})[0], 413)
+        anidado = Request(f"http://127.0.0.1:{self.s.server_port}/fallas/FT-00001/nota", b"[" * 5000, {"Content-Type": "application/json"})
+        with self.assertRaises(HTTPError) as e:
+            urlopen(anidado)
+        e.exception.close()
+        self.assertEqual(e.exception.code, 400)
 
 
 if __name__ == "__main__":

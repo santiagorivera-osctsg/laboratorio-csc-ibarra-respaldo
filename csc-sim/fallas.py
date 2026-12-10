@@ -11,6 +11,7 @@ HTTP (puerto 8099): GET /fallas · POST /fallas/<id>/gestion {"por"} · POST /fa
 """
 import json
 import os
+import traceback
 import re
 import sqlite3
 import threading
@@ -19,7 +20,9 @@ from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import inventario as inv
-from zbx import API
+import requests
+
+from zbx import API, ZabbixError
 
 PUERTO = 8099
 CONSULTA_S = 5
@@ -44,7 +47,12 @@ def camara_de(alarma):
 
 
 def iso(clock):
-    return datetime.fromtimestamp(int(clock)).strftime("%Y-%m-%dT%H:%M:%S")
+    """Hora con zona (−05:00): el navegador puede estar en otra zona horaria."""
+    return datetime.fromtimestamp(int(clock)).astimezone().isoformat(timespec="seconds")
+
+
+def por_hora(traza):
+    return sorted(traza, key=lambda x: x["t"])
 
 
 def log(*a):
@@ -58,6 +66,9 @@ class Registro:
         self.lock = threading.RLock()
         self.db = sqlite3.connect(ruta, check_same_thread=False)
         self.db.execute("CREATE TABLE IF NOT EXISTS fallas (n INTEGER PRIMARY KEY AUTOINCREMENT, abierta INTEGER NOT NULL, datos TEXT NOT NULL)")
+        # toda alarma registrada alguna vez: una alarma cerrada a mano en Zabbix sigue activa y no debe reabrir su falla
+        self.db.execute("CREATE TABLE IF NOT EXISTS alarmas (eventid TEXT PRIMARY KEY)")
+        self.db.execute("INSERT OR IGNORE INTO alarmas SELECT json_extract(a.value, '$.eventid') FROM fallas, json_each(fallas.datos, '$.alarmas') a")
         self.db.commit()
 
     def _leer(self, donde="", args=()):
@@ -85,20 +96,35 @@ class Registro:
         item = {"eventid": alarma["eventid"], "nombre": alarma["nombre"], "inicio": iso(alarma["clock"]), "fin": None}
         traza = {"t": iso(alarma["clock"]), "e": "Alarma: " + alarma["nombre"], "por": "Zabbix"}
         with self.lock:
+            with self.db:
+                if not self.db.execute("INSERT OR IGNORE INTO alarmas VALUES (?)", (alarma["eventid"],)).rowcount:
+                    return None
             abiertas = self.abiertas()
-            if any(a["eventid"] == alarma["eventid"] for f in abiertas for a in f["alarmas"]):
-                return None
             por_equipo = {f["equipo"]: f for f in abiertas}
             f = por_equipo.get(clave) or (por_equipo.get(cam["fdt"]) if cam else None)
             if f:
                 return self._guardar({**f, "severidad": max(f["severidad"], alarma["severidad"]),
-                                      "alarmas": [*f["alarmas"], item], "traza": sorted([*f["traza"], traza], key=lambda x: x["t"])})
+                                      "alarmas": [*f["alarmas"], item], "traza": por_hora([*f["traza"], traza])})
             nueva = {"equipo": clave, "nombre": clave if cam else alarma["equipo"], "zona": cam["zona"] if cam else "",
                      "titulo": alarma["nombre"], "severidad": alarma["severidad"], "inicio": item["inicio"],
                      "estado": "Abierta", "cierre": None, "alarmas": [item], "traza": [traza]}
+            if alarma["host"] in inv.FDTS:
+                nueva = self._absorber(nueva, [f for f in abiertas if CAMARAS.get(f["equipo"], {}).get("fdt") == alarma["host"]])
             with self.db:
                 n = self.db.execute("INSERT INTO fallas (abierta, datos) VALUES (1, ?)", (json.dumps(nueva, ensure_ascii=False),)).lastrowid
             return {"id": f"FT-{n:05d}", **nueva}
+
+    def _absorber(self, nueva, previas):
+        """Une a la falla del gabinete las fallas de sus cámaras que se abrieron antes que ella."""
+        for f in previas:
+            with self.db:
+                self.db.execute("DELETE FROM fallas WHERE n = ?", (int(f["id"][3:]),))
+            nota = {"t": nueva["inicio"], "e": f"Se une {f['id']} ({f['nombre']}): misma causa", "por": "Sistema"}
+            nueva = {**nueva, "inicio": min(nueva["inicio"], f["inicio"]), "estado": "En gestión" if f["estado"] == "En gestión" else nueva["estado"],
+                     "severidad": max(nueva["severidad"], f["severidad"]), "alarmas": [*nueva["alarmas"], *f["alarmas"]],
+                     "traza": por_hora([*nueva["traza"], *f["traza"], nota])}
+            log(f"{f['id']} unida a la falla del gabinete")
+        return nueva
 
     def resolver(self, fines):
         """fines: {eventid: (clock, motivo)}. Cierra la falla cuando no le quedan alarmas activas."""
@@ -109,7 +135,7 @@ class Registro:
                 if not nuevas:
                     continue
                 alarmas = [{**a, "fin": iso(fines[a["eventid"]][0])} if a in nuevas else a for a in f["alarmas"]]
-                traza = f["traza"] + [{"t": iso(fines[a["eventid"]][0]), "e": f"{fines[a['eventid']][1]}: {a['nombre']}", "por": "Zabbix"} for a in nuevas]
+                traza = por_hora(f["traza"] + [{"t": iso(fines[a["eventid"]][0]), "e": f"{fines[a['eventid']][1]}: {a['nombre']}", "por": "Zabbix"} for a in nuevas])
                 f = {**f, "alarmas": alarmas, "traza": traza}
                 if all(a["fin"] for a in alarmas):
                     cierre = max(a["fin"] for a in alarmas)
@@ -212,7 +238,7 @@ def crear_servidor(reg, estado, puerto=PUERTO):
                 if not 0 < n <= MAX_CUERPO:
                     return self.responder(413, {"error": "Contenido vacío o demasiado largo."})
                 d = json.loads(self.rfile.read(n))
-            except ValueError:
+            except (ValueError, RecursionError):
                 return self.responder(400, {"error": "JSON inválido."})
             por, nota = (texto(d.get("por")), texto(d.get("nota"))) if isinstance(d, dict) else ("", "")
             if not por or (m[2] == "nota" and not nota):
@@ -238,9 +264,17 @@ def main():
                 api = nueva
             vistas = ciclo(api, reg, vistas)
             estado["ok"] = time.time()
-        except Exception as e:          # Zabbix reiniciando o sesión vencida: se vuelve a entrar
+        except (ZabbixError, requests.RequestException, RuntimeError) as e:   # Zabbix reiniciando o sesión vencida
             log(f"no se pudo consultar Zabbix: {e}")
+            if api:
+                try:
+                    api.call("user.logout", [])
+                except (ZabbixError, requests.RequestException):
+                    pass                  # la sesión ya no existe: no hay nada que cerrar
             api = None
+            time.sleep(10)
+        except Exception:                 # error propio: se registra completo y se reintenta sin perder la sesión
+            log("error inesperado:\n" + traceback.format_exc())
             time.sleep(10)
         time.sleep(CONSULTA_S)
 

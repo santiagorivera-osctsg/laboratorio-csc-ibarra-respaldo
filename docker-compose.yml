@@ -72,7 +72,7 @@ services:
       ZBX_HANODENAME: zbx-nodo-a
       ZBX_NODEADDRESS: zabbix-server-a:10051
     ports:
-      - "10051:10051"
+      - "127.0.0.1:10051:10051"      # solo esta Mac (el agente de la Mac usa 127.0.0.1)
     healthcheck:
       test: ["CMD-SHELL", "pgrep -x zabbix_server > /dev/null"]
       interval: 10s
@@ -87,7 +87,7 @@ services:
       ZBX_HANODENAME: zbx-nodo-b
       ZBX_NODEADDRESS: zabbix-server-b:10051
     ports:
-      - "10052:10051"
+      - "127.0.0.1:10052:10051"
     depends_on:
       zabbix-server-a:
         condition: service_healthy          # el nodo A crea el esquema; el B arranca después
@@ -99,7 +99,7 @@ services:
       ZBX_SERVER_HOST: ""                # vacío: la web busca en la base el nodo activo del clúster HA
       PHP_TZ: America/Guayaquil
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"        # solo esta Mac
     networks: [core]
     depends_on: [zabbix-server-a]
     restart: unless-stopped
@@ -154,8 +154,8 @@ services:
     volumes:
       - ./lab/mediamtx.yml:/mediamtx.yml:ro
     ports:
-      - "8554:8554"      # RTSP: rtsp://localhost:8554/CAM-U046 (VLC, tu plataforma de IA)
-      - "8888:8888"      # HLS en el navegador: http://localhost:8888/CAM-U046/
+      - "127.0.0.1:8554:8554"      # RTSP: rtsp://localhost:8554/CAM-U046 (VLC, tu plataforma de IA)
+      - "127.0.0.1:8888:8888"      # HLS en el navegador: http://localhost:8888/CAM-U046/
     networks: [lan-csc]
     restart: unless-stopped
 

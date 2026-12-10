@@ -14,15 +14,18 @@ webrtc: no
 srt: no
 
 authInternalUsers:
-  - user: any
+  - user: any                 # ver el video: abierto (los puertos solo escuchan en esta Mac)
     pass:
     ips: []
     permissions:
-      - action: publish
       - action: read
       - action: playback
+  - user: any                 # publicar y consultar la API: solo los contenedores del laboratorio
+    pass:
+    ips: ["192.168.0.0/16", "172.16.0.0/12", "10.0.0.0/8"]
+    permissions:
+      - action: publish
       - action: api
-      - action: metrics
 
 pathDefaults:
   useAbsoluteTimestamp: yes     # hora enviada por la cámara: alinea los recuadros de la analítica con el video

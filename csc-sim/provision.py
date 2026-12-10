@@ -703,18 +703,31 @@ def reset(api):
 
 
 # ------------------------------------------------------------------ main
+def opcional(nombre, paso, *args):
+    """Un paso que no debe detener el aprovisionamiento si esta versión de Zabbix lo rechaza."""
+    try:
+        return paso(*args)
+    except ZabbixError as e:
+        log(f"aviso: {nombre}:", e)
+
+
+def plantillas_etapa2(api, tgid, tids):
+    """Plantillas SNMP, RTSP y analítica (etapas 2 y 4). Devuelve si quedaron disponibles."""
+    if os.environ.get("SNMP_AGENTE", "0") != "1":
+        return False
+    creadas = opcional("plantillas SNMP/RTSP", plantillas_lab.crear, api, tgid, log)
+    if creadas is None:
+        return False
+    tids.update(creadas)
+    return True
+
+
 def provision(api, inicio=None, con_proxies=None, compresion=True):
     if con_proxies is None:
         con_proxies = os.environ.get("LAB_PROXIES", "0") == "1"
     tgid = ensure_templategroup(api, TPL_GROUP)
     tids = {k: ensure_template(api, spec, tgid) for k, spec in PLANTILLAS.items()}
-    lab2 = os.environ.get("SNMP_AGENTE", "0") == "1"
-    if lab2:
-        try:
-            tids.update(plantillas_lab.crear(api, tgid, log))
-        except ZabbixError as e:
-            log("aviso: plantillas SNMP/RTSP:", e)
-            lab2 = False
+    lab2 = plantillas_etapa2(api, tgid, tids)
     gcache, hid, creados = {}, {}, 0
     lista = inv.hosts()
     for i, h in enumerate(lista, 1):
@@ -734,20 +747,11 @@ def provision(api, inicio=None, con_proxies=None, compresion=True):
     except ZabbixError as e:
         log("aviso: no se pudieron crear los dashboards:", e)
     if lab2:
-        try:
-            build_dashboard_analitica(api)
-        except ZabbixError as e:
-            log("aviso: dashboard de analítica:", e)
+        opcional("dashboard de analítica", build_dashboard_analitica, api)
     if compresion:
         compresion_timescaledb(api)
-    try:
-        host_mac(api, gcache)
-    except ZabbixError as e:
-        log("aviso: host de la Mac:", e)
-    try:
-        scripts_red(api, gcache)
-    except ZabbixError as e:
-        log("aviso: ping y traceroute simulados:", e)
+    opcional("host de la Mac", host_mac, api, gcache)
+    opcional("ping y traceroute simulados", scripts_red, api, gcache)
     if con_proxies:
         asignar_proxies(api, hid)
     try:

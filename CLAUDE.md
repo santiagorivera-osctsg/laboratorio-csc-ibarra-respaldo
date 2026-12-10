@@ -1,0 +1,62 @@
+# Laboratorio CSC Ibarra (Zabbix)
+
+Laboratorio local de demo del Centro de Seguridad Ciudadana de Ibarra: 145 cámaras ficticias sobre Zabbix 8.0, red GPON e
+IP/MPLS simulada, video de muestra con analítica y registro de fallas en una copia local de la bitácora. Solo corre en esta Mac.
+Repo GitHub privado `santiagorivera-osctsg/laboratorio-csc-ibarra` (rama `main`). Detalle de uso en `README.md` y `csc-sim/README.md`.
+
+## Arquitectura
+
+| Pieza | Dónde | Puerto |
+|---|---|---|
+| Zabbix (web, servidores HA a/b, 3 proxies, TimescaleDB) | imágenes oficiales 8.0 | 127.0.0.1:8080 (web), :10051/:10052 |
+| Simulador, agente SNMP, aprovisionamiento, ping/traceroute | `csc-sim/` (servicio `csc-sim`) | interno |
+| Registro de fallas (alarmas graves → bitácora) | `csc-sim/fallas.py` (servicio `fallas`, volumen `fallas-datos`) | interno 8099 |
+| Bitácora local, menú «Fallas técnicas» | `bitacora/` (servicio `bitacora`) | 127.0.0.1:8091 |
+| Video RTSP/HLS y 5 cámaras ffmpeg | `lab/mediamtx.yml`, servicios `mediamtx`, `cam-*` | 127.0.0.1:8554, :8888 |
+| Mosaico de las 5 cámaras con recuadros | `lab/mosaico/` (servicio `mosaico`) | 127.0.0.1:8090 |
+| Analítica (personas, bicicletas, vehículos) | `csc-sim/analitica.py` (servicio `analitica`) | interno 8098 |
+
+Etapas: 1 plataforma HA, 2 SNMP emulado + video RTSP, 3 alarmas a la bitácora, 4 analítica de video.
+
+## Reglas que no se negocian
+
+- **Las etapas 1 y 2 llegaron como zips** de otra conversación del usuario y no traían los cambios hechos aquí. Si llega otro
+  zip: extraerlo aparte, compararlo y fusionarlo a tres bandas (`git merge-file`). **Nunca `unzip -o` encima.**
+- **Secretos fuera de git:** `.env` (contraseña de Admin de Zabbix) y `respaldos/` (copias de la base y de `.env`).
+  Los videos y el modelo tampoco se suben: se bajan con `lab/descargar-analitica.sh`, que verifica la huella SHA-256.
+- **`bitacora/` es una copia aislada** de `~/bitacora-cesc-ibarra` (desde el commit `7519087`): sin remoto, sin Supabase
+  (`Dockerfile.lab` borra los `.env` y compila con `build:web`). Nunca conectarla al repo ni a la base en línea.
+  Su historial git quedó en `respaldos/bitacora-laboratorio.git`.
+- **Las fallas técnicas no van a la Matriz de incidencias:** el catálogo oficial (554 categorías) no tiene categorías técnicas.
+  Solo se registra la causa raíz (`skipDependent`), agrupada por nodo y por gabinete FDT; se cierran solas cuando Zabbix
+  confirma la recuperación, nunca a mano. CSC-KPI no se registra.
+- **Analítica sin datos personales:** no reconoce rostros, no lee placas ni guarda imágenes. Los videos son de Intel
+  (CC BY 4.0) y no son de Ibarra: mantener el crédito visible en el mosaico y en el README.
+- **Sincronía de los recuadros:** MediaMTX usa `useAbsoluteTimestamp` (hora enviada por la cámara), la analítica decodifica
+  con un hilo (`CAP_PROP_N_THREADS=1`) y el mosaico reproduce ~3 s detrás del vivo. Cambiar cualquiera de los tres desalinea
+  los recuadros: medirlo comparando cuadros por RTSP y por HLS antes de dar por bueno un cambio.
+- **No editar `escenarios.json` sin restaurarlo:** es la configuración de fallas del usuario. Para una prueba, copiarlo antes
+  y dejarlo idéntico al terminar.
+- **Plantillas de Zabbix:** se crean desde el código (`plantillas.py`, `plantillas_lab.py`) y `provision.py` las enlaza al
+  arrancar `csc-sim`. Una plantilla SNMP necesita la interfaz SNMP antes de enlazarse; Zabbix 8 no tiene
+  `hostinterface.create` (usar `host.massadd`).
+- Respaldo de archivos y base (`pg_dump`) en `respaldos/<fecha>-antes-…` antes de cada etapa o cambio grande.
+
+## Pruebas
+
+```bash
+docker run --rm -v "$PWD/csc-sim:/app" -w /app zabbix-csc-sim python -m unittest discover -s tests
+docker run --rm -v "$PWD/csc-sim:/app" zabbix-analitica python -m unittest tests/test_analitica.py
+```
+
+Pruebas de punta a punta: `lab/camara-real.sh off|on CAM-U101` (falla en la bitácora en ~1 min, se cierra al encender),
+`lab/corte-anillo.sh`, `lab/prueba-ha.sh`. La instalación desde cero (clonar y arrancar con base vacía) no se ha probado.
+
+## Pendientes
+
+- Clave de Postgres escrita en `docker-compose.yml` y Admin de Zabbix con la contraseña de `.env`. Todos los puertos escuchan
+  solo en 127.0.0.1 y nginx rechaza otros nombres de host (DNS rebinding). En MediaMTX solo los contenedores publican.
+- El autor de las notas de la bitácora lo envía el navegador, sin autenticación.
+- Zabbix muestra a la vez «Cámara sin conexión» y «Puerto de cámara caído» cuando cae un puerto (la bitácora ya las une).
+- Los videos llegan a 3 personas y la alerta de aglomeración salta con 5: para la demo, macro `{$PERSONAS.MAX}` = 1 en CAM-U101.
+- La analítica usa ~3 núcleos de forma constante.

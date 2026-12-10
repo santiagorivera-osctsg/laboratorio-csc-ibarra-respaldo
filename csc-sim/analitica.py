@@ -142,18 +142,28 @@ class Lector(threading.Thread):
     def run(self):
         conectada = None
         while True:
-            cap = cv2.VideoCapture(self.url, cv2.CAP_FFMPEG, [cv2.CAP_PROP_OPEN_TIMEOUT_MSEC, 5000, cv2.CAP_PROP_READ_TIMEOUT_MSEC, 5000,
-                                                                 cv2.CAP_PROP_N_THREADS, 1])      # con más hilos el decodificador retiene ~1 s de video
+            try:
+                conectada = self._leer(conectada)
+            except (cv2.error, ValueError, OSError) as e:      # el hilo no debe morir: se reintenta
+                log(f"{self.cam}: error de lectura ({e}), se reintenta")
+                conectada = False
+            time.sleep(3)
+
+    def _leer(self, conectada):
+        """Lee hasta que el flujo se corta. Devuelve si la cámara estaba conectada al terminar."""
+        cap = cv2.VideoCapture(self.url, cv2.CAP_FFMPEG, [cv2.CAP_PROP_OPEN_TIMEOUT_MSEC, 5000, cv2.CAP_PROP_READ_TIMEOUT_MSEC, 5000,
+                                                             cv2.CAP_PROP_N_THREADS, 1])      # con más hilos el decodificador retiene ~1 s de video
+        try:
             while True:
                 ok, img = cap.read()
                 if ok != conectada:
                     log(f"{self.cam}: {'recibiendo video' if ok else 'sin video, se reintenta'}")
                     conectada = ok
                 if not ok:
-                    break
+                    return conectada
                 self.ultimo = (time.time(), img)
+        finally:
             cap.release()
-            time.sleep(3)
 
 
 # ------------------------------------------------------------------ salida
@@ -191,7 +201,7 @@ def enviar(res, servidor, puerto):
         previo = ahora
         try:
             ok, mal = send(servidor, puerto, [(c, k, v, int(ahora)) for c, d in datos.items() for k, v in d.items()])
-        except OSError as e:
+        except (OSError, ValueError, TypeError) as e:      # el hilo no debe morir: se reintenta en el próximo envío
             log(f"no se pudo enviar a {servidor}: {e}")
             continue
         log(f"valores {ok} ok / {mal} rechazados · " + " · ".join(

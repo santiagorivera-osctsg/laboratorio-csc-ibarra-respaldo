@@ -24,7 +24,6 @@ export default function Fallas() {
   const cerradas = fallas.filter(f => f.estado === 'Cerrada')
   const filas = filtro === 'Activas' ? activas : filtro === 'Cerradas' ? cerradas : fallas
   const falla = fallas.find(f => f.id === elegida)
-  const promedio = cerradas.length ? cerradas.reduce((s, f) => s + duracionMin(f), 0) / cerradas.length : null
 
   return (
     <div>
@@ -35,12 +34,7 @@ export default function Fallas() {
       </PageHeader>
       {AVISO[conexion] && <div role="alert" className="mb-4 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">{AVISO[conexion]}</div>}
       <p role="status" aria-atomic="true" className="sr-only">{conexion === 'cargando' ? 'Cargando fallas' : `${activas.length} fallas técnicas activas`}</p>
-      <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <Kpi label="Sin atender" valor={activas.filter(f => f.estado === 'Abierta').length} destacado />
-        <Kpi label="En gestión" valor={activas.filter(f => f.estado === 'En gestión').length} />
-        <Kpi label="Cerradas" valor={cerradas.length} />
-        <Kpi label="Duración promedio" valor={fmtMin(promedio)} nota="Fallas cerradas" />
-      </div>
+      <Indicadores activas={activas} cerradas={cerradas} />
       <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_400px]">
         <section className="card overflow-x-auto p-0">
           <table className="w-full min-w-[720px]">
@@ -66,6 +60,18 @@ export default function Fallas() {
         </section>
         {falla ? <Detalle key={falla.id} f={falla} {...ctx} /> : <section className="card text-sm text-slate-600">Seleccione una falla para ver su seguimiento, tomarla en gestión o agregar una nota.</section>}
       </div>
+    </div>
+  )
+}
+
+function Indicadores({ activas, cerradas }: { activas: Falla[]; cerradas: Falla[] }) {
+  const promedio = cerradas.length ? cerradas.reduce((s, f) => s + duracionMin(f), 0) / cerradas.length : null
+  return (
+    <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <Kpi label="Sin atender" valor={activas.filter(f => f.estado === 'Abierta').length} destacado />
+      <Kpi label="En gestión" valor={activas.filter(f => f.estado === 'En gestión').length} />
+      <Kpi label="Cerradas" valor={cerradas.length} />
+      <Kpi label="Duración promedio" valor={fmtMin(promedio)} nota="Fallas cerradas" />
     </div>
   )
 }
