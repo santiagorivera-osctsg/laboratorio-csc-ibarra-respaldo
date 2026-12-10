@@ -1,0 +1,4988 @@
+[
+{
+"id": "CAT-002",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Abandono de persona",
+"n3": "Abandono de niños, niñas o adolescentes",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 2
+},
+{
+"id": "CAT-003",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Abandono de persona",
+"n3": "Abandono de adultos",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 3
+},
+{
+"id": "CAT-004",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Abandono de persona",
+"n3": "Abandono de adultos mayores",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 4
+},
+{
+"id": "CAT-005",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Actos inmorales",
+"n3": "Actos inmorales en la vía pública",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 5
+},
+{
+"id": "CAT-006",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Actos inmorales",
+"n3": "Exhibicionista",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 6
+},
+{
+"id": "CAT-007",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Actos inmorales",
+"n3": "Prostitución",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 7
+},
+{
+"id": "CAT-008",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Agresión a la autoridad",
+"n3": "Falta contra la integridad a servidores públicos",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 8
+},
+{
+"id": "CAT-009",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Agresión a la autoridad",
+"n3": "Falta contra la integridad a servidores policiales",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 9
+},
+{
+"id": "CAT-010",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Agresiones a personas",
+"n3": "Agresión física",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 10
+},
+{
+"id": "CAT-011",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Agresiones a personas",
+"n3": "Agresión verbal",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 11
+},
+{
+"id": "CAT-012",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Agresiones a personas",
+"n3": "Violencia a niños, niñas y adolescentes",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 12
+},
+{
+"id": "CAT-013",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Agresiones a personas",
+"n3": "Bullying a niños, niñas y adolescentes",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 13
+},
+{
+"id": "CAT-014",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Amenaza de bomba",
+"n3": "Sin desglose (nivel 2)",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 14
+},
+{
+"id": "CAT-015",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Apoyo aduana",
+"n3": "Contrabando",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 15
+},
+{
+"id": "CAT-016",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Apoyo aduana",
+"n3": "Defraudación aduanera",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 16
+},
+{
+"id": "CAT-017",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Apoyo aduana",
+"n3": "Mal uso de beneficios aduaneros",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 17
+},
+{
+"id": "CAT-018",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Apoyo aduana",
+"n3": "Receptación aduanera",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 18
+},
+{
+"id": "CAT-019",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Apoyo a instituciones articuladas",
+"n3": "Organismos de salud (usar como T1 y nivel de alerta rojo solo en casos de intentos autolíticos)",
+"captura": "T1",
+"alerta": "Rojo",
+"fila": 19
+},
+{
+"id": "CAT-020",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Apoyo a instituciones articuladas",
+"n3": "Agentes municipales",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 20
+},
+{
+"id": "CAT-021",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Apoyo a instituciones articuladas",
+"n3": "Bomberos",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 21
+},
+{
+"id": "CAT-022",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Apoyo a instituciones articuladas",
+"n3": "Gestión de riesgos",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 22
+},
+{
+"id": "CAT-023",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Apoyo a instituciones articuladas",
+"n3": "Organismos de tránsito",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 23
+},
+{
+"id": "CAT-024",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Apoyo a instituciones articuladas",
+"n3": "Otra institución",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 24
+},
+{
+"id": "CAT-025",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Apoyo al control de dispositivos electrónicos de carácter judicial",
+"n3": "Descarga del dispositivo electrónico",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 25
+},
+{
+"id": "CAT-026",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Apoyo al control de dispositivos electrónicos de carácter judicial",
+"n3": "Alteración del dispositivo electrónico",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 26
+},
+{
+"id": "CAT-027",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Apoyo al control de dispositivos electrónicos de carácter judicial",
+"n3": "Ruptura y/o abandono del dispositivo electrónico",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 27
+},
+{
+"id": "CAT-028",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Apoyo al control de dispositivos electrónicos de carácter judicial",
+"n3": "Persona con dispositivo electrónico que abandona el rango territorial dispuesto",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 28
+},
+{
+"id": "CAT-029",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Apoyo al control de dispositivos electrónicos de carácter judicial",
+"n3": "Acercamiento agresor-víctima con dispositivo electrónico",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 29
+},
+{
+"id": "CAT-030",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Apoyo al control de dispositivos electrónicos de carácter judicial",
+"n3": "Persona con dispositivo electrónico no contactada",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 30
+},
+{
+"id": "CAT-031",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Boleta / orden de autoridad",
+"n3": "Boleta de apremio",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 31
+},
+{
+"id": "CAT-032",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Boleta / orden de autoridad",
+"n3": "Boleta de auxilio",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 32
+},
+{
+"id": "CAT-033",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Boleta / orden de autoridad",
+"n3": "Boleta de captura",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 33
+},
+{
+"id": "CAT-034",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Boleta / orden de autoridad",
+"n3": "Boleta de citación",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 34
+},
+{
+"id": "CAT-035",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Boleta / orden de autoridad",
+"n3": "Boleta de comparecencia inmediata",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 35
+},
+{
+"id": "CAT-036",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Boleta / orden de autoridad",
+"n3": "Boleta de encarcelamiento",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 36
+},
+{
+"id": "CAT-037",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Boleta / orden de autoridad",
+"n3": "Orden de incautación/embargo",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 37
+},
+{
+"id": "CAT-038",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Capturado por civiles",
+"n3": "Sin desglose (nivel 2)",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 38
+},
+{
+"id": "CAT-039",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Cierre de vías",
+"n3": "Causas naturales",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 39
+},
+{
+"id": "CAT-040",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Cierre de vías",
+"n3": "Causas antrópicas",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 40
+},
+{
+"id": "CAT-041",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Cierre de vías",
+"n3": "Accidentes de tránsito",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 41
+},
+{
+"id": "CAT-042",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Colaboración en desastres naturales",
+"n3": "Sin desglose (nivel 2)",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 42
+},
+{
+"id": "CAT-043",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Constatar persona sin vida",
+"n3": "Aborto",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 43
+},
+{
+"id": "CAT-044",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Constatar persona sin vida",
+"n3": "Asesinato",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 44
+},
+{
+"id": "CAT-045",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Constatar persona sin vida",
+"n3": "Femicidio",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 45
+},
+{
+"id": "CAT-046",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Constatar persona sin vida",
+"n3": "Homicidio",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 46
+},
+{
+"id": "CAT-047",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Constatar persona sin vida",
+"n3": "Muerte indeterminada",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 47
+},
+{
+"id": "CAT-048",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Constatar persona sin vida",
+"n3": "Muerte por accidente de tránsito",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 48
+},
+{
+"id": "CAT-049",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Constatar persona sin vida",
+"n3": "Muerte accidental",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 49
+},
+{
+"id": "CAT-050",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Constatar persona sin vida",
+"n3": "Sicariato",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 50
+},
+{
+"id": "CAT-051",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Constatar persona sin vida",
+"n3": "Suicidio",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 51
+},
+{
+"id": "CAT-052",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Constatar persona sin vida",
+"n3": "Muerte natural",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 52
+},
+{
+"id": "CAT-053",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Constatar persona sin vida",
+"n3": "Osamentas",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 53
+},
+{
+"id": "CAT-054",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Control y recuperación de flora y fauna",
+"n3": "Tráfico de flora",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 54
+},
+{
+"id": "CAT-055",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Control y recuperación de flora y fauna",
+"n3": "Tráfico de fauna",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 55
+},
+{
+"id": "CAT-056",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Control y recuperación de flora y fauna",
+"n3": "Contaminación de agua y de suelo",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 56
+},
+{
+"id": "CAT-057",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Control y recuperación de flora y fauna",
+"n3": "Recuperación de animales silvestres",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 57
+},
+{
+"id": "CAT-058",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Control y recuperación de flora y fauna",
+"n3": "Rescate y retención de especies silvestres",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 58
+},
+{
+"id": "CAT-059",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Daño a propiedad pública o privada",
+"n3": "Daño a los bienes policiales",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 59
+},
+{
+"id": "CAT-060",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Daño a propiedad pública o privada",
+"n3": "Daño a propiedad privada",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 60
+},
+{
+"id": "CAT-061",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Daño a propiedad pública o privada",
+"n3": "Daño a dispositivos de control de tránsito",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 61
+},
+{
+"id": "CAT-062",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Daño a propiedad pública o privada",
+"n3": "Daño a propiedad pública",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 62
+},
+{
+"id": "CAT-063",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Daño a propiedad pública o privada",
+"n3": "Destrucción de bienes del patrimonio cultural",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 63
+},
+{
+"id": "CAT-064",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Daño a propiedad pública o privada",
+"n3": "Daño a señaléticas",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 64
+},
+{
+"id": "CAT-065",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Daño a propiedad pública o privada",
+"n3": "Falsificación o adulteración de bienes del patrimonio cultural",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 65
+},
+{
+"id": "CAT-066",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Daño a propiedad pública o privada",
+"n3": "Mal manejo de bienes del patrimonio cultural",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 66
+},
+{
+"id": "CAT-067",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Daño a propiedad pública o privada",
+"n3": "Sustracción de bienes del patrimonio cultural",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 67
+},
+{
+"id": "CAT-068",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Delito hidrocarburos",
+"n3": "Adulteración de la calidad o cantidad de productos derivados de hidrocarburos, GLP o biocombustible",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 68
+},
+{
+"id": "CAT-069",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Delito hidrocarburos",
+"n3": "Almacenamiento, transporte, embasado, comercialización o distribución ilegal o mal uso de hidrocarburos",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 69
+},
+{
+"id": "CAT-070",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Delito hidrocarburos",
+"n3": "Sustracción de hidrocarburos",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 70
+},
+{
+"id": "CAT-071",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Delitos sexuales",
+"n3": "Abuso sexual",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 71
+},
+{
+"id": "CAT-072",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Delitos sexuales",
+"n3": "Acoso sexual",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 72
+},
+{
+"id": "CAT-073",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Delitos sexuales",
+"n3": "Estupro",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 73
+},
+{
+"id": "CAT-074",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Delitos sexuales",
+"n3": "Violación",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 74
+},
+{
+"id": "CAT-075",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Desalojos",
+"n3": "Sin desglose (nivel 2)",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 75
+},
+{
+"id": "CAT-076",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Desaparición de persona",
+"n3": "Extraviado",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 76
+},
+{
+"id": "CAT-077",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Desaparición de persona",
+"n3": "Desaparición forzada",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 77
+},
+{
+"id": "CAT-078",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Desaparición de persona",
+"n3": "Desaparecido",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 78
+},
+{
+"id": "CAT-079",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Diversas formas de explotación",
+"n3": "Extraccion, tratamiento y comercialización ilegal de organos tejidos o material genetico",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 79
+},
+{
+"id": "CAT-080",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Diversas formas de explotación",
+"n3": "Publicidad de tráfico de órganos",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 80
+},
+{
+"id": "CAT-081",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Diversas formas de explotación",
+"n3": "Realización de procedimientos de transplante sin autorización",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 81
+},
+{
+"id": "CAT-082",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Diversas formas de explotación",
+"n3": "Turismo para la extracción, tratamiento ilegal o comercio de órganos",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 82
+},
+{
+"id": "CAT-083",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Diversas formas de explotación",
+"n3": "Pornografía con utilización de niñas, niños o adolescentes",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 83
+},
+{
+"id": "CAT-084",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Diversas formas de explotación",
+"n3": "Comercialización de pornografía con utilización de niñas, niños o adolescentes",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 84
+},
+{
+"id": "CAT-085",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Diversas formas de explotación",
+"n3": "Turismo sexual",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 85
+},
+{
+"id": "CAT-086",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Diversas formas de explotación",
+"n3": "Trabajos forzados u otras formas de explotación",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 86
+},
+{
+"id": "CAT-087",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Escándalo",
+"n3": "Escándalo en espacio privado",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 87
+},
+{
+"id": "CAT-088",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Escándalo",
+"n3": "Escándalo en espacio público",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 88
+},
+{
+"id": "CAT-089",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Escándalo",
+"n3": "Escándalo por inquilinato",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 89
+},
+{
+"id": "CAT-090",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Escándalo",
+"n3": "Ingreso a escenarios de concurrencia masiva armas blancas, petardos, bengalas o material pirotécnico prohibido",
+"captura": "T1",
+"alerta": "Rojo",
+"fila": 90
+},
+{
+"id": "CAT-091",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Escándalo",
+"n3": "Invasión violenta y sin autorización al terreno de juego o al escenario",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 91
+},
+{
+"id": "CAT-092",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Escándalo",
+"n3": "Lanzar objetos a la cancha, escenario principal, graderíos, lugares de tránsito o acceso",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 92
+},
+{
+"id": "CAT-093",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Eventos ilegales",
+"n3": "Eventos clandestinos",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 93
+},
+{
+"id": "CAT-094",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Eventos ilegales",
+"n3": "Fiestas clandestinas con consumo de alcohol, drogas con presencia de menores de edad",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 94
+},
+{
+"id": "CAT-095",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Eventos ilegales",
+"n3": "Peleas clandestinas con animales",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 95
+},
+{
+"id": "CAT-096",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Eventos ilegales",
+"n3": "Carreras de vehículos clandestinas",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 96
+},
+{
+"id": "CAT-097",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Falsificación de documentos",
+"n3": "Falsificación de firmas",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 97
+},
+{
+"id": "CAT-098",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Falsificación de documentos",
+"n3": "Falsificación y uso de documento falso",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 98
+},
+{
+"id": "CAT-099",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Falso funcionario",
+"n3": "Usurpación de uniformes e insignias",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 99
+},
+{
+"id": "CAT-100",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Ficha de datos",
+"n3": "Ficha de datos operativo",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 100
+},
+{
+"id": "CAT-101",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Ficha de datos",
+"n3": "Ficha de datos información",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 101
+},
+{
+"id": "CAT-102",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Fraude a persona",
+"n3": "Abuso de confianza",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 102
+},
+{
+"id": "CAT-103",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Fraude a persona",
+"n3": "Estafa",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 103
+},
+{
+"id": "CAT-104",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Fraude a persona",
+"n3": "Extorsión",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 104
+},
+{
+"id": "CAT-105",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Fraude a persona",
+"n3": "Ocupación, uso ilegal de suelo o tráfico de tierras",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 105
+},
+{
+"id": "CAT-106",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Fraude a persona",
+"n3": "Aprovechamiento ilícito de servicios públicos",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 106
+},
+{
+"id": "CAT-107",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Fuga detenidos",
+"n3": "Evasión de arresto domiciliario",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 107
+},
+{
+"id": "CAT-108",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Fuga detenidos",
+"n3": "Evasión de centro de detención",
+"captura": "T1",
+"alerta": "Rojo",
+"fila": 108
+},
+{
+"id": "CAT-109",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Libadores",
+"n3": "Sin desglose (nivel 2)",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 109
+},
+{
+"id": "CAT-110",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Maltrato a animales",
+"n3": "Maltrato o muerte de mascotas o animales de compañía",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 110
+},
+{
+"id": "CAT-111",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Maltrato a animales",
+"n3": "Peleas o combates entre perros",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 111
+},
+{
+"id": "CAT-112",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Manejo de material pirotécnico",
+"n3": "Elaboración de material pirotécnico",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 112
+},
+{
+"id": "CAT-113",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Manejo de material pirotécnico",
+"n3": "Comercialización de material pirotécnico",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 113
+},
+{
+"id": "CAT-114",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Manifestaciones",
+"n3": "Control de huelgas",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 114
+},
+{
+"id": "CAT-115",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Manifestaciones",
+"n3": "Control de manifestaciones",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 115
+},
+{
+"id": "CAT-116",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Manifestaciones",
+"n3": "Control de marchas",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 116
+},
+{
+"id": "CAT-117",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Manifestaciones",
+"n3": "Control de paros",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 117
+},
+{
+"id": "CAT-118",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Manifestaciones",
+"n3": "Plantones",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 118
+},
+{
+"id": "CAT-119",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Moneda falsa",
+"n3": "Falsificación de moneda o documentos",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 119
+},
+{
+"id": "CAT-120",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Moneda falsa",
+"n3": "Tráfico de moneda",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 120
+},
+{
+"id": "CAT-121",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Persona armada",
+"n3": "Tenencia y porte de arma blanca o cortopunzante",
+"captura": "T1",
+"alerta": "Rojo",
+"fila": 121
+},
+{
+"id": "CAT-122",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Persona armada",
+"n3": "Tenencia y porte de armas de fuego",
+"captura": "T1",
+"alerta": "Rojo",
+"fila": 122
+},
+{
+"id": "CAT-123",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Persona armada",
+"n3": "Disparos",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 123
+},
+{
+"id": "CAT-124",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Persona armada",
+"n3": "Tenencia y porte de explosivos",
+"captura": "T1",
+"alerta": "Rojo",
+"fila": 124
+},
+{
+"id": "CAT-125",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Persona herida",
+"n3": "Persona herida con arma blanca",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 125
+},
+{
+"id": "CAT-126",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Persona herida",
+"n3": "Persona herida con arma de fuego",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 126
+},
+{
+"id": "CAT-127",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Persona herida",
+"n3": "Persona herida con objeto contundente",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 127
+},
+{
+"id": "CAT-128",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Presencia policial",
+"n3": "Custodia policial en casa de salud",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 128
+},
+{
+"id": "CAT-129",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Presencia policial",
+"n3": "Custodia policial en arrestos domiciliarios",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 129
+},
+{
+"id": "CAT-130",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Presencia policial",
+"n3": "Custodia policial en lugares de riesgo temporal",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 130
+},
+{
+"id": "CAT-131",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Presencia policial",
+"n3": "Encargos domiciliarios",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 131
+},
+{
+"id": "CAT-132",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Presencia policial",
+"n3": "Patrullaje policial en el sector solicitado",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 132
+},
+{
+"id": "CAT-133",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Presencia policial",
+"n3": "Registro de personas y/o vehículos con actitud sospechosa",
+"captura": "T1",
+"alerta": "Rojo",
+"fila": 133
+},
+{
+"id": "CAT-134",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Presencia policial",
+"n3": "Traslado de detenidos",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 134
+},
+{
+"id": "CAT-135",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Resguardo policial",
+"n3": "Control campaña electoral",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 135
+},
+{
+"id": "CAT-136",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Resguardo policial",
+"n3": "Control de elecciones electorales",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 136
+},
+{
+"id": "CAT-137",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Resguardo policial",
+"n3": "Control de espectáculos deportivos",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 137
+},
+{
+"id": "CAT-138",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Resguardo policial",
+"n3": "Control de espectáculos religiosos",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 138
+},
+{
+"id": "CAT-139",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Resguardo policial",
+"n3": "Control de espectáculos culturales",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 139
+},
+{
+"id": "CAT-140",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Resguardo policial",
+"n3": "Eventos cívicos",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 140
+},
+{
+"id": "CAT-141",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Resguardo policial",
+"n3": "Resguardo de víctimas y testigos",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 141
+},
+{
+"id": "CAT-142",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Resguardo policial",
+"n3": "Seguridad de autoridades",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 142
+},
+{
+"id": "CAT-143",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Resguardo policial",
+"n3": "Seguridad de cárceles",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 143
+},
+{
+"id": "CAT-144",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Resguardo policial",
+"n3": "Seguridad en espectáculos públicos",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 144
+},
+{
+"id": "CAT-145",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Riña interior de CRS",
+"n3": "Sin desglose (nivel 2)",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 145
+},
+{
+"id": "CAT-146",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Robo",
+"n3": "Abigeato",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 146
+},
+{
+"id": "CAT-147",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Robo",
+"n3": "Hurto",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 147
+},
+{
+"id": "CAT-148",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Robo",
+"n3": "Receptación / cachinería",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 148
+},
+{
+"id": "CAT-149",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Robo",
+"n3": "Robo a entidades financieras",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 149
+},
+{
+"id": "CAT-150",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Robo",
+"n3": "Robo a domicilio",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 150
+},
+{
+"id": "CAT-151",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Robo",
+"n3": "Robo a instituciones públicas",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 151
+},
+{
+"id": "CAT-152",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Robo",
+"n3": "Robo a unidades educativas",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 152
+},
+{
+"id": "CAT-153",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Robo",
+"n3": "Robo a unidades económicas",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 153
+},
+{
+"id": "CAT-154",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Robo",
+"n3": "Robo accesorios de vehículos o autopartes de vehículo",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 154
+},
+{
+"id": "CAT-155",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Robo",
+"n3": "Robo a carros",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 155
+},
+{
+"id": "CAT-156",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Robo",
+"n3": "Robo a embarcaciones en espacios acuáticos",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 156
+},
+{
+"id": "CAT-157",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Robo",
+"n3": "Robo de motos",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 157
+},
+{
+"id": "CAT-158",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Robo",
+"n3": "Robo en ejes viales o carreteras",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 158
+},
+{
+"id": "CAT-159",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Robo",
+"n3": "Robo personas",
+"captura": "T1",
+"alerta": "Rojo",
+"fila": 159
+},
+{
+"id": "CAT-160",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Robo",
+"n3": "Tentativa de robo",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 160
+},
+{
+"id": "CAT-161",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Robo",
+"n3": "Robo a instituciones de salud",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 161
+},
+{
+"id": "CAT-162",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Robo",
+"n3": "Robo a vehículos de transporte de valores",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 162
+},
+{
+"id": "CAT-163",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Robo",
+"n3": "Robo de bienes patrimoniales",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 163
+},
+{
+"id": "CAT-164",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Ruidos molestosos",
+"n3": "Sonidos de alarma",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 164
+},
+{
+"id": "CAT-165",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Ruidos molestosos",
+"n3": "Fiestas en vivienda",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 165
+},
+{
+"id": "CAT-166",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Ruidos molestosos",
+"n3": "Pirotécnia",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 166
+},
+{
+"id": "CAT-167",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Ruidos molestosos",
+"n3": "Vehículos con escapes modificados",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 167
+},
+{
+"id": "CAT-168",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Ruidos molestosos",
+"n3": "Vehículos de gas",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 168
+},
+{
+"id": "CAT-169",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Ruidos molestosos",
+"n3": "Vehículos de perifoneo",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 169
+},
+{
+"id": "CAT-170",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Privación arbitraria de la libertad por civiles (Secuestro)",
+"n3": "Secuestro",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 170
+},
+{
+"id": "CAT-171",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Privación arbitraria de la libertad por civiles (Secuestro)",
+"n3": "Secuestro extorsivo",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 171
+},
+{
+"id": "CAT-172",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Privación arbitraria de la libertad por civiles (Secuestro)",
+"n3": "Tentativa de secuestro",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 172
+},
+{
+"id": "CAT-173",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Suplantación de identidad",
+"n3": "Sin desglose (nivel 2)",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 173
+},
+{
+"id": "CAT-174",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Tenencia ilícita de sustancias sujetas a fiscalización",
+"n3": "Consumo de sustancias sujetas a fiscalización",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 174
+},
+{
+"id": "CAT-175",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Tenencia ilícita de sustancias sujetas a fiscalización",
+"n3": "Comercialización de sustancias sujetas a fiscalización",
+"captura": "T1",
+"alerta": "Rojo",
+"fila": 175
+},
+{
+"id": "CAT-176",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Tráfico de migrantes",
+"n3": "Sin desglose (nivel 2)",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 176
+},
+{
+"id": "CAT-177",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Traslado de valores",
+"n3": "Resguardo a personas que traslada valores a nivel local",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 177
+},
+{
+"id": "CAT-178",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Traslado de valores",
+"n3": "Resguardo a personas que traslada valores a nivel provincial",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 178
+},
+{
+"id": "CAT-179",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Traslado de valores",
+"n3": "Resguardo de valores de blindado",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 179
+},
+{
+"id": "CAT-180",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Trata de personas",
+"n3": "La explotación sexual de personas adultas y adultas mayores",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 180
+},
+{
+"id": "CAT-181",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Trata de personas",
+"n3": "La explotación sexual de niñas, niños y adolescentes",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 181
+},
+{
+"id": "CAT-182",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Trata de personas",
+"n3": "Prostitución forzada",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 182
+},
+{
+"id": "CAT-183",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Trata de personas",
+"n3": "Explotación laboral de niños, niñas y adolescentes incluido mendicidad",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 183
+},
+{
+"id": "CAT-184",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Trata de personas",
+"n3": "Explotación laboral de adultos y adultos mayores incluido mendicidad",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 184
+},
+{
+"id": "CAT-185",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Trata de personas",
+"n3": "Promesa de matrimonio o unión de hecho servil, incluida la unión de hecho precoz, arreglada",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 185
+},
+{
+"id": "CAT-186",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Trata de personas",
+"n3": "La adopción ilegal de niñas, niños y adolescentes.",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 186
+},
+{
+"id": "CAT-187",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Trata de personas",
+"n3": "Reclutamiento forzoso para conflictos armados o para el cometimiento de actos penados por la ley",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 187
+},
+{
+"id": "CAT-188",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Usura",
+"n3": "Sin desglose (nivel 2)",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 188
+},
+{
+"id": "CAT-189",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Lavado de activos",
+"n3": "Sin desglose (nivel 2)",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 189
+},
+{
+"id": "CAT-190",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Venta de bebidas alcohólicas a menores de edad",
+"n3": "Venta u ofrecimiento de bebidas alcohólicas o cigarrillos menores de edad",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 190
+},
+{
+"id": "CAT-191",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Violencia intrafamiliar",
+"n3": "Violencia contra la mujer o miembros del núcleo familiar física",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 191
+},
+{
+"id": "CAT-192",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Violencia intrafamiliar",
+"n3": "Violencia contra la mujer o miembros del núcleo familiar psicológica",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 192
+},
+{
+"id": "CAT-193",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Violencia intrafamiliar",
+"n3": "Violencia contra la mujer o miembros del núcleo familiar sexual",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 193
+},
+{
+"id": "CAT-194",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Accidente de tránsito con heridos",
+"n3": "Arrollamiento",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 194
+},
+{
+"id": "CAT-195",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Accidente de tránsito con heridos",
+"n3": "Atropello",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 195
+},
+{
+"id": "CAT-196",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Accidente de tránsito con heridos",
+"n3": "Caída de pasajero",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 196
+},
+{
+"id": "CAT-197",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Accidente de tránsito con heridos",
+"n3": "Choque con heridos",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 197
+},
+{
+"id": "CAT-198",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Accidente de tránsito con heridos",
+"n3": "Colisión con heridos",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 198
+},
+{
+"id": "CAT-199",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Accidente de tránsito con heridos",
+"n3": "Encunetamiento con heridos",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 199
+},
+{
+"id": "CAT-200",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Accidente de tránsito con heridos",
+"n3": "Estrellamiento con heridos",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 200
+},
+{
+"id": "CAT-201",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Accidente de tránsito con heridos",
+"n3": "Atípico con heridos",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 201
+},
+{
+"id": "CAT-202",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Accidente de tránsito con heridos",
+"n3": "Pérdida de carril con heridos",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 202
+},
+{
+"id": "CAT-203",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Accidente de tránsito con heridos",
+"n3": "Volcamiento con heridos",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 203
+},
+{
+"id": "CAT-204",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Accidente de tránsito sin heridos",
+"n3": "Choque sin heridos",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 204
+},
+{
+"id": "CAT-205",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Accidente de tránsito sin heridos",
+"n3": "Colisión sin heridos",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 205
+},
+{
+"id": "CAT-206",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Accidente de tránsito sin heridos",
+"n3": "Encunetamiento sin heridos",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 206
+},
+{
+"id": "CAT-207",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Accidente de tránsito sin heridos",
+"n3": "Estrellamiento sin heridos",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 207
+},
+{
+"id": "CAT-208",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Accidente de tránsito sin heridos",
+"n3": "Atípico sin heridos",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 208
+},
+{
+"id": "CAT-209",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Accidente de tránsito sin heridos",
+"n3": "Pérdida de carril sin heridos",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 209
+},
+{
+"id": "CAT-210",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Accidente de tránsito sin heridos",
+"n3": "Rozamiento",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 210
+},
+{
+"id": "CAT-211",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Accidente de tránsito sin heridos",
+"n3": "Volcamiento sin heridos",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 211
+},
+{
+"id": "CAT-212",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Servicios",
+"n3": "Congestión vehicular",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 212
+},
+{
+"id": "CAT-213",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Servicios",
+"n3": "Denuncias / campañas",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 213
+},
+{
+"id": "CAT-214",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Servicios",
+"n3": "Explosión de neumáticos",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 214
+},
+{
+"id": "CAT-215",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Servicios",
+"n3": "Otros",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 215
+},
+{
+"id": "CAT-216",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Servicios",
+"n3": "Semáforo en mal estado",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 216
+},
+{
+"id": "CAT-217",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Servicios",
+"n3": "Vehículo abandonado",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 217
+},
+{
+"id": "CAT-218",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Servicios",
+"n3": "Vehículo en mal estado",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 218
+},
+{
+"id": "CAT-219",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Servicios",
+"n3": "Vehículo mal estacionado",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 219
+},
+{
+"id": "CAT-220",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Servicios",
+"n3": "Vía cerrada",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 220
+},
+{
+"id": "CAT-221",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Contravenciones de Tránsito",
+"n3": "Alcoholemia transporte público",
+"captura": "T2/T3",
+"alerta": "Roja",
+"fila": 221
+},
+{
+"id": "CAT-222",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Contravenciones de Tránsito",
+"n3": "Conducir sin haber obtenido licencia",
+"captura": "T2/T3",
+"alerta": "Roja",
+"fila": 222
+},
+{
+"id": "CAT-223",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Contravenciones de Tránsito",
+"n3": "Falta de obra a la autoridad",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 223
+},
+{
+"id": "CAT-224",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Contravenciones de Tránsito",
+"n3": "Accidente de tránsito con daños materiales",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 224
+},
+{
+"id": "CAT-225",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Contravenciones de Tránsito",
+"n3": "Personas en los estribos y/o baldes",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 225
+},
+{
+"id": "CAT-226",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Contravenciones de Tránsito",
+"n3": "Transporte público que se niegue a brindar servicio",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 226
+},
+{
+"id": "CAT-227",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Contravenciones de Tránsito",
+"n3": "Adelantamiento peligroso",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 227
+},
+{
+"id": "CAT-228",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Contravenciones de Tránsito",
+"n3": "Obstáculos en la vía",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 228
+},
+{
+"id": "CAT-229",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Contravenciones de Tránsito",
+"n3": "Condiciones técnico mecánicas",
+"captura": "T2/T3",
+"alerta": "Roja",
+"fila": 229
+},
+{
+"id": "CAT-230",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Contravenciones de Tránsito",
+"n3": "Fuera del ámbito geográfico",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 230
+},
+{
+"id": "CAT-231",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Contravenciones de Tránsito",
+"n3": "Evasión pago de peajes",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 231
+},
+{
+"id": "CAT-232",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Contravenciones de Tránsito",
+"n3": "Conduzca en sentido contrario",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 232
+},
+{
+"id": "CAT-233",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Contravenciones de Tránsito",
+"n3": "Taxi sin taxímetro",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 233
+},
+{
+"id": "CAT-234",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Contravenciones de Tránsito",
+"n3": "Sin cinturón el acompañante",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 234
+},
+{
+"id": "CAT-235",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Contravenciones de Tránsito",
+"n3": "Cambio brusco de carril",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 235
+},
+{
+"id": "CAT-236",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Contravenciones de Tránsito",
+"n3": "Carga de combustible con pasajeros",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 236
+},
+{
+"id": "CAT-237",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Contravenciones de Tránsito",
+"n3": "Conductor que lleva personas/animales/cosas en brazos o sitios no adecuados",
+"captura": "T2/T3",
+"alerta": "Roja",
+"fila": 237
+},
+{
+"id": "CAT-238",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Contravenciones de Tránsito",
+"n3": "Vehículo sin luces",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 238
+},
+{
+"id": "CAT-239",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Contravenciones de Tránsito",
+"n3": "Uso de celular",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 239
+},
+{
+"id": "CAT-240",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Contravenciones de Tránsito",
+"n3": "Transporte público incumple tarifas",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 240
+},
+{
+"id": "CAT-241",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Contravenciones de Tránsito",
+"n3": "Vehículo con luces apagadas",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 241
+},
+{
+"id": "CAT-242",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Contravenciones de Tránsito",
+"n3": "Falta de obra o palabra a los usuarios",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 242
+},
+{
+"id": "CAT-243",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Contravenciones de Tránsito",
+"n3": "Sin cinturón de seguridad",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 243
+},
+{
+"id": "CAT-244",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Contravenciones de Tránsito",
+"n3": "Exceso de velocidad fuera del rango moderado",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 244
+},
+{
+"id": "CAT-245",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Contravenciones de Tránsito",
+"n3": "Competencias en vía pública",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 245
+},
+{
+"id": "CAT-246",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Contravenciones de Tránsito",
+"n3": "Exceso de velocidad dentro del rango moderado",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 246
+},
+{
+"id": "CAT-247",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Contravenciones de Tránsito",
+"n3": "Transporte urbano con puertas abiertas",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 247
+},
+{
+"id": "CAT-248",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Código Plata",
+"n3": "C. Plata Paciente Autoreferido",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 248
+},
+{
+"id": "CAT-249",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Código Plata",
+"n3": "C. Plata Toma Instalaciones",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 249
+},
+{
+"id": "CAT-250",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Código Plata",
+"n3": "C. Plata Transporte Primario",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 250
+},
+{
+"id": "CAT-251",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Código Plata",
+"n3": "C. Plata Arribo Ambulancia",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 251
+},
+{
+"id": "CAT-252",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Código Plata",
+"n3": "C. Plata Extramurales",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 252
+},
+{
+"id": "CAT-253",
+"n1": "SERVICIO DE SEGURIDAD CIUDADANA",
+"n2": "Código Plata",
+"n3": "C. Plata Transporte Secundario",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 253
+},
+{
+"id": "CAT-255",
+"n1": "GESTION SANITARIA",
+"n2": "Accidente de tránsito",
+"n3": "Atropello /Arrollamiento",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 255
+},
+{
+"id": "CAT-256",
+"n1": "GESTION SANITARIA",
+"n2": "Accidente de tránsito",
+"n3": "Caído de vehículo en movimiento",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 256
+},
+{
+"id": "CAT-257",
+"n1": "GESTION SANITARIA",
+"n2": "Accidente de tránsito",
+"n3": "Colisión, choque y /o volcamiento",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 257
+},
+{
+"id": "CAT-258",
+"n1": "GESTION SANITARIA",
+"n2": "Accidente de tránsito",
+"n3": "Incidente avión",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 258
+},
+{
+"id": "CAT-259",
+"n1": "GESTION SANITARIA",
+"n2": "Accidente de tránsito",
+"n3": "Incidente barco / bote",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 259
+},
+{
+"id": "CAT-260",
+"n1": "GESTION SANITARIA",
+"n2": "Accidente de tránsito",
+"n3": "Incidente en moto",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 260
+},
+{
+"id": "CAT-261",
+"n1": "GESTION SANITARIA",
+"n2": "Accidente de tránsito",
+"n3": "Incidente tren",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 261
+},
+{
+"id": "CAT-262",
+"n1": "GESTION SANITARIA",
+"n2": "Consulta médica",
+"n3": "Sin desglose (nivel 2)",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 262
+},
+{
+"id": "CAT-263",
+"n1": "GESTION SANITARIA",
+"n2": "Eventos clínicos",
+"n3": "Alteración consciencia / lipotimia",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 263
+},
+{
+"id": "CAT-264",
+"n1": "GESTION SANITARIA",
+"n2": "Eventos clínicos",
+"n3": "Alza térmica - fiebre",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 264
+},
+{
+"id": "CAT-265",
+"n1": "GESTION SANITARIA",
+"n2": "Eventos clínicos",
+"n3": "Cefalea - dolor de cabeza",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 265
+},
+{
+"id": "CAT-266",
+"n1": "GESTION SANITARIA",
+"n2": "Eventos clínicos",
+"n3": "Convulsión / epilepsia",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 266
+},
+{
+"id": "CAT-267",
+"n1": "GESTION SANITARIA",
+"n2": "Eventos clínicos",
+"n3": "Crisis emocional - trastorno disociativo",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 267
+},
+{
+"id": "CAT-268",
+"n1": "GESTION SANITARIA",
+"n2": "Eventos clínicos",
+"n3": "Trastornos metabólicos",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 268
+},
+{
+"id": "CAT-269",
+"n1": "GESTION SANITARIA",
+"n2": "Eventos clínicos",
+"n3": "Dolor torácico / precordial",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 269
+},
+{
+"id": "CAT-270",
+"n1": "GESTION SANITARIA",
+"n2": "Eventos clínicos",
+"n3": "Evento cerebro vascular",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 270
+},
+{
+"id": "CAT-271",
+"n1": "GESTION SANITARIA",
+"n2": "Eventos clínicos",
+"n3": "Hipertensión",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 271
+},
+{
+"id": "CAT-272",
+"n1": "GESTION SANITARIA",
+"n2": "Eventos clínicos",
+"n3": "Paro respiratorio",
+"captura": "T2/T3",
+"alerta": "Sin alerta en catálogo",
+"fila": 272
+},
+{
+"id": "CAT-273",
+"n1": "GESTION SANITARIA",
+"n2": "Eventos clínicos",
+"n3": "Mal estado general",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 273
+},
+{
+"id": "CAT-274",
+"n1": "GESTION SANITARIA",
+"n2": "Eventos clínicos",
+"n3": "Paro cardiaco",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 274
+},
+{
+"id": "CAT-275",
+"n1": "GESTION SANITARIA",
+"n2": "Eventos clínicos",
+"n3": "Dolor de columna",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 275
+},
+{
+"id": "CAT-276",
+"n1": "GESTION SANITARIA",
+"n2": "Eventos clínicos",
+"n3": "Problemas digestivos",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 276
+},
+{
+"id": "CAT-277",
+"n1": "GESTION SANITARIA",
+"n2": "Eventos clínicos",
+"n3": "Problemas respiratorios / dificultad respiratoria",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 277
+},
+{
+"id": "CAT-278",
+"n1": "GESTION SANITARIA",
+"n2": "Eventos clínicos",
+"n3": "Evaluacion ESPII",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 278
+},
+{
+"id": "CAT-279",
+"n1": "GESTION SANITARIA",
+"n2": "Eventos clínicos",
+"n3": "Sin signos vitales",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 279
+},
+{
+"id": "CAT-280",
+"n1": "GESTION SANITARIA",
+"n2": "Eventos clínicos",
+"n3": "ESPII",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 280
+},
+{
+"id": "CAT-281",
+"n1": "GESTION SANITARIA",
+"n2": "Eventos gineco-obstétricos",
+"n3": "Amenaza y/o aborto",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 281
+},
+{
+"id": "CAT-282",
+"n1": "GESTION SANITARIA",
+"n2": "Eventos gineco-obstétricos",
+"n3": "Dolor pélvico",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 282
+},
+{
+"id": "CAT-283",
+"n1": "GESTION SANITARIA",
+"n2": "Eventos gineco-obstétricos",
+"n3": "Parto",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 283
+},
+{
+"id": "CAT-284",
+"n1": "GESTION SANITARIA",
+"n2": "Eventos gineco-obstétricos",
+"n3": "Problemas en el embarazo",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 284
+},
+{
+"id": "CAT-285",
+"n1": "GESTION SANITARIA",
+"n2": "Eventos gineco-obstétricos",
+"n3": "Sangrado vaginal / metrorragia",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 285
+},
+{
+"id": "CAT-286",
+"n1": "GESTION SANITARIA",
+"n2": "Intoxicaciones / envenenamiento",
+"n3": "Alcohol",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 286
+},
+{
+"id": "CAT-287",
+"n1": "GESTION SANITARIA",
+"n2": "Intoxicaciones / envenenamiento",
+"n3": "Alergias / anafilaxis",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 287
+},
+{
+"id": "CAT-288",
+"n1": "GESTION SANITARIA",
+"n2": "Intoxicaciones / envenenamiento",
+"n3": "Alimentos",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 288
+},
+{
+"id": "CAT-289",
+"n1": "GESTION SANITARIA",
+"n2": "Intoxicaciones / envenenamiento",
+"n3": "Drogas",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 289
+},
+{
+"id": "CAT-290",
+"n1": "GESTION SANITARIA",
+"n2": "Intoxicaciones / envenenamiento",
+"n3": "Fármacos",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 290
+},
+{
+"id": "CAT-291",
+"n1": "GESTION SANITARIA",
+"n2": "Intoxicaciones / envenenamiento",
+"n3": "Gases",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 291
+},
+{
+"id": "CAT-292",
+"n1": "GESTION SANITARIA",
+"n2": "Intoxicaciones / envenenamiento",
+"n3": "Productos químicos",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 292
+},
+{
+"id": "CAT-293",
+"n1": "GESTION SANITARIA",
+"n2": "Transporte secundario",
+"n3": "Sin desglose (nivel 2)",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 293
+},
+{
+"id": "CAT-294",
+"n1": "GESTION SANITARIA",
+"n2": "Traumatismos / lesiones / caídas",
+"n3": "Agresión sexual",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 294
+},
+{
+"id": "CAT-295",
+"n1": "GESTION SANITARIA",
+"n2": "Traumatismos / lesiones / caídas",
+"n3": "Amputación",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 295
+},
+{
+"id": "CAT-296",
+"n1": "GESTION SANITARIA",
+"n2": "Traumatismos / lesiones / caídas",
+"n3": "Atrapado / aplastado",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 296
+},
+{
+"id": "CAT-297",
+"n1": "GESTION SANITARIA",
+"n2": "Traumatismos / lesiones / caídas",
+"n3": "Caída",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 297
+},
+{
+"id": "CAT-298",
+"n1": "GESTION SANITARIA",
+"n2": "Traumatismos / lesiones / caídas",
+"n3": "Explosión",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 298
+},
+{
+"id": "CAT-299",
+"n1": "GESTION SANITARIA",
+"n2": "Traumatismos / lesiones / caídas",
+"n3": "Herida / agresión animal",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 299
+},
+{
+"id": "CAT-300",
+"n1": "GESTION SANITARIA",
+"n2": "Traumatismos / lesiones / caídas",
+"n3": "Herida / lesiones múltiples",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 300
+},
+{
+"id": "CAT-301",
+"n1": "GESTION SANITARIA",
+"n2": "Traumatismos / lesiones / caídas",
+"n3": "Herida arma blanca / arma de fuego",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 301
+},
+{
+"id": "CAT-302",
+"n1": "GESTION SANITARIA",
+"n2": "Traumatismos / lesiones / caídas",
+"n3": "Inconsciente sin causa aparente",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 302
+},
+{
+"id": "CAT-303",
+"n1": "GESTION SANITARIA",
+"n2": "Traumatismos / lesiones / caídas",
+"n3": "Intento de suicidio / autolítico",
+"captura": "T1",
+"alerta": "Rojo",
+"fila": 303
+},
+{
+"id": "CAT-304",
+"n1": "GESTION SANITARIA",
+"n2": "Exposición frío / calor / agente",
+"n3": "Exposición humo / fuego",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 304
+},
+{
+"id": "CAT-305",
+"n1": "GESTION SANITARIA",
+"n2": "Exposición frío / calor / agente",
+"n3": "Hipotermia",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 305
+},
+{
+"id": "CAT-306",
+"n1": "GESTION SANITARIA",
+"n2": "Exposición frío / calor / agente",
+"n3": "Inmersión en líquidos",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 306
+},
+{
+"id": "CAT-307",
+"n1": "GESTION SANITARIA",
+"n2": "Exposición frío / calor / agente",
+"n3": "Insolación / golpe de calor",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 307
+},
+{
+"id": "CAT-308",
+"n1": "GESTION SANITARIA",
+"n2": "Exposición frío / calor / agente",
+"n3": "Quemadura eléctrica",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 308
+},
+{
+"id": "CAT-309",
+"n1": "GESTION SANITARIA",
+"n2": "Exposición frío / calor / agente",
+"n3": "Quemadura química: ácidos / bases",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 309
+},
+{
+"id": "CAT-310",
+"n1": "GESTION SANITARIA",
+"n2": "Exposición frío / calor / agente",
+"n3": "Quemadura térmica / fuego / agua",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 310
+},
+{
+"id": "CAT-312",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Accidente de tránsito con heridos",
+"n3": "Arrollamiento",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 312
+},
+{
+"id": "CAT-313",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Accidente de tránsito con heridos",
+"n3": "Atropello",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 313
+},
+{
+"id": "CAT-314",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Accidente de tránsito con heridos",
+"n3": "Caída de pasajero",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 314
+},
+{
+"id": "CAT-315",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Accidente de tránsito con heridos",
+"n3": "Choque con heridos",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 315
+},
+{
+"id": "CAT-316",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Accidente de tránsito con heridos",
+"n3": "Colisión con heridos",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 316
+},
+{
+"id": "CAT-317",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Accidente de tránsito con heridos",
+"n3": "Encunetamiento con heridos",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 317
+},
+{
+"id": "CAT-318",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Accidente de tránsito con heridos",
+"n3": "Estrellamiento con heridos",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 318
+},
+{
+"id": "CAT-319",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Accidente de tránsito con heridos",
+"n3": "Atípico con heridos",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 319
+},
+{
+"id": "CAT-320",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Accidente de tránsito con heridos",
+"n3": "Pérdida de carril con heridos",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 320
+},
+{
+"id": "CAT-321",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Accidente de tránsito con heridos",
+"n3": "Volcamiento con heridos",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 321
+},
+{
+"id": "CAT-322",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Accidente de tránsito sin heridos",
+"n3": "Choque sin heridos",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 322
+},
+{
+"id": "CAT-323",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Accidente de tránsito sin heridos",
+"n3": "Colisión sin heridos",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 323
+},
+{
+"id": "CAT-324",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Accidente de tránsito sin heridos",
+"n3": "Encunetamiento",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 324
+},
+{
+"id": "CAT-325",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Accidente de tránsito sin heridos",
+"n3": "Estrellamiento",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 325
+},
+{
+"id": "CAT-326",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Accidente de tránsito sin heridos",
+"n3": "Atípico sin heridos",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 326
+},
+{
+"id": "CAT-327",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Accidente de tránsito sin heridos",
+"n3": "Pérdida de carril sin heridos",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 327
+},
+{
+"id": "CAT-328",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Accidente de tránsito sin heridos",
+"n3": "Rozamiento",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 328
+},
+{
+"id": "CAT-329",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Accidente de tránsito sin heridos",
+"n3": "Volcamiento sin heridos",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 329
+},
+{
+"id": "CAT-330",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Servicios",
+"n3": "Congestión vehicular",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 330
+},
+{
+"id": "CAT-331",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Servicios",
+"n3": "Denuncias / campañas",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 331
+},
+{
+"id": "CAT-332",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Servicios",
+"n3": "Explosión de neumáticos",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 332
+},
+{
+"id": "CAT-333",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Servicios",
+"n3": "Otros",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 333
+},
+{
+"id": "CAT-334",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Servicios",
+"n3": "Semáforo en mal estado",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 334
+},
+{
+"id": "CAT-335",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Servicios",
+"n3": "Vehículo abandonado",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 335
+},
+{
+"id": "CAT-336",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Servicios",
+"n3": "Vehículo en mal estado",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 336
+},
+{
+"id": "CAT-337",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Servicios",
+"n3": "Vehículo mal estacionado",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 337
+},
+{
+"id": "CAT-338",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Servicios",
+"n3": "Vía cerrada",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 338
+},
+{
+"id": "CAT-339",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Contravenciones de Tránsito",
+"n3": "Alcoholemia transporte público",
+"captura": "T2/T3",
+"alerta": "Roja",
+"fila": 339
+},
+{
+"id": "CAT-340",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Contravenciones de Tránsito",
+"n3": "Conducir sin haber obtenido licencia",
+"captura": "T2/T3",
+"alerta": "Roja",
+"fila": 340
+},
+{
+"id": "CAT-341",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Contravenciones de Tránsito",
+"n3": "Falta de obra a la autoridad",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 341
+},
+{
+"id": "CAT-342",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Contravenciones de Tránsito",
+"n3": "Accidente de tránsito con daños materiales",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 342
+},
+{
+"id": "CAT-343",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Contravenciones de Tránsito",
+"n3": "Personas en los estribos y/o baldes",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 343
+},
+{
+"id": "CAT-344",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Contravenciones de Tránsito",
+"n3": "Transporte público que se niegue a brindar servicio",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 344
+},
+{
+"id": "CAT-345",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Contravenciones de Tránsito",
+"n3": "Adelantamiento peligroso",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 345
+},
+{
+"id": "CAT-346",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Contravenciones de Tránsito",
+"n3": "Obstáculos en la vía",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 346
+},
+{
+"id": "CAT-347",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Contravenciones de Tránsito",
+"n3": "Condiciones técnico mecánicas",
+"captura": "T2/T3",
+"alerta": "Roja",
+"fila": 347
+},
+{
+"id": "CAT-348",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Contravenciones de Tránsito",
+"n3": "Fuera del ámbito geográfico",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 348
+},
+{
+"id": "CAT-349",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Contravenciones de Tránsito",
+"n3": "Evasión pago de peajes",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 349
+},
+{
+"id": "CAT-350",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Contravenciones de Tránsito",
+"n3": "Conduzca en sentido contrario",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 350
+},
+{
+"id": "CAT-351",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Contravenciones de Tránsito",
+"n3": "Taxi sin taxímetro",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 351
+},
+{
+"id": "CAT-352",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Contravenciones de Tránsito",
+"n3": "Sin cinturón el acompañante",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 352
+},
+{
+"id": "CAT-353",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Contravenciones de Tránsito",
+"n3": "Cambio brusco de carril",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 353
+},
+{
+"id": "CAT-354",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Contravenciones de Tránsito",
+"n3": "Carga de combustible con pasajeros",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 354
+},
+{
+"id": "CAT-355",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Contravenciones de Tránsito",
+"n3": "Conductor que lleva personas/animales/cosas en brazos o sitios no adecuados",
+"captura": "T2/T3",
+"alerta": "Roja",
+"fila": 355
+},
+{
+"id": "CAT-356",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Contravenciones de Tránsito",
+"n3": "Vehículo sin luces",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 356
+},
+{
+"id": "CAT-357",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Contravenciones de Tránsito",
+"n3": "Uso de celular",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 357
+},
+{
+"id": "CAT-358",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Contravenciones de Tránsito",
+"n3": "Transporte público incumple tarifas",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 358
+},
+{
+"id": "CAT-359",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Contravenciones de Tránsito",
+"n3": "Vehículo con luces apagadas",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 359
+},
+{
+"id": "CAT-360",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Contravenciones de Tránsito",
+"n3": "Falta de obra o palabra a los usuarios",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 360
+},
+{
+"id": "CAT-361",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Contravenciones de Tránsito",
+"n3": "Sin cinturón de seguridad",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 361
+},
+{
+"id": "CAT-362",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Contravenciones de Tránsito",
+"n3": "Exceso de velocidad fuera del rango moderado",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 362
+},
+{
+"id": "CAT-363",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Contravenciones de Tránsito",
+"n3": "Competencias en vía pública",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 363
+},
+{
+"id": "CAT-364",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Contravenciones de Tránsito",
+"n3": "Exceso de velocidad dentro del rango moderado",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 364
+},
+{
+"id": "CAT-365",
+"n1": "SERVICIO DE TRANSITO Y MOVILIDAD",
+"n2": "Contravenciones de Tránsito",
+"n3": "Transporte urbano con puertas abiertas",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 365
+},
+{
+"id": "CAT-367",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Asistencia",
+"n3": "Abastecimiento de agua",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 367
+},
+{
+"id": "CAT-368",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Asistencia",
+"n3": "Cerrar hidrante",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 368
+},
+{
+"id": "CAT-369",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Asistencia",
+"n3": "Lavar calzada",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 369
+},
+{
+"id": "CAT-370",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Asistencia",
+"n3": "Simulacro",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 370
+},
+{
+"id": "CAT-371",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Asistencia",
+"n3": "Evaluación de daños a infraestructura",
+"captura": "T2/T3",
+"alerta": "Sin alerta en catálogo",
+"fila": 371
+},
+{
+"id": "CAT-372",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Atención",
+"n3": "Derrame de combustible",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 372
+},
+{
+"id": "CAT-373",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Atención",
+"n3": "Fuga de gas",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 373
+},
+{
+"id": "CAT-374",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Atención",
+"n3": "Materiales peligrosos",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 374
+},
+{
+"id": "CAT-375",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Incendios",
+"n3": "Conato",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 375
+},
+{
+"id": "CAT-376",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Incendios",
+"n3": "Estructural",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 376
+},
+{
+"id": "CAT-377",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Incendios",
+"n3": "Forestal",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 377
+},
+{
+"id": "CAT-378",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Incendios",
+"n3": "Pasto, maleza, chaparral, llano seco, basura",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 378
+},
+{
+"id": "CAT-379",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Incendios",
+"n3": "Vehicular",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 379
+},
+{
+"id": "CAT-380",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Rescate",
+"n3": "Abrir viviendas / vehículos",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 380
+},
+{
+"id": "CAT-381",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Rescate",
+"n3": "Acuáticos",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 381
+},
+{
+"id": "CAT-382",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Rescate",
+"n3": "Altura",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 382
+},
+{
+"id": "CAT-383",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Rescate",
+"n3": "Animales",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 383
+},
+{
+"id": "CAT-384",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Rescate",
+"n3": "Ascensores",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 384
+},
+{
+"id": "CAT-385",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Rescate",
+"n3": "Aviatorio",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 385
+},
+{
+"id": "CAT-386",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Rescate",
+"n3": "Derrumbe / deslave",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 386
+},
+{
+"id": "CAT-387",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Rescate",
+"n3": "Espacios confinados",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 387
+},
+{
+"id": "CAT-388",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Rescate",
+"n3": "Estructuras colapsadas",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 388
+},
+{
+"id": "CAT-389",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Rescate",
+"n3": "Inundación",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 389
+},
+{
+"id": "CAT-390",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Rescate",
+"n3": "Montaña",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 390
+},
+{
+"id": "CAT-391",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Rescate",
+"n3": "Vehiculares",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 391
+},
+{
+"id": "CAT-392",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Accidente de tránsito",
+"n3": "Atropello",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 392
+},
+{
+"id": "CAT-393",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Accidente de tránsito",
+"n3": "Caído de vehículo en movimiento",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 393
+},
+{
+"id": "CAT-394",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Accidente de tránsito",
+"n3": "Colisión y/o choque",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 394
+},
+{
+"id": "CAT-395",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Accidente de tránsito",
+"n3": "Incidente avión",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 395
+},
+{
+"id": "CAT-396",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Accidente de tránsito",
+"n3": "Incidente barco / bote",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 396
+},
+{
+"id": "CAT-397",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Accidente de tránsito",
+"n3": "Incidente en moto",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 397
+},
+{
+"id": "CAT-398",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Accidente de tránsito",
+"n3": "Incidente tren",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 398
+},
+{
+"id": "CAT-399",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Accidente de tránsito",
+"n3": "Volcamiento",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 399
+},
+{
+"id": "CAT-400",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Consulta médica",
+"n3": "Sin desglose (nivel 2)",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 400
+},
+{
+"id": "CAT-401",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Eventos clínicos",
+"n3": "Alteración consciencia / lipotimia",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 401
+},
+{
+"id": "CAT-402",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Eventos clínicos",
+"n3": "Alza térmica - fiebre",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 402
+},
+{
+"id": "CAT-403",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Eventos clínicos",
+"n3": "Cefalea - dolor de cabeza",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 403
+},
+{
+"id": "CAT-404",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Eventos clínicos",
+"n3": "Convulsión / epilepsia",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 404
+},
+{
+"id": "CAT-405",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Eventos clínicos",
+"n3": "Crisis emocional - trastorno disociativo",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 405
+},
+{
+"id": "CAT-406",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Eventos clínicos",
+"n3": "Diabetes",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 406
+},
+{
+"id": "CAT-407",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Eventos clínicos",
+"n3": "Dolor torácico / precordial",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 407
+},
+{
+"id": "CAT-408",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Eventos clínicos",
+"n3": "Evento cerebro vascular",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 408
+},
+{
+"id": "CAT-409",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Eventos clínicos",
+"n3": "Hipertensión",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 409
+},
+{
+"id": "CAT-410",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Eventos clínicos",
+"n3": "Hipotermia",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 410
+},
+{
+"id": "CAT-411",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Eventos clínicos",
+"n3": "Insolación / golpe de calor",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 411
+},
+{
+"id": "CAT-412",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Eventos clínicos",
+"n3": "Mal estado general",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 412
+},
+{
+"id": "CAT-413",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Eventos clínicos",
+"n3": "Paro cardiaco",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 413
+},
+{
+"id": "CAT-414",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Eventos clínicos",
+"n3": "Problemas columna vertebral",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 414
+},
+{
+"id": "CAT-415",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Eventos clínicos",
+"n3": "Problemas digestivos",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 415
+},
+{
+"id": "CAT-416",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Eventos clínicos",
+"n3": "Problemas genito-urinarios",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 416
+},
+{
+"id": "CAT-417",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Eventos clínicos",
+"n3": "Problemas respiratorios / dificultad respiratoria",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 417
+},
+{
+"id": "CAT-418",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Eventos gineco-obstétricos",
+"n3": "Amenaza y/o aborto",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 418
+},
+{
+"id": "CAT-419",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Eventos gineco-obstétricos",
+"n3": "Dolor pélvico",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 419
+},
+{
+"id": "CAT-420",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Eventos gineco-obstétricos",
+"n3": "Parto",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 420
+},
+{
+"id": "CAT-421",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Eventos gineco-obstétricos",
+"n3": "Problemas en el embarazo",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 421
+},
+{
+"id": "CAT-422",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Eventos gineco-obstétricos",
+"n3": "Sangrado vaginal / metrorragia",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 422
+},
+{
+"id": "CAT-423",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Intoxicaciones / envenenamiento",
+"n3": "Alcohol",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 423
+},
+{
+"id": "CAT-424",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Intoxicaciones / envenenamiento",
+"n3": "Alergias / anafilaxis",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 424
+},
+{
+"id": "CAT-425",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Intoxicaciones / envenenamiento",
+"n3": "Alimentos",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 425
+},
+{
+"id": "CAT-426",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Intoxicaciones / envenenamiento",
+"n3": "Drogas",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 426
+},
+{
+"id": "CAT-427",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Intoxicaciones / envenenamiento",
+"n3": "Fármacos",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 427
+},
+{
+"id": "CAT-428",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Intoxicaciones / envenenamiento",
+"n3": "Gases",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 428
+},
+{
+"id": "CAT-429",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Intoxicaciones / envenenamiento",
+"n3": "Productos químicos",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 429
+},
+{
+"id": "CAT-430",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Transporte secundario",
+"n3": "Sin desglose (nivel 2)",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 430
+},
+{
+"id": "CAT-431",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Traumatismos / lesiones / caídas",
+"n3": "Agresión sexual",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 431
+},
+{
+"id": "CAT-432",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Traumatismos / lesiones / caídas",
+"n3": "Amputación",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 432
+},
+{
+"id": "CAT-433",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Traumatismos / lesiones / caídas",
+"n3": "Atrapado / aplastado",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 433
+},
+{
+"id": "CAT-434",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Traumatismos / lesiones / caídas",
+"n3": "Caída mayor altura",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 434
+},
+{
+"id": "CAT-435",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Traumatismos / lesiones / caídas",
+"n3": "Caída propia altura",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 435
+},
+{
+"id": "CAT-436",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Traumatismos / lesiones / caídas",
+"n3": "Explosión",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 436
+},
+{
+"id": "CAT-437",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Traumatismos / lesiones / caídas",
+"n3": "Herida / agresión animal",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 437
+},
+{
+"id": "CAT-438",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Traumatismos / lesiones / caídas",
+"n3": "Herida / lesión abdomen",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 438
+},
+{
+"id": "CAT-439",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Traumatismos / lesiones / caídas",
+"n3": "Herida / lesión cabeza",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 439
+},
+{
+"id": "CAT-440",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Traumatismos / lesiones / caídas",
+"n3": "Herida / lesión columna",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 440
+},
+{
+"id": "CAT-441",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Traumatismos / lesiones / caídas",
+"n3": "Herida / lesión cuello",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 441
+},
+{
+"id": "CAT-442",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Traumatismos / lesiones / caídas",
+"n3": "Herida / lesión extremidades",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 442
+},
+{
+"id": "CAT-443",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Traumatismos / lesiones / caídas",
+"n3": "Herida / lesión pelvis",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 443
+},
+{
+"id": "CAT-444",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Traumatismos / lesiones / caídas",
+"n3": "Herida / lesión tórax",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 444
+},
+{
+"id": "CAT-445",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Traumatismos / lesiones / caídas",
+"n3": "Herida arma blanca / arma de fuego",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 445
+},
+{
+"id": "CAT-446",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Traumatismos / lesiones / caídas",
+"n3": "Inconsciente sin causa aparente",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 446
+},
+{
+"id": "CAT-447",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Traumatismos / lesiones / caídas",
+"n3": "Inmersión en líquidos",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 447
+},
+{
+"id": "CAT-448",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Traumatismos / lesiones / caídas",
+"n3": "Intento de suicidio / autolítico",
+"captura": "T1",
+"alerta": "Rojo",
+"fila": 448
+},
+{
+"id": "CAT-449",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Traumatismos / lesiones / caídas",
+"n3": "Múltiples heridas / lesiones",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 449
+},
+{
+"id": "CAT-450",
+"n1": "SERVICIO DE GESTION DE SINIESTROS",
+"n2": "Traumatismos / lesiones / caídas",
+"n3": "Quemaduras",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 450
+},
+{
+"id": "CAT-452",
+"n1": "SERVICIO DE GESTION DE RIESGOS",
+"n2": "Amenazas naturales",
+"n3": "Biológico",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 452
+},
+{
+"id": "CAT-453",
+"n1": "SERVICIO DE GESTION DE RIESGOS",
+"n2": "Amenazas naturales",
+"n3": "Geológico",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 453
+},
+{
+"id": "CAT-454",
+"n1": "SERVICIO DE GESTION DE RIESGOS",
+"n2": "Amenazas naturales",
+"n3": "Hidrometeorológico",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 454
+},
+{
+"id": "CAT-455",
+"n1": "SERVICIO DE GESTION DE RIESGOS",
+"n2": "Amenazas antrópicas",
+"n3": "Amenazas de Degradación Ambiental",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 455
+},
+{
+"id": "CAT-456",
+"n1": "SERVICIO DE GESTION DE RIESGOS",
+"n2": "Amenazas antrópicas",
+"n3": "Amenazas tecnológicas",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 456
+},
+{
+"id": "CAT-457",
+"n1": "SERVICIO DE GESTION DE RIESGOS",
+"n2": "Amenazas sociales",
+"n3": "Desplazados forzosos",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 457
+},
+{
+"id": "CAT-458",
+"n1": "SERVICIO DE GESTION DE RIESGOS",
+"n2": "Amenazas sociales",
+"n3": "Perturbación en eventos masivos",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 458
+},
+{
+"id": "CAT-460",
+"n1": "SERVICIO MILITAR",
+"n2": "Apoyo otras instituciones del estado",
+"n3": "Agencia de regulación y control de energía y recursos naturales no renovables (ARC)",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 460
+},
+{
+"id": "CAT-461",
+"n1": "SERVICIO MILITAR",
+"n2": "Apoyo otras instituciones del estado",
+"n3": "Consejo nacional electoral",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 461
+},
+{
+"id": "CAT-462",
+"n1": "SERVICIO MILITAR",
+"n2": "Apoyo otras instituciones del estado",
+"n3": "Gobiernos autónomos desentralizados (GADS)",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 462
+},
+{
+"id": "CAT-463",
+"n1": "SERVICIO MILITAR",
+"n2": "Apoyo otras instituciones del estado",
+"n3": "Ministerio de salúd pública (MSP)",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 463
+},
+{
+"id": "CAT-464",
+"n1": "SERVICIO MILITAR",
+"n2": "Apoyo otras instituciones del estado",
+"n3": "Ministerio del ambiente (MAE)",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 464
+},
+{
+"id": "CAT-465",
+"n1": "SERVICIO MILITAR",
+"n2": "Apoyo otras instituciones del estado",
+"n3": "Otras Instituciones del Estado",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 465
+},
+{
+"id": "CAT-466",
+"n1": "SERVICIO MILITAR",
+"n2": "Apoyo otras instituciones del estado",
+"n3": "Policía nacional (PPNN)",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 466
+},
+{
+"id": "CAT-467",
+"n1": "SERVICIO MILITAR",
+"n2": "Apoyo otras instituciones del estado",
+"n3": "Servicio nacional de gestión de riesgos y emergencias (SNGRE)",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 467
+},
+{
+"id": "CAT-468",
+"n1": "SERVICIO MILITAR",
+"n2": "Apoyo otras instituciones del estado",
+"n3": "Servicio de protección presidencial (SSPP)",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 468
+},
+{
+"id": "CAT-469",
+"n1": "SERVICIO MILITAR",
+"n2": "Apoyo otras instituciones del estado",
+"n3": "Servicio nacional de aduana del ecuador (SENAE)",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 469
+},
+{
+"id": "CAT-470",
+"n1": "SERVICIO MILITAR",
+"n2": "Control de armas munición y explosivos",
+"n3": "Control de materiales peligrosos",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 470
+},
+{
+"id": "CAT-471",
+"n1": "SERVICIO MILITAR",
+"n2": "Control de armas munición y explosivos",
+"n3": "Decomiso de armas, municiones y explosivos",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 471
+},
+{
+"id": "CAT-472",
+"n1": "SERVICIO MILITAR",
+"n2": "Control de armas munición y explosivos",
+"n3": "Destrucción de material explosivo y/o armamento",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 472
+},
+{
+"id": "CAT-473",
+"n1": "SERVICIO MILITAR",
+"n2": "Control de armas munición y explosivos",
+"n3": "Otros control de armas, municiones y explosivos",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 473
+},
+{
+"id": "CAT-474",
+"n1": "SERVICIO MILITAR",
+"n2": "Control de armas munición y explosivos",
+"n3": "Retén militar",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 474
+},
+{
+"id": "CAT-475",
+"n1": "SERVICIO MILITAR",
+"n2": "Espacios acuáticos",
+"n3": "Accidentes de embarcaciones",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 475
+},
+{
+"id": "CAT-476",
+"n1": "SERVICIO MILITAR",
+"n2": "Espacios acuáticos",
+"n3": "Control de embarcaciones marítimas",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 476
+},
+{
+"id": "CAT-477",
+"n1": "SERVICIO MILITAR",
+"n2": "Espacios acuáticos",
+"n3": "Derrame de hidrocarburos",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 477
+},
+{
+"id": "CAT-478",
+"n1": "SERVICIO MILITAR",
+"n2": "Espacios acuáticos",
+"n3": "Embarcaciones extraviadas",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 478
+},
+{
+"id": "CAT-479",
+"n1": "SERVICIO MILITAR",
+"n2": "Espacios acuáticos",
+"n3": "Naufragio",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 479
+},
+{
+"id": "CAT-480",
+"n1": "SERVICIO MILITAR",
+"n2": "Espacios acuáticos",
+"n3": "Otras actividades en espacios acuáticos",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 480
+},
+{
+"id": "CAT-481",
+"n1": "SERVICIO MILITAR",
+"n2": "Espacios acuáticos",
+"n3": "Piratería y delincuencia común",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 481
+},
+{
+"id": "CAT-482",
+"n1": "SERVICIO MILITAR",
+"n2": "Espacios aéreos",
+"n3": "Control de espacio aéreo",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 482
+},
+{
+"id": "CAT-483",
+"n1": "SERVICIO MILITAR",
+"n2": "Espacios aéreos",
+"n3": "Operaciones militares aéreas",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 483
+},
+{
+"id": "CAT-484",
+"n1": "SERVICIO MILITAR",
+"n2": "Protección de frontera",
+"n3": "Control de pasos ilegales",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 484
+},
+{
+"id": "CAT-485",
+"n1": "SERVICIO MILITAR",
+"n2": "Protección de frontera",
+"n3": "Grupos ilegales armados",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 485
+},
+{
+"id": "CAT-486",
+"n1": "SERVICIO MILITAR",
+"n2": "Protección de frontera",
+"n3": "Narcotráfico",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 486
+},
+{
+"id": "CAT-487",
+"n1": "SERVICIO MILITAR",
+"n2": "Protección de frontera",
+"n3": "Control del límite político internacional",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 487
+},
+{
+"id": "CAT-488",
+"n1": "SERVICIO MILITAR",
+"n2": "Protección de frontera",
+"n3": "Otras actividades de protección de fronteras",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 488
+},
+{
+"id": "CAT-489",
+"n1": "SERVICIO MILITAR",
+"n2": "Protección de frontera",
+"n3": "Patrullajes fluviales",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 489
+},
+{
+"id": "CAT-490",
+"n1": "SERVICIO MILITAR",
+"n2": "Protección de frontera",
+"n3": "Reconocimiento Hipomóvil",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 490
+},
+{
+"id": "CAT-491",
+"n1": "SERVICIO MILITAR",
+"n2": "Seguridad de áreas estratégicas",
+"n3": "Control hidrocarburos",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 491
+},
+{
+"id": "CAT-492",
+"n1": "SERVICIO MILITAR",
+"n2": "Seguridad de áreas estratégicas",
+"n3": "Seguridad de infraestructura",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 492
+},
+{
+"id": "CAT-493",
+"n1": "SERVICIO MILITAR",
+"n2": "Seguridad de áreas estratégicas",
+"n3": "Otras actividades de seguridad de áreas",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 493
+},
+{
+"id": "CAT-494",
+"n1": "SERVICIO MILITAR",
+"n2": "Contribuir a la paz regional y mundial",
+"n3": "Desminado Humanitario",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 494
+},
+{
+"id": "CAT-495",
+"n1": "SERVICIO MILITAR",
+"n2": "Actividades de entrenamiento militar",
+"n3": "Práctica de tiro",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 495
+},
+{
+"id": "CAT-496",
+"n1": "SERVICIO MILITAR",
+"n2": "Actividades de entrenamiento militar",
+"n3": "Entrenamiento en embarcaciones",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 496
+},
+{
+"id": "CAT-497",
+"n1": "SERVICIO MILITAR",
+"n2": "Actividades de entrenamiento militar",
+"n3": "Entrenamiento en aeronaves",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 497
+},
+{
+"id": "CAT-498",
+"n1": "SERVICIO MILITAR",
+"n2": "Actividades de entrenamiento militar",
+"n3": "Movimiento de personal vía terrestre",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 498
+},
+{
+"id": "CAT-499",
+"n1": "SERVICIO MILITAR",
+"n2": "Actividades de entrenamiento militar",
+"n3": "Otras actividades de entrenamiento militar",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 499
+},
+{
+"id": "CAT-501",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Agua potable",
+"n3": "Agua contaminada",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 501
+},
+{
+"id": "CAT-502",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Agua potable",
+"n3": "Fuga de agua",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 502
+},
+{
+"id": "CAT-503",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Agua potable",
+"n3": "Suspensión del servicio",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 503
+},
+{
+"id": "CAT-504",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Alcantarillado",
+"n3": "Falta de accesorios",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 504
+},
+{
+"id": "CAT-505",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Alcantarillado",
+"n3": "Rotura",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 505
+},
+{
+"id": "CAT-506",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Alcantarillado",
+"n3": "Taponamiento",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 506
+},
+{
+"id": "CAT-507",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Alerta / seguridad",
+"n3": "Acogimiento de personas en estado vulnerable",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 507
+},
+{
+"id": "CAT-508",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Alerta / seguridad",
+"n3": "Comercio autónomo",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 508
+},
+{
+"id": "CAT-509",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Alerta / seguridad",
+"n3": "Contaminación auditiva (ruidos)",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 509
+},
+{
+"id": "CAT-510",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Alerta / seguridad",
+"n3": "Contaminación visual",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 510
+},
+{
+"id": "CAT-511",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Alerta / seguridad",
+"n3": "Control de permisos",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 511
+},
+{
+"id": "CAT-512",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Alerta / seguridad",
+"n3": "Control parqueo zonas permitidas",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 512
+},
+{
+"id": "CAT-513",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Alerta / seguridad",
+"n3": "Daño a la propiedad pública",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 513
+},
+{
+"id": "CAT-514",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Alerta / seguridad",
+"n3": "Denuncias arrojo de escombros y basura",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 514
+},
+{
+"id": "CAT-515",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Alerta / seguridad",
+"n3": "Maltrato animal",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 515
+},
+{
+"id": "CAT-516",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Apoyo institucional",
+"n3": "Sin desglose (nivel 2)",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 516
+},
+{
+"id": "CAT-517",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Aseo y limpieza",
+"n3": "Daños soterramiento contenedores",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 517
+},
+{
+"id": "CAT-518",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Aseo y limpieza",
+"n3": "Incidentes con el equipo de aseo y limpieza",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 518
+},
+{
+"id": "CAT-519",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Aseo y limpieza",
+"n3": "Obstrucción de espacios públicos",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 519
+},
+{
+"id": "CAT-520",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Aseo y limpieza",
+"n3": "Sin servicio",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 520
+},
+{
+"id": "CAT-521",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Coordinación / apoyo institucional",
+"n3": "Apoyo accidentes de tránsito",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 521
+},
+{
+"id": "CAT-522",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Coordinación / apoyo institucional",
+"n3": "Apoyo en detención presuntos delincuentes",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 522
+},
+{
+"id": "CAT-523",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Coordinación / apoyo institucional",
+"n3": "Apoyo incendios forestales",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 523
+},
+{
+"id": "CAT-524",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Coordinación / apoyo institucional",
+"n3": "Apoyo inundaciones y deslizamientos",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 524
+},
+{
+"id": "CAT-525",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Coordinación / apoyo institucional",
+"n3": "Apoyo, seguridad y control transporte público",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 525
+},
+{
+"id": "CAT-526",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Coordinación / apoyo institucional",
+"n3": "Disuasión y control de contraventores",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 526
+},
+{
+"id": "CAT-527",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Coordinación / apoyo institucional",
+"n3": "Seguimiento movilizaciones en masa y eventos artísticos",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 527
+},
+{
+"id": "CAT-528",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Energía eléctrica",
+"n3": "Daños postes",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 528
+},
+{
+"id": "CAT-529",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Energía eléctrica",
+"n3": "Sin servicio",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 529
+},
+{
+"id": "CAT-530",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Mantenimiento en vías y espacios públicos",
+"n3": "Daños de vías",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 530
+},
+{
+"id": "CAT-531",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Mantenimiento en vías y espacios públicos",
+"n3": "Obstrucción espacios públicos",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 531
+},
+{
+"id": "CAT-532",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Parque nacional galápagos",
+"n3": "Actividades no permitidas en áreas protegidas",
+"captura": "T1",
+"alerta": "Rojo",
+"fila": 532
+},
+{
+"id": "CAT-533",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Parque nacional galápagos",
+"n3": "Animales",
+"captura": "T1",
+"alerta": "Rojo",
+"fila": 533
+},
+{
+"id": "CAT-534",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Parque nacional galápagos",
+"n3": "Contaminación de ecosistemas",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 534
+},
+{
+"id": "CAT-535",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Parque nacional galápagos",
+"n3": "Contrabando",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 535
+},
+{
+"id": "CAT-536",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Parque nacional galápagos",
+"n3": "Derrame de combustible",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 536
+},
+{
+"id": "CAT-537",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Parque nacional galápagos",
+"n3": "Pesca ilegal",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 537
+},
+{
+"id": "CAT-538",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Parque nacional galápagos",
+"n3": "Varamiento / encallamiento de embarcaciones",
+"captura": "T2/T3",
+"alerta": "Naranja",
+"fila": 538
+},
+{
+"id": "CAT-539",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Parque nacional galápagos",
+"n3": "Visita de lugares restringidos (turismo)",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 539
+},
+{
+"id": "CAT-540",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Libadores - GAD",
+"n3": "Sin desglose (nivel 2)",
+"captura": "T2/T3",
+"alerta": "Sin alerta en catálogo",
+"fila": 540
+},
+{
+"id": "CAT-542",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Alarma comunitaria (interinstitucional)",
+"n3": "Robo a personas",
+"captura": "T2/T3",
+"alerta": "Roja",
+"fila": 542
+},
+{
+"id": "CAT-543",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Alarma comunitaria (interinstitucional)",
+"n3": "Robo a domicilios",
+"captura": "T2/T3",
+"alerta": "Roja",
+"fila": 543
+},
+{
+"id": "CAT-544",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Alarma comunitaria (interinstitucional)",
+"n3": "Robo a vehículos",
+"captura": "T2/T3",
+"alerta": "Roja",
+"fila": 544
+},
+{
+"id": "CAT-545",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Alarma comunitaria (interinstitucional)",
+"n3": "Robo agravado",
+"captura": "T2/T3",
+"alerta": "Roja",
+"fila": 545
+},
+{
+"id": "CAT-546",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Alarma comunitaria (interinstitucional)",
+"n3": "Incendios forestales",
+"captura": "T2/T3",
+"alerta": "Roja",
+"fila": 546
+},
+{
+"id": "CAT-547",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Alarma comunitaria (interinstitucional)",
+"n3": "Desastres",
+"captura": "T2/T3",
+"alerta": "Roja",
+"fila": 547
+},
+{
+"id": "CAT-548",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Alarma comunitaria (interinstitucional)",
+"n3": "Homicidios",
+"captura": "T2/T3",
+"alerta": "Roja",
+"fila": 548
+},
+{
+"id": "CAT-549",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Alarma comunitaria (competencia Municipal)",
+"n3": "Libadores",
+"captura": "T2/T3",
+"alerta": "Azul",
+"fila": 549
+},
+{
+"id": "CAT-550",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Alarma comunitaria (competencia Municipal)",
+"n3": "Personas de Calle",
+"captura": "T2/T3",
+"alerta": "Azul",
+"fila": 550
+},
+{
+"id": "CAT-551",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Alarma comunitaria (competencia Municipal)",
+"n3": "Escándalos",
+"captura": "T2/T3",
+"alerta": "Azul",
+"fila": 551
+},
+{
+"id": "CAT-552",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Alarma comunitaria (competencia Municipal)",
+"n3": "Otros",
+"captura": "T2/T3",
+"alerta": "Azul",
+"fila": 552
+},
+{
+"id": "CAT-553",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Código Plata",
+"n3": "Circenses",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 553
+},
+{
+"id": "CAT-554",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Código Plata",
+"n3": "Limpia Parabrisas (semáforos / intersecciones viales)",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 554
+},
+{
+"id": "CAT-555",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Código Rojo",
+"n3": "Desalojo Comerciantes Autónomos",
+"captura": "T2/T3",
+"alerta": "Rojo",
+"fila": 555
+},
+{
+"id": "CAT-556",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Código Azul",
+"n3": "Desalojo Personas en estado de calle",
+"captura": "T2/T3",
+"alerta": "Azul",
+"fila": 556
+},
+{
+"id": "CAT-557",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Código Verde",
+"n3": "Desalojo de Libadores",
+"captura": "T2/T3",
+"alerta": "Verde",
+"fila": 557
+},
+{
+"id": "CAT-558",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Aseo y Limpieza",
+"n3": "Contenedores de basura lleno",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 558
+},
+{
+"id": "CAT-559",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Aseo y Limpieza",
+"n3": "Daños/Choques Contenedores",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 559
+},
+{
+"id": "CAT-560",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Aseo y Limpieza",
+"n3": "Incendios en Contenedores",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 560
+},
+{
+"id": "CAT-561",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Aseo y Limpieza",
+"n3": "Obstrucción por basura",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 561
+},
+{
+"id": "CAT-562",
+"n1": "SERVICIOS MUNICIPALES",
+"n2": "Aseo y Limpieza",
+"n3": "Sin servicio de aseo",
+"captura": "T2/T3",
+"alerta": "Amarilla",
+"fila": 562
+}
+]

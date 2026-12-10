@@ -1,0 +1,13 @@
+# secretos y copias de la base: nunca se suben
+.env
+.env.*
+!.env.example
+respaldos/
+*.dump
+
+csc-sim/reportes/*
+!csc-sim/reportes/.keep
+__pycache__/
+node_modules/
+dist/
+.DS_Store

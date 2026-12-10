@@ -1,0 +1,889 @@
+{
+"escenas": {
+"calle_vehiculos": {
+"descripcion": "Tránsito en vía urbana",
+"archivos": [
+"/escenas/calle_vehiculos-1.jpg",
+"/escenas/calle_vehiculos-2.jpg"
+]
+},
+"choque": {
+"descripcion": "Colisión entre vehículos",
+"archivos": [
+"/escenas/choque-1.jpg",
+"/escenas/choque-2.jpg"
+]
+},
+"atropello": {
+"descripcion": "Peatón en la calzada junto a vehículo detenido",
+"archivos": [
+"/escenas/atropello-1.jpg",
+"/escenas/atropello-2.jpg"
+]
+},
+"moto_caida": {
+"descripcion": "Motocicleta caída en la vía",
+"archivos": [
+"/escenas/moto_caida-1.jpg",
+"/escenas/moto_caida-2.jpg"
+]
+},
+"congestion": {
+"descripcion": "Congestión vehicular",
+"archivos": [
+"/escenas/congestion-1.jpg",
+"/escenas/congestion-2.jpg"
+]
+},
+"bus": {
+"descripcion": "Transporte público en parada",
+"archivos": [
+"/escenas/bus-1.jpg",
+"/escenas/bus-2.jpg"
+]
+},
+"persona_caida": {
+"descripcion": "Persona caída en la acera",
+"archivos": [
+"/escenas/persona_caida-1.jpg",
+"/escenas/persona_caida-2.jpg"
+]
+},
+"ambulancia": {
+"descripcion": "Atención prehospitalaria en la vía",
+"archivos": [
+"/escenas/ambulancia-1.jpg",
+"/escenas/ambulancia-2.jpg"
+]
+},
+"multitud": {
+"descripcion": "Concentración de personas en espacio público",
+"archivos": [
+"/escenas/multitud-1.jpg",
+"/escenas/multitud-2.jpg"
+]
+},
+"marcha": {
+"descripcion": "Marcha con pancartas",
+"archivos": [
+"/escenas/marcha-1.jpg",
+"/escenas/marcha-2.jpg"
+]
+},
+"rina": {
+"descripcion": "Personas en confrontación (siluetas)",
+"archivos": [
+"/escenas/rina-1.jpg",
+"/escenas/rina-2.jpg"
+]
+},
+"calle_noche": {
+"descripcion": "Vía urbana con baja iluminación",
+"archivos": [
+"/escenas/calle_noche-1.jpg",
+"/escenas/calle_noche-2.jpg"
+]
+},
+"persona_sospechosa": {
+"descripcion": "Persona junto a vehículo estacionado",
+"archivos": [
+"/escenas/persona_sospechosa-1.jpg",
+"/escenas/persona_sospechosa-2.jpg"
+]
+},
+"robo_domicilio": {
+"descripcion": "Vivienda con acceso forzado",
+"archivos": [
+"/escenas/robo_domicilio-1.jpg",
+"/escenas/robo_domicilio-2.jpg"
+]
+},
+"local_comercial": {
+"descripcion": "Fachada de locales comerciales",
+"archivos": [
+"/escenas/local_comercial-1.jpg",
+"/escenas/local_comercial-2.jpg"
+]
+},
+"banco": {
+"descripcion": "Entidad financiera y vehículo blindado",
+"archivos": [
+"/escenas/banco-1.jpg",
+"/escenas/banco-2.jpg"
+]
+},
+"incendio_estructural": {
+"descripcion": "Incendio en edificación",
+"archivos": [
+"/escenas/incendio_estructural-1.jpg",
+"/escenas/incendio_estructural-2.jpg"
+]
+},
+"incendio_forestal": {
+"descripcion": "Incendio en vegetación de ladera",
+"archivos": [
+"/escenas/incendio_forestal-1.jpg",
+"/escenas/incendio_forestal-2.jpg"
+]
+},
+"humo_basura": {
+"descripcion": "Fuego en contenedor de basura",
+"archivos": [
+"/escenas/humo_basura-1.jpg",
+"/escenas/humo_basura-2.jpg"
+]
+},
+"inundacion": {
+"descripcion": "Calle anegada",
+"archivos": [
+"/escenas/inundacion-1.jpg",
+"/escenas/inundacion-2.jpg"
+]
+},
+"deslizamiento": {
+"descripcion": "Material de deslizamiento sobre la vía",
+"archivos": [
+"/escenas/deslizamiento-1.jpg",
+"/escenas/deslizamiento-2.jpg"
+]
+},
+"fuga_agua": {
+"descripcion": "Fuga de agua en la calzada",
+"archivos": [
+"/escenas/fuga_agua-1.jpg",
+"/escenas/fuga_agua-2.jpg"
+]
+},
+"alcantarilla": {
+"descripcion": "Pozo de alcantarillado abierto",
+"archivos": [
+"/escenas/alcantarilla-1.jpg",
+"/escenas/alcantarilla-2.jpg"
+]
+},
+"poste_caido": {
+"descripcion": "Poste y cableado caídos",
+"archivos": [
+"/escenas/poste_caido-1.jpg",
+"/escenas/poste_caido-2.jpg"
+]
+},
+"contenedor_lleno": {
+"descripcion": "Contenedores de basura desbordados",
+"archivos": [
+"/escenas/contenedor_lleno-1.jpg",
+"/escenas/contenedor_lleno-2.jpg"
+]
+},
+"vendedor": {
+"descripcion": "Comercio informal en espacio público",
+"archivos": [
+"/escenas/vendedor-1.jpg",
+"/escenas/vendedor-2.jpg"
+]
+},
+"personas_calle": {
+"descripcion": "Persona en situación de calle en portal",
+"archivos": [
+"/escenas/personas_calle-1.jpg",
+"/escenas/personas_calle-2.jpg"
+]
+},
+"libadores": {
+"descripcion": "Grupo con bebidas en área verde",
+"archivos": [
+"/escenas/libadores-1.jpg",
+"/escenas/libadores-2.jpg"
+]
+},
+"semaforo": {
+"descripcion": "Intersección semaforizada con persona en la calzada",
+"archivos": [
+"/escenas/semaforo-1.jpg",
+"/escenas/semaforo-2.jpg"
+]
+},
+"animal_via": {
+"descripcion": "Animal suelto en la vía",
+"archivos": [
+"/escenas/animal_via-1.jpg",
+"/escenas/animal_via-2.jpg"
+]
+},
+"policia": {
+"descripcion": "Presencia policial en la vía",
+"archivos": [
+"/escenas/policia-1.jpg",
+"/escenas/policia-2.jpg"
+]
+},
+"paquete": {
+"descripcion": "Objeto abandonado acordonado",
+"archivos": [
+"/escenas/paquete-1.jpg",
+"/escenas/paquete-2.jpg"
+]
+},
+"estadio": {
+"descripcion": "Escenario deportivo con público",
+"archivos": [
+"/escenas/estadio-1.jpg",
+"/escenas/estadio-2.jpg"
+]
+},
+"escuela": {
+"descripcion": "Exterior de unidad educativa",
+"archivos": [
+"/escenas/escuela-1.jpg",
+"/escenas/escuela-2.jpg"
+]
+},
+"hospital": {
+"descripcion": "Exterior de casa de salud",
+"archivos": [
+"/escenas/hospital-1.jpg",
+"/escenas/hospital-2.jpg"
+]
+},
+"laguna": {
+"descripcion": "Espejo de agua con embarcación",
+"archivos": [
+"/escenas/laguna-1.jpg",
+"/escenas/laguna-2.jpg"
+]
+},
+"aeronave": {
+"descripcion": "Aeronave en espacio aéreo",
+"archivos": [
+"/escenas/aeronave-1.jpg",
+"/escenas/aeronave-2.jpg"
+]
+},
+"militar": {
+"descripcion": "Vehículo y personal militar",
+"archivos": [
+"/escenas/militar-1.jpg",
+"/escenas/militar-2.jpg"
+]
+},
+"frontera": {
+"descripcion": "Punto de control en vía rural",
+"archivos": [
+"/escenas/frontera-1.jpg",
+"/escenas/frontera-2.jpg"
+]
+},
+"derrame": {
+"descripcion": "Derrame de líquido en la calzada",
+"archivos": [
+"/escenas/derrame-1.jpg",
+"/escenas/derrame-2.jpg"
+]
+},
+"cierre_via": {
+"descripcion": "Vía cerrada con barreras",
+"archivos": [
+"/escenas/cierre_via-1.jpg",
+"/escenas/cierre_via-2.jpg"
+]
+},
+"obras_via": {
+"descripcion": "Daño en la calzada",
+"archivos": [
+"/escenas/obras_via-1.jpg",
+"/escenas/obras_via-2.jpg"
+]
+},
+"parque": {
+"descripcion": "Parque y espacio público",
+"archivos": [
+"/escenas/parque-1.jpg",
+"/escenas/parque-2.jpg"
+]
+},
+"ruido": {
+"descripcion": "Vivienda con reunión nocturna",
+"archivos": [
+"/escenas/ruido-1.jpg",
+"/escenas/ruido-2.jpg"
+]
+},
+"grafiti": {
+"descripcion": "Daño a mobiliario urbano / grafiti",
+"archivos": [
+"/escenas/grafiti-1.jpg",
+"/escenas/grafiti-2.jpg"
+]
+},
+"rescate_altura": {
+"descripcion": "Rescate en altura con escalera",
+"archivos": [
+"/escenas/rescate_altura-1.jpg",
+"/escenas/rescate_altura-2.jpg"
+]
+},
+"rural": {
+"descripcion": "Vía rural",
+"archivos": [
+"/escenas/rural-1.jpg",
+"/escenas/rural-2.jpg"
+]
+}
+},
+"categoria": {
+"CAT-002": "personas_calle",
+"CAT-003": "personas_calle",
+"CAT-004": "personas_calle",
+"CAT-005": "calle_noche",
+"CAT-006": "calle_noche",
+"CAT-007": "calle_noche",
+"CAT-008": "rina",
+"CAT-009": "rina",
+"CAT-010": "rina",
+"CAT-011": "rina",
+"CAT-012": "escuela",
+"CAT-013": "escuela",
+"CAT-014": "paquete",
+"CAT-015": "local_comercial",
+"CAT-016": "local_comercial",
+"CAT-017": "local_comercial",
+"CAT-018": "local_comercial",
+"CAT-019": "hospital",
+"CAT-020": "parque",
+"CAT-021": "rescate_altura",
+"CAT-022": "deslizamiento",
+"CAT-023": "calle_vehiculos",
+"CAT-024": "policia",
+"CAT-025": "policia",
+"CAT-026": "policia",
+"CAT-027": "personas_calle",
+"CAT-028": "policia",
+"CAT-029": "policia",
+"CAT-030": "policia",
+"CAT-031": "policia",
+"CAT-032": "policia",
+"CAT-033": "policia",
+"CAT-034": "policia",
+"CAT-035": "policia",
+"CAT-036": "policia",
+"CAT-037": "policia",
+"CAT-038": "policia",
+"CAT-039": "deslizamiento",
+"CAT-040": "cierre_via",
+"CAT-041": "choque",
+"CAT-042": "deslizamiento",
+"CAT-043": "policia",
+"CAT-044": "policia",
+"CAT-045": "policia",
+"CAT-046": "policia",
+"CAT-047": "policia",
+"CAT-048": "choque",
+"CAT-049": "policia",
+"CAT-050": "policia",
+"CAT-051": "policia",
+"CAT-052": "policia",
+"CAT-053": "policia",
+"CAT-054": "animal_via",
+"CAT-055": "animal_via",
+"CAT-056": "animal_via",
+"CAT-057": "animal_via",
+"CAT-058": "animal_via",
+"CAT-059": "policia",
+"CAT-060": "grafiti",
+"CAT-061": "grafiti",
+"CAT-062": "grafiti",
+"CAT-063": "grafiti",
+"CAT-064": "grafiti",
+"CAT-065": "banco",
+"CAT-066": "grafiti",
+"CAT-067": "grafiti",
+"CAT-068": "derrame",
+"CAT-069": "derrame",
+"CAT-070": "derrame",
+"CAT-071": "calle_noche",
+"CAT-072": "calle_noche",
+"CAT-073": "calle_noche",
+"CAT-074": "calle_noche",
+"CAT-075": "cierre_via",
+"CAT-076": "parque",
+"CAT-077": "parque",
+"CAT-078": "parque",
+"CAT-079": "vendedor",
+"CAT-080": "calle_noche",
+"CAT-081": "calle_noche",
+"CAT-082": "vendedor",
+"CAT-083": "escuela",
+"CAT-084": "vendedor",
+"CAT-085": "calle_noche",
+"CAT-086": "calle_noche",
+"CAT-087": "ruido",
+"CAT-088": "multitud",
+"CAT-089": "ruido",
+"CAT-090": "estadio",
+"CAT-091": "estadio",
+"CAT-092": "estadio",
+"CAT-093": "multitud",
+"CAT-094": "multitud",
+"CAT-095": "animal_via",
+"CAT-096": "multitud",
+"CAT-097": "banco",
+"CAT-098": "banco",
+"CAT-099": "policia",
+"CAT-100": "policia",
+"CAT-101": "policia",
+"CAT-102": "banco",
+"CAT-103": "banco",
+"CAT-104": "banco",
+"CAT-105": "banco",
+"CAT-106": "banco",
+"CAT-107": "policia",
+"CAT-108": "policia",
+"CAT-109": "libadores",
+"CAT-110": "animal_via",
+"CAT-111": "animal_via",
+"CAT-112": "paquete",
+"CAT-113": "vendedor",
+"CAT-114": "marcha",
+"CAT-115": "marcha",
+"CAT-116": "marcha",
+"CAT-117": "marcha",
+"CAT-118": "marcha",
+"CAT-119": "banco",
+"CAT-120": "banco",
+"CAT-121": "rina",
+"CAT-122": "rina",
+"CAT-123": "marcha",
+"CAT-124": "paquete",
+"CAT-125": "policia",
+"CAT-126": "policia",
+"CAT-127": "policia",
+"CAT-128": "policia",
+"CAT-129": "policia",
+"CAT-130": "policia",
+"CAT-131": "policia",
+"CAT-132": "policia",
+"CAT-133": "persona_sospechosa",
+"CAT-134": "policia",
+"CAT-135": "multitud",
+"CAT-136": "multitud",
+"CAT-137": "estadio",
+"CAT-138": "estadio",
+"CAT-139": "estadio",
+"CAT-140": "policia",
+"CAT-141": "policia",
+"CAT-142": "policia",
+"CAT-143": "policia",
+"CAT-144": "estadio",
+"CAT-145": "rina",
+"CAT-146": "animal_via",
+"CAT-147": "calle_noche",
+"CAT-148": "local_comercial",
+"CAT-149": "banco",
+"CAT-150": "robo_domicilio",
+"CAT-151": "calle_noche",
+"CAT-152": "escuela",
+"CAT-153": "local_comercial",
+"CAT-154": "alcantarilla",
+"CAT-155": "persona_sospechosa",
+"CAT-156": "laguna",
+"CAT-157": "persona_sospechosa",
+"CAT-158": "persona_sospechosa",
+"CAT-159": "calle_noche",
+"CAT-160": "calle_noche",
+"CAT-161": "hospital",
+"CAT-162": "banco",
+"CAT-163": "grafiti",
+"CAT-164": "ruido",
+"CAT-165": "ruido",
+"CAT-166": "paquete",
+"CAT-167": "ruido",
+"CAT-168": "ruido",
+"CAT-169": "ruido",
+"CAT-170": "calle_noche",
+"CAT-171": "calle_noche",
+"CAT-172": "calle_noche",
+"CAT-173": "banco",
+"CAT-174": "parque",
+"CAT-175": "vendedor",
+"CAT-176": "calle_noche",
+"CAT-177": "banco",
+"CAT-178": "banco",
+"CAT-179": "banco",
+"CAT-180": "calle_noche",
+"CAT-181": "escuela",
+"CAT-182": "calle_noche",
+"CAT-183": "escuela",
+"CAT-184": "calle_noche",
+"CAT-185": "calle_noche",
+"CAT-186": "escuela",
+"CAT-187": "rina",
+"CAT-188": "banco",
+"CAT-189": "banco",
+"CAT-190": "local_comercial",
+"CAT-191": "robo_domicilio",
+"CAT-192": "robo_domicilio",
+"CAT-193": "robo_domicilio",
+"CAT-194": "atropello",
+"CAT-195": "atropello",
+"CAT-196": "moto_caida",
+"CAT-197": "choque",
+"CAT-198": "choque",
+"CAT-199": "choque",
+"CAT-200": "choque",
+"CAT-201": "choque",
+"CAT-202": "choque",
+"CAT-203": "choque",
+"CAT-204": "choque",
+"CAT-205": "choque",
+"CAT-206": "choque",
+"CAT-207": "choque",
+"CAT-208": "choque",
+"CAT-209": "choque",
+"CAT-210": "choque",
+"CAT-211": "choque",
+"CAT-212": "congestion",
+"CAT-213": "multitud",
+"CAT-214": "choque",
+"CAT-215": "calle_noche",
+"CAT-216": "calle_noche",
+"CAT-217": "persona_sospechosa",
+"CAT-218": "persona_sospechosa",
+"CAT-219": "persona_sospechosa",
+"CAT-220": "calle_noche",
+"CAT-221": "bus",
+"CAT-222": "calle_vehiculos",
+"CAT-223": "calle_vehiculos",
+"CAT-224": "choque",
+"CAT-225": "bus",
+"CAT-226": "bus",
+"CAT-227": "calle_vehiculos",
+"CAT-228": "calle_vehiculos",
+"CAT-229": "calle_vehiculos",
+"CAT-230": "calle_vehiculos",
+"CAT-231": "calle_vehiculos",
+"CAT-232": "calle_vehiculos",
+"CAT-233": "bus",
+"CAT-234": "calle_vehiculos",
+"CAT-235": "calle_vehiculos",
+"CAT-236": "bus",
+"CAT-237": "calle_vehiculos",
+"CAT-238": "calle_vehiculos",
+"CAT-239": "calle_vehiculos",
+"CAT-240": "bus",
+"CAT-241": "calle_vehiculos",
+"CAT-242": "calle_vehiculos",
+"CAT-243": "calle_vehiculos",
+"CAT-244": "calle_vehiculos",
+"CAT-245": "calle_vehiculos",
+"CAT-246": "calle_vehiculos",
+"CAT-247": "bus",
+"CAT-248": "ambulancia",
+"CAT-249": "ambulancia",
+"CAT-250": "ambulancia",
+"CAT-251": "ambulancia",
+"CAT-252": "ambulancia",
+"CAT-253": "ambulancia",
+"CAT-255": "atropello",
+"CAT-256": "moto_caida",
+"CAT-257": "choque",
+"CAT-258": "aeronave",
+"CAT-259": "choque",
+"CAT-260": "choque",
+"CAT-261": "choque",
+"CAT-262": "ambulancia",
+"CAT-263": "ambulancia",
+"CAT-264": "ambulancia",
+"CAT-265": "ambulancia",
+"CAT-266": "ambulancia",
+"CAT-267": "ambulancia",
+"CAT-268": "ambulancia",
+"CAT-269": "ambulancia",
+"CAT-270": "ambulancia",
+"CAT-271": "ambulancia",
+"CAT-272": "marcha",
+"CAT-273": "ambulancia",
+"CAT-274": "marcha",
+"CAT-275": "ambulancia",
+"CAT-276": "ambulancia",
+"CAT-277": "ambulancia",
+"CAT-278": "ambulancia",
+"CAT-279": "ambulancia",
+"CAT-280": "ambulancia",
+"CAT-281": "ambulancia",
+"CAT-282": "ambulancia",
+"CAT-283": "ambulancia",
+"CAT-284": "ambulancia",
+"CAT-285": "ambulancia",
+"CAT-286": "ambulancia",
+"CAT-287": "ambulancia",
+"CAT-288": "ambulancia",
+"CAT-289": "ambulancia",
+"CAT-290": "ambulancia",
+"CAT-291": "ambulancia",
+"CAT-292": "ambulancia",
+"CAT-293": "ambulancia",
+"CAT-294": "rina",
+"CAT-295": "ambulancia",
+"CAT-296": "ambulancia",
+"CAT-297": "persona_caida",
+"CAT-298": "incendio_estructural",
+"CAT-299": "animal_via",
+"CAT-300": "policia",
+"CAT-301": "policia",
+"CAT-302": "ambulancia",
+"CAT-303": "policia",
+"CAT-304": "incendio_estructural",
+"CAT-305": "ambulancia",
+"CAT-306": "laguna",
+"CAT-307": "ambulancia",
+"CAT-308": "ambulancia",
+"CAT-309": "ambulancia",
+"CAT-310": "ambulancia",
+"CAT-312": "atropello",
+"CAT-313": "atropello",
+"CAT-314": "moto_caida",
+"CAT-315": "choque",
+"CAT-316": "choque",
+"CAT-317": "choque",
+"CAT-318": "choque",
+"CAT-319": "choque",
+"CAT-320": "choque",
+"CAT-321": "choque",
+"CAT-322": "choque",
+"CAT-323": "choque",
+"CAT-324": "choque",
+"CAT-325": "choque",
+"CAT-326": "choque",
+"CAT-327": "choque",
+"CAT-328": "choque",
+"CAT-329": "choque",
+"CAT-330": "congestion",
+"CAT-331": "multitud",
+"CAT-332": "choque",
+"CAT-333": "calle_vehiculos",
+"CAT-334": "calle_vehiculos",
+"CAT-335": "persona_sospechosa",
+"CAT-336": "persona_sospechosa",
+"CAT-337": "persona_sospechosa",
+"CAT-338": "calle_vehiculos",
+"CAT-339": "bus",
+"CAT-340": "calle_vehiculos",
+"CAT-341": "calle_vehiculos",
+"CAT-342": "choque",
+"CAT-343": "bus",
+"CAT-344": "bus",
+"CAT-345": "calle_vehiculos",
+"CAT-346": "calle_vehiculos",
+"CAT-347": "calle_vehiculos",
+"CAT-348": "calle_vehiculos",
+"CAT-349": "calle_vehiculos",
+"CAT-350": "calle_vehiculos",
+"CAT-351": "bus",
+"CAT-352": "calle_vehiculos",
+"CAT-353": "calle_vehiculos",
+"CAT-354": "bus",
+"CAT-355": "calle_vehiculos",
+"CAT-356": "calle_vehiculos",
+"CAT-357": "calle_vehiculos",
+"CAT-358": "bus",
+"CAT-359": "calle_vehiculos",
+"CAT-360": "calle_vehiculos",
+"CAT-361": "calle_vehiculos",
+"CAT-362": "calle_vehiculos",
+"CAT-363": "calle_vehiculos",
+"CAT-364": "calle_vehiculos",
+"CAT-365": "bus",
+"CAT-367": "fuga_agua",
+"CAT-368": "fuga_agua",
+"CAT-369": "fuga_agua",
+"CAT-370": "ambulancia",
+"CAT-371": "militar",
+"CAT-372": "derrame",
+"CAT-373": "derrame",
+"CAT-374": "derrame",
+"CAT-375": "incendio_estructural",
+"CAT-376": "incendio_estructural",
+"CAT-377": "incendio_forestal",
+"CAT-378": "incendio_forestal",
+"CAT-379": "incendio_estructural",
+"CAT-380": "robo_domicilio",
+"CAT-381": "laguna",
+"CAT-382": "rescate_altura",
+"CAT-383": "animal_via",
+"CAT-384": "rescate_altura",
+"CAT-385": "ambulancia",
+"CAT-386": "ambulancia",
+"CAT-387": "ambulancia",
+"CAT-388": "rescate_altura",
+"CAT-389": "inundacion",
+"CAT-390": "ambulancia",
+"CAT-391": "ambulancia",
+"CAT-392": "atropello",
+"CAT-393": "moto_caida",
+"CAT-394": "choque",
+"CAT-395": "aeronave",
+"CAT-396": "choque",
+"CAT-397": "choque",
+"CAT-398": "choque",
+"CAT-399": "choque",
+"CAT-400": "ambulancia",
+"CAT-401": "ambulancia",
+"CAT-402": "ambulancia",
+"CAT-403": "ambulancia",
+"CAT-404": "ambulancia",
+"CAT-405": "ambulancia",
+"CAT-406": "ambulancia",
+"CAT-407": "ambulancia",
+"CAT-408": "ambulancia",
+"CAT-409": "ambulancia",
+"CAT-410": "ambulancia",
+"CAT-411": "ambulancia",
+"CAT-412": "ambulancia",
+"CAT-413": "marcha",
+"CAT-414": "ambulancia",
+"CAT-415": "ambulancia",
+"CAT-416": "ambulancia",
+"CAT-417": "ambulancia",
+"CAT-418": "ambulancia",
+"CAT-419": "ambulancia",
+"CAT-420": "ambulancia",
+"CAT-421": "ambulancia",
+"CAT-422": "ambulancia",
+"CAT-423": "ambulancia",
+"CAT-424": "ambulancia",
+"CAT-425": "ambulancia",
+"CAT-426": "ambulancia",
+"CAT-427": "ambulancia",
+"CAT-428": "ambulancia",
+"CAT-429": "ambulancia",
+"CAT-430": "ambulancia",
+"CAT-431": "rina",
+"CAT-432": "ambulancia",
+"CAT-433": "ambulancia",
+"CAT-434": "persona_caida",
+"CAT-435": "persona_caida",
+"CAT-436": "incendio_estructural",
+"CAT-437": "animal_via",
+"CAT-438": "policia",
+"CAT-439": "policia",
+"CAT-440": "policia",
+"CAT-441": "policia",
+"CAT-442": "policia",
+"CAT-443": "policia",
+"CAT-444": "policia",
+"CAT-445": "policia",
+"CAT-446": "ambulancia",
+"CAT-447": "laguna",
+"CAT-448": "policia",
+"CAT-449": "policia",
+"CAT-450": "ambulancia",
+"CAT-452": "deslizamiento",
+"CAT-453": "deslizamiento",
+"CAT-454": "deslizamiento",
+"CAT-455": "deslizamiento",
+"CAT-456": "deslizamiento",
+"CAT-457": "marcha",
+"CAT-458": "estadio",
+"CAT-460": "militar",
+"CAT-461": "militar",
+"CAT-462": "militar",
+"CAT-463": "militar",
+"CAT-464": "militar",
+"CAT-465": "militar",
+"CAT-466": "militar",
+"CAT-467": "militar",
+"CAT-468": "militar",
+"CAT-469": "militar",
+"CAT-470": "militar",
+"CAT-471": "militar",
+"CAT-472": "militar",
+"CAT-473": "militar",
+"CAT-474": "militar",
+"CAT-475": "laguna",
+"CAT-476": "laguna",
+"CAT-477": "laguna",
+"CAT-478": "laguna",
+"CAT-479": "laguna",
+"CAT-480": "laguna",
+"CAT-481": "laguna",
+"CAT-482": "aeronave",
+"CAT-483": "aeronave",
+"CAT-484": "frontera",
+"CAT-485": "frontera",
+"CAT-486": "frontera",
+"CAT-487": "frontera",
+"CAT-488": "frontera",
+"CAT-489": "frontera",
+"CAT-490": "frontera",
+"CAT-491": "militar",
+"CAT-492": "militar",
+"CAT-493": "militar",
+"CAT-494": "militar",
+"CAT-495": "militar",
+"CAT-496": "laguna",
+"CAT-497": "aeronave",
+"CAT-498": "militar",
+"CAT-499": "militar",
+"CAT-501": "fuga_agua",
+"CAT-502": "fuga_agua",
+"CAT-503": "fuga_agua",
+"CAT-504": "alcantarilla",
+"CAT-505": "alcantarilla",
+"CAT-506": "alcantarilla",
+"CAT-507": "personas_calle",
+"CAT-508": "vendedor",
+"CAT-509": "ruido",
+"CAT-510": "parque",
+"CAT-511": "parque",
+"CAT-512": "parque",
+"CAT-513": "grafiti",
+"CAT-514": "contenedor_lleno",
+"CAT-515": "animal_via",
+"CAT-516": "parque",
+"CAT-517": "contenedor_lleno",
+"CAT-518": "contenedor_lleno",
+"CAT-519": "contenedor_lleno",
+"CAT-520": "poste_caido",
+"CAT-521": "choque",
+"CAT-522": "parque",
+"CAT-523": "incendio_forestal",
+"CAT-524": "inundacion",
+"CAT-525": "bus",
+"CAT-526": "parque",
+"CAT-527": "parque",
+"CAT-528": "poste_caido",
+"CAT-529": "poste_caido",
+"CAT-530": "obras_via",
+"CAT-531": "cierre_via",
+"CAT-532": "laguna",
+"CAT-533": "laguna",
+"CAT-534": "laguna",
+"CAT-535": "laguna",
+"CAT-536": "laguna",
+"CAT-537": "laguna",
+"CAT-538": "laguna",
+"CAT-539": "laguna",
+"CAT-540": "libadores",
+"CAT-542": "rina",
+"CAT-543": "robo_domicilio",
+"CAT-544": "persona_sospechosa",
+"CAT-545": "rina",
+"CAT-546": "incendio_forestal",
+"CAT-547": "rina",
+"CAT-548": "policia",
+"CAT-549": "libadores",
+"CAT-550": "personas_calle",
+"CAT-551": "multitud",
+"CAT-552": "rina",
+"CAT-553": "semaforo",
+"CAT-554": "semaforo",
+"CAT-555": "vendedor",
+"CAT-556": "personas_calle",
+"CAT-557": "libadores",
+"CAT-558": "contenedor_lleno",
+"CAT-559": "choque",
+"CAT-560": "humo_basura",
+"CAT-561": "contenedor_lleno",
+"CAT-562": "poste_caido"
+}
+}

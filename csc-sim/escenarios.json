@@ -1,0 +1,55 @@
+{
+  "_ayuda": "Edita este archivo mientras corre el simulador: se relee cada ciclo. 'auto' genera fallas aleatorias realistas. Agrega eventos manuales en 'eventos' (activo:false los pausa). Tipos y objetivos en el README.",
+  "auto": true,
+  "intensidad": 1.0,
+  "eventos": [
+    {
+      "tipo": "corte_fdt",
+      "objetivo": "FDT-003",
+      "activo": false
+    },
+    {
+      "tipo": "corte_enlace",
+      "objetivo": "ENL-E01",
+      "activo": false
+    },
+    {
+      "tipo": "falla_energia",
+      "objetivo": "SAI",
+      "activo": false
+    },
+    {
+      "tipo": "degradacion_optica",
+      "objetivo": "FDT-007",
+      "db": 6,
+      "activo": false
+    },
+    {
+      "tipo": "ataque_firewall",
+      "objetivo": "FW-CSC-01",
+      "activo": false
+    },
+    {
+      "tipo": "latencia_alta",
+      "objetivo": "ENL-E01",
+      "ms": 120,
+      "activo": false
+    },
+    {
+      "tipo": "perdida_paquetes",
+      "objetivo": "WAN-ISP-01",
+      "pct": 30,
+      "activo": false
+    },
+    {
+      "tipo": "icmp_bloqueado",
+      "objetivo": "OLT-001",
+      "activo": false
+    },
+    {
+      "tipo": "bucle_enrutamiento",
+      "objetivo": "SAI",
+      "activo": false
+    }
+  ]
+}

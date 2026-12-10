@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mosaico de cámaras · CSC Ibarra</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="mosaico.css">
+</head>
+<body>
+<header>
+  <img src="osc-logo.png" alt="OSC Top Solutions Group" class="logo">
+  <div class="titulo"><h1>Mosaico de cámaras</h1><p>CSC Ibarra · laboratorio con imagen de prueba</p></div>
+  <time id="reloj"></time>
+</header>
+<main id="mosaico" aria-label="Cámaras en vivo">
+  <section class="resumen" aria-labelledby="t-resumen">
+    <h2 id="t-resumen">Estado del video</h2>
+    <p class="cifra"><span id="vivas">–</span><small> de <span id="total"></span> en vivo</small></p>
+    <p id="detalle">Consultando el servidor de video…</p>
+    <p id="aviso" role="status" aria-atomic="true" class="solo-lector"></p>
+    <a id="zabbix" class="boton" target="_blank" rel="noopener">Ver las 145 cámaras en Zabbix</a>
+  </section>
+</main>
+<template id="tpl">
+  <article class="camara" data-estado="cargando">
+    <div class="imagen">
+      <video muted playsinline></video>
+      <div class="mensaje"><strong></strong><span></span></div>
+    </div>
+    <footer>
+      <div><h2></h2><p class="zona"></p></div>
+      <span class="estado"></span>
+      <button type="button" class="boton">Ampliar</button>
+    </footer>
+  </article>
+</template>
+<script src="mosaico.js" type="module"></script>
+</body>
+</html>

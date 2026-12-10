@@ -1,0 +1,221 @@
+# Laboratorio CSC Ibarra · Etapa 1: TimescaleDB + Zabbix en HA + proxies por central
+#                        · Etapa 2: SNMP emulado (routers, OLT, switches) + video RTSP real (MediaMTX)
+#
+#   red "core"     : base de datos, servidores, web (centro de datos del CSC)
+#   red "lan-csc"  : proxy del CSC        ┐
+#   red "lan-sai"  : proxy San Antonio    ├ cada proxy llega al core por la red "core" (el "anillo")
+#   red "lan-car"  : proxy Caranqui       ┘ desconectarlo del core = corte del anillo
+x-db: &db
+  DB_SERVER_HOST: postgres
+  POSTGRES_USER: zabbix
+  POSTGRES_PASSWORD: zabbix_pwd
+  POSTGRES_DB: zabbix
+
+x-server: &server
+  image: zabbix/zabbix-server-pgsql:alpine-8.0-latest
+  init: true
+  restart: unless-stopped
+  networks: [core]
+  depends_on: [postgres]
+
+x-server-env: &server-env
+  <<: *db
+  ENABLE_TIMESCALEDB: "true"
+  ZBX_ALLOWUNSUPPORTEDDBVERSIONS: "1"
+  ZBX_CACHESIZE: 128M
+  ZBX_STARTTRAPPERS: 10
+  ZBX_HISTORYCACHESIZE: 256M
+  ZBX_HISTORYINDEXCACHESIZE: 64M
+  ZBX_TRENDCACHESIZE: 64M
+  ZBX_VALUECACHESIZE: 256M
+  ZBX_STARTDBSYNCERS: 8
+
+x-camara: &camara               # cámara IP "real": publica un flujo H.264 de prueba en MediaMTX
+  image: bluenviron/mediamtx:latest-ffmpeg
+  entrypoint: ["ffmpeg"]
+  networks: [lan-csc]
+  depends_on: [mediamtx]
+  restart: unless-stopped
+
+x-proxy: &proxy
+  image: zabbix/zabbix-proxy-sqlite3:alpine-8.0-latest
+  init: true
+  restart: unless-stopped
+  depends_on: [zabbix-server-a]
+
+x-proxy-env: &proxy-env
+  ZBX_SERVER_HOST: "zabbix-server-a;zabbix-server-b"   # clúster HA: el proxy busca el nodo activo
+  ZBX_PROXYMODE: "0"                                   # proxy activo
+  ZBX_PROXYOFFLINEBUFFER: "24"                         # guarda hasta 24 h de datos si pierde el servidor
+  ZBX_PROXYCONFIGFREQUENCY: "10"
+  ZBX_STARTTRAPPERS: "5"
+  ZBX_CACHESIZE: 64M
+
+services:
+  postgres:
+    image: timescale/timescaledb:latest-pg16
+    environment:
+      POSTGRES_USER: zabbix
+      POSTGRES_PASSWORD: zabbix_pwd
+      POSTGRES_DB: zabbix
+    volumes:
+      - pgdata-ts:/var/lib/postgresql/data
+    networks: [core]
+    restart: unless-stopped
+
+  zabbix-server-a:
+    <<: *server
+    environment:
+      <<: *server-env
+      ZBX_HANODENAME: zbx-nodo-a
+      ZBX_NODEADDRESS: zabbix-server-a:10051
+    ports:
+      - "10051:10051"
+    healthcheck:
+      test: ["CMD-SHELL", "pgrep -x zabbix_server > /dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+
+  zabbix-server-b:
+    <<: *server
+    environment:
+      <<: *server-env
+      ZBX_HANODENAME: zbx-nodo-b
+      ZBX_NODEADDRESS: zabbix-server-b:10051
+    ports:
+      - "10052:10051"
+    depends_on:
+      zabbix-server-a:
+        condition: service_healthy          # el nodo A crea el esquema; el B arranca después
+
+  zabbix-web:
+    image: zabbix/zabbix-web-nginx-pgsql:alpine-8.0-latest
+    environment:
+      <<: *db
+      ZBX_SERVER_HOST: ""                # vacío: la web busca en la base el nodo activo del clúster HA
+      PHP_TZ: America/Guayaquil
+    ports:
+      - "8080:8080"
+    networks: [core]
+    depends_on: [zabbix-server-a]
+    restart: unless-stopped
+
+  proxy-csc:
+    <<: *proxy
+    environment:
+      <<: *proxy-env
+      ZBX_HOSTNAME: proxy-csc
+    networks: [core, lan-csc]
+
+  proxy-sai:
+    <<: *proxy
+    environment:
+      <<: *proxy-env
+      ZBX_HOSTNAME: proxy-sai
+    networks: [core, lan-sai]
+
+  proxy-car:
+    <<: *proxy
+    environment:
+      <<: *proxy-env
+      ZBX_HOSTNAME: proxy-car
+    networks: [core, lan-car]
+
+  # Simulador del CSC Ibarra (datos ficticios). Al primer arranque carga 60 días de historia.
+  csc-sim:
+    build: ./csc-sim
+    environment:
+      ZBX_URL: http://zabbix-web:8080/api_jsonrpc.php
+      ZBX_USER: ${ZBX_USER:-Admin}
+      ZBX_PASSWORD: ${ZBX_PASSWORD:-zabbix}
+      ZBX_SERVER: "zabbix-server-a,zabbix-server-b"
+      ZBX_PORT: "10051"
+      LAB_PROXIES: "1"
+      SNMP_AGENTE: "1"                       # agente SNMP emulado: puertos UDP 16101-16122
+      RTSP_API: http://mediamtx:9997
+      HISTORICO_AUTO: "1"
+      MAC_AGENT_HOST: ${MAC_AGENT_HOST:-Mac-Santiago}
+      TICK: "30"
+      TZ: America/Guayaquil
+    volumes:
+      - ./csc-sim/escenarios.json:/app/escenarios.json
+      - ./csc-sim/reportes:/app/reportes
+    networks: [core, lan-csc, lan-sai, lan-car]
+    depends_on: [zabbix-web, zabbix-server-a, proxy-csc, proxy-sai, proxy-car, mediamtx]
+    restart: unless-stopped
+
+  # ---------------- Etapa 2 · video real: servidor RTSP + 5 cámaras que transmiten imagen de prueba
+  mediamtx:
+    image: bluenviron/mediamtx:latest
+    volumes:
+      - ./lab/mediamtx.yml:/mediamtx.yml:ro
+    ports:
+      - "8554:8554"      # RTSP: rtsp://localhost:8554/CAM-U046 (VLC, tu plataforma de IA)
+      - "8888:8888"      # HLS en el navegador: http://localhost:8888/CAM-U046/
+    networks: [lan-csc]
+    restart: unless-stopped
+
+  mosaico:                # las 5 cámaras en una sola página: http://localhost:8090
+    image: nginx:alpine
+    volumes:
+      - ./lab/mosaico/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./lab/mosaico/web:/usr/share/nginx/html:ro
+    ports:
+      - "127.0.0.1:8090:80"      # solo esta Mac
+    networks: [lan-csc]
+    depends_on: [mediamtx]
+    restart: unless-stopped
+
+  cam-u046:
+    <<: *camara
+    command: ["-hide_banner", "-loglevel", "error", "-re", "-f", "lavfi", "-i", "testsrc2=size=640x360:rate=10", "-c:v", "libx264", "-preset", "ultrafast", "-tune", "zerolatency", "-g", "20", "-b:v", "500k", "-pix_fmt", "yuv420p", "-f", "rtsp", "-rtsp_transport", "tcp", "rtsp://mediamtx:8554/CAM-U046"]
+  cam-u101:
+    <<: *camara
+    command: ["-hide_banner", "-loglevel", "error", "-re", "-f", "lavfi", "-i", "smptehdbars=size=640x360:rate=10", "-c:v", "libx264", "-preset", "ultrafast", "-tune", "zerolatency", "-g", "20", "-b:v", "500k", "-pix_fmt", "yuv420p", "-f", "rtsp", "-rtsp_transport", "tcp", "rtsp://mediamtx:8554/CAM-U101"]
+  cam-u071:
+    <<: *camara
+    command: ["-hide_banner", "-loglevel", "error", "-re", "-f", "lavfi", "-i", "testsrc=size=640x360:rate=10", "-c:v", "libx264", "-preset", "ultrafast", "-tune", "zerolatency", "-g", "20", "-b:v", "500k", "-pix_fmt", "yuv420p", "-f", "rtsp", "-rtsp_transport", "tcp", "rtsp://mediamtx:8554/CAM-U071"]
+  cam-u078:
+    <<: *camara
+    command: ["-hide_banner", "-loglevel", "error", "-re", "-f", "lavfi", "-i", "rgbtestsrc=size=640x360:rate=10", "-c:v", "libx264", "-preset", "ultrafast", "-tune", "zerolatency", "-g", "20", "-b:v", "500k", "-pix_fmt", "yuv420p", "-f", "rtsp", "-rtsp_transport", "tcp", "rtsp://mediamtx:8554/CAM-U078"]
+  cam-u058:
+    <<: *camara
+    command: ["-hide_banner", "-loglevel", "error", "-re", "-f", "lavfi", "-i", "yuvtestsrc=size=640x360:rate=10", "-c:v", "libx264", "-preset", "ultrafast", "-tune", "zerolatency", "-g", "20", "-b:v", "500k", "-pix_fmt", "yuv420p", "-f", "rtsp", "-rtsp_transport", "tcp", "rtsp://mediamtx:8554/CAM-U058"]
+
+  # ---------------- Etapa 3 · alarmas graves de Zabbix → copia local de la bitácora
+  fallas:                 # abre y cierra las fallas técnicas (csc-sim/fallas.py)
+    build: ./csc-sim
+    command: ["python", "-u", "fallas.py"]
+    environment:
+      ZBX_URL: http://zabbix-web:8080/api_jsonrpc.php
+      ZBX_USER: ${ZBX_USER:-Admin}
+      ZBX_PASSWORD: ${ZBX_PASSWORD:-zabbix}
+      TZ: America/Guayaquil
+    volumes:
+      - fallas-datos:/datos
+    networks: [core]
+    depends_on: [zabbix-web]
+    restart: unless-stopped
+
+  bitacora:               # http://localhost:8091 (menú «Fallas técnicas»)
+    build:
+      context: ./bitacora
+      dockerfile: Dockerfile.lab
+    ports:
+      - "127.0.0.1:8091:80"      # solo esta Mac
+    networks: [core]
+    depends_on: [fallas]
+    restart: unless-stopped
+
+networks:
+  core:
+  lan-csc:
+  lan-sai:
+  lan-car:
+
+volumes:
+  fallas-datos:
+  pgdata-ts:
+  pgdata:        # base anterior (sin TimescaleDB); se conserva por si quieres volver

@@ -1,0 +1,35 @@
+{
+  "name": "bitacora-cesc-ibarra",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 3700",
+    "build": "node scripts/migrar.mjs && TZ=America/Guayaquil tsx scripts/cargar-supabase.ts && tsc -b && vite build",
+    "preview": "vite preview --port 3700",
+    "db:cargar": "tsx scripts/cargar-supabase.ts",
+    "build:web": "tsc -b && vite build",
+    "db:migrar": "node scripts/migrar.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.4",
+    "@types/leaflet": "^1.9.14",
+    "leaflet": "^1.9.4",
+    "lucide-react": "0.460.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router-dom": "6.28.0"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "@vitejs/plugin-react": "4.3.4",
+    "autoprefixer": "10.4.20",
+    "pg": "^8.13.1",
+    "postcss": "8.4.49",
+    "tailwindcss": "3.4.17",
+    "tsx": "^4.19.2",
+    "typescript": "5.6.3",
+    "vite": "5.4.11"
+  }
+}

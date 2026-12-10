@@ -1,0 +1,35 @@
+{
+ "evaluadores": [
+  "Luis Miguel Villarreal Vallejo",
+  "Elsa Oliva Revelo Villaruel",
+  "Yokasta Yamileth Mina Mosquera",
+  "Kaina Isabel Benavides Moscoso",
+  "Bryan Wladimir Reino Ipiales",
+  "Yolanda Maricela Aragon Reascos",
+  "Christian Isaac Bedon Cordova",
+  "Lenin Ricardo Sarmiento Benavides",
+  "Jonathan Javier Aguilar Benavides",
+  "Nathaly Silvana Brusil Pupiales",
+  "Jhyeila Dalis Ayala Maldonado",
+  "Nestor Enrique Perez Rosero",
+  "Ana Isabel Garcia Ramirez"
+ ],
+ "actitudes": [
+  "Pacífica",
+  "Invasiva / Insistente",
+  "Intimidatoria / Agresiva"
+ ],
+ "vulnerabilidad": [
+  "Dormido en calle",
+  "Aparente intoxicación",
+  "Con carretilla / pertenencias",
+  "Venta ambulante precaria",
+  "Hipotermia / lluvia",
+  "Otro"
+ ],
+ "estados": [
+  "Abierta",
+  "En gestión",
+  "Cerrada"
+ ]
+}

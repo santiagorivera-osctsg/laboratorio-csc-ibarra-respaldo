@@ -1,0 +1,28 @@
+# Servidor de video del laboratorio CSC Ibarra (MediaMTX)
+logLevel: warn
+
+# API para Zabbix y el simulador (red interna)
+api: yes
+apiAddress: :9997
+
+rtsp: yes
+rtspAddress: :8554
+hls: yes            # ver en el navegador: http://localhost:8888/CAM-U046/
+hlsAddress: :8888
+rtmp: no
+webrtc: no
+srt: no
+
+authInternalUsers:
+  - user: any
+    pass:
+    ips: []
+    permissions:
+      - action: publish
+      - action: read
+      - action: playback
+      - action: api
+      - action: metrics
+
+paths:
+  all_others:

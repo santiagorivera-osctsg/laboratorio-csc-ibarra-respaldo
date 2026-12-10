@@ -1,0 +1,191 @@
+# CSC Ibarra · Simulación para Zabbix
+
+Simula en Zabbix 8.0 el **Centro de Seguridad Ciudadana (CSC) de Ibarra** con datos ficticios, a partir del diseño
+FibraPlan *«Videovigilancia Ibarra 145 nodos»* (3 OLT Nokia, 10 FDT, 145 cámaras, anillo IP/MPLS 10G).
+
+## Qué crea
+
+| Capa | Hosts | Origen |
+|---|---|---|
+| Nodos de videovigilancia | 145 nodos = 145 ONT Nokia G-010G-Q + 145 switches PoE + 145 cámaras (PTZ 4K, domo, bala, LPR) | FibraPlan (ubicación, FAT/FDT/OLT, pérdida óptica) |
+| Planta externa | 10 gabinetes FDT | FibraPlan |
+| Acceso GPON | 3 OLT Nokia Lightspan MF-2 | FibraPlan |
+| Transporte | 3 routers Nokia 7250 IXR-e + 3 enlaces 10G (E01, E02, E03) | FibraPlan |
+| Interconexión externa | Enlace 100G desde el router de borde del CSC + SIS ECU 911 Ibarra (60 cámaras compartidas, integración CAD) | ficticio |
+| Energía | 3 rectificadores −48 V, UPS 40 kVA, generador, sensor ambiental | FibraPlan + ficticio |
+| Internet y seguridad | 2 enlaces ISP, 2 firewalls en HA | ficticio |
+| Red del CSC | 2 switches núcleo, switch centro de datos, switch sala | ficticio |
+| Video | VMS gestión, 3 servidores de grabación, NAS 480 TB, videowall, analítica LPR | ficticio |
+| Bases de datos | Incidentes (primaria + réplica), VMS, placas leídas | ficticio |
+| Aplicaciones | CAD despacho, portal ciudadano, API gateway, GIS, notificaciones, VMS web | ficticio |
+| Indicadores | CSC-KPI (disponibilidad, video total, incidentes) | calculado |
+
+Además:
+- **17 plantillas** con items trapper, triggers en español y mapas de valores.
+- **Geolocalización** de todos los hosts (inventario), que se ve en el widget Geomap.
+- **Mapa de red** «CSC Ibarra · Topología de red». Los enlaces del anillo y el de 100G se ponen rojos cuando caen.
+  Cada FDT abre su **submapa de nodos** (ONT → switch PoE → cámara) con un clic.
+- **Correlación de alarmas en cadena:** cámara → switch del nodo → ONT → FDT → OLT → router.
+- **Servicios y SLA:** 12 servicios de negocio bajo «CSC Ibarra · Servicio integral», SLA global 99.97 % y por servicio 99.9 %.
+- **Dashboards:** «CSC Ibarra · Centro de operaciones», «CSC Ibarra · Cámaras» y «CSC Ibarra · SLA e histórico».
+
+## Laboratorio · Etapa 1 (plataforma)
+
+| Componente | Detalle |
+|---|---|
+| Base de datos | PostgreSQL 16 + **TimescaleDB**, con compresión de datos de más de 7 días |
+| Servidor | **Clúster HA**: `zabbix-server-a` (activo) y `zabbix-server-b` (en espera) |
+| Proxies | `proxy-csc`, `proxy-sai`, `proxy-car`, cada uno en la red de su central; guardan hasta 24 h de datos sin servidor |
+| Simulador | Envía los datos de cada central a su proxy y los del núcleo al nodo activo del clúster |
+
+Pruebas (desde `~/zabbix`):
+
+```bash
+lab/estado.sh                 # clúster HA, proxies, compresión TimescaleDB, simulador
+lab/prueba-ha.sh              # detiene el nodo activo y mide cuánto tarda el otro en tomar el control
+lab/corte-anillo.sh SAI 10    # aísla San Antonio 10 min (E01+E02 caídos); al volver no hay huecos en los datos
+lab/corte-anillo.sh CAR 5     # lo mismo con Caranqui (E02+E03)
+```
+
+## Laboratorio · Etapa 2 (realismo)
+
+**SNMP emulado.** El simulador incluye un agente SNMP v2c (comunidad `public`) que responde con el estado en vivo:
+
+| Equipo | Puerto UDP | Qué publica |
+|---|---|---|
+| RTR-CSC-01 / RTR-SAI-01 / RTR-CAR-01 | 16101 / 16102 / 16103 | sistema, interfaces te1–te4 (+ te5/te6 núcleo y hu1 100G al ECU 911 en el CSC) |
+| OLT-001 / OLT-002 / OLT-003 | 16111 / 16112 / 16113 | sistema, uplinks, puertos PON y **tabla de ONT** (serie, cámara, PON, estado, Rx/Tx, causa, distancia) |
+| SW-CORE-01 / SW-CORE-02 | 16121 / 16122 | sistema e interfaces |
+
+Zabbix descubre solo las interfaces (IF-MIB) y las **ONT de cada OLT** (LLD), y diagnostica la causa de cada caída:
+**LOS** (corte de fibra), **dying gasp** (nodo sin energía) o **LOF** (señal degradada). Nuevo escenario: `falla_energia_nodo` con objetivo `SWN-U046`.
+
+**Video RTSP real.** MediaMTX con 5 cámaras que transmiten imagen de prueba (CAM-U046, U101, U071, U078, U058):
+
+```bash
+lab/camara-real.sh                  # estado de los 5 flujos
+lab/camara-real.sh off CAM-U046     # apaga la cámara: alarma REAL en ~1 min
+lab/camara-real.sh on CAM-U046
+```
+
+Verlas: VLC → `rtsp://localhost:8554/CAM-U046`, o en el navegador `http://localhost:8888/CAM-U046/`.
+
+**Mosaico:** las 5 cámaras en una sola página en `http://localhost:8090` (solo desde esta Mac). Código en `lab/mosaico/`.
+
+## Laboratorio · Etapa 3 (alarmas a la bitácora)
+
+Las alarmas graves de Zabbix (severidad alta o crítica) abren una **falla técnica** en una copia local de la Bitácora CSC Ibarra
+y la cierran solas cuando Zabbix confirma la recuperación.
+
+| Pieza | Detalle |
+|---|---|
+| `fallas` | `csc-sim/fallas.py`: consulta la API de Zabbix cada 5 s. Guarda en el volumen `fallas-datos` y, si se reinicia, retoma las alarmas abiertas |
+| `bitacora` | Copia local de la bitácora en `~/zabbix/bitacora` (rama `laboratorio`, sin remoto ni Supabase): `http://localhost:8091` → menú **Fallas técnicas** |
+
+- Solo registra la **causa raíz**: un corte de gabinete es una sola falla, con las alarmas de sus cámaras en el seguimiento.
+  Las alarmas de un mismo nodo (cámara, switch PoE, ONT) van juntas. El indicador CSC-KPI no se registra.
+- Una alarma que aparece cuando su causa raíz ya se resolvió espera 60 s: casi siempre es el equipo terminando de recuperarse.
+- Desde la bitácora el operador toma la falla en gestión y agrega notas. No se cierra a mano: la cierra Zabbix.
+- Las fallas van en una sección propia y no en la Matriz de incidencias: el catálogo oficial no tiene categorías para fallas técnicas.
+- Si el servicio estuvo detenido, no registra las alarmas que se abrieron y cerraron mientras tanto.
+
+Prueba: `lab/camara-real.sh off CAM-U101` → en ~1 min aparece la falla → `lab/camara-real.sh on CAM-U101` → se cierra en ~1 min.
+
+## Instalación
+
+```bash
+cd ~/zabbix
+unzip ~/Downloads/csc-sim.zip          # crea la carpeta csc-sim/ y reemplaza docker-compose.yml
+echo 'ZBX_PASSWORD=TU_CONTRASEÑA_DE_ADMIN' > .env   # la contraseña con la que entras a la web
+docker compose up -d --build
+docker compose logs -f csc-sim
+```
+
+El primer arranque tarda 2–3 minutos: crea todo por la API y luego empieza a enviar datos cada 30 s.
+
+## Historia de 60 días y SLA
+
+`historico.py` recrea todo y carga 60 días de datos sintéticos en orden cronológico (≈ 24 M de valores, 20–40 min):
+
+```bash
+docker compose stop csc-sim
+docker compose run --rm csc-sim python historico.py            # agrega --simular para ver solo la agenda
+docker compose up -d csc-sim
+```
+
+- La compresión de TimescaleDB se apaga durante la carga y se reactiva al final: con ella activa, Zabbix acepta
+  los datos de más de 7 días pero los descarta sin guardarlos.
+- 411 eventos: fallas menores (cámaras, switches de nodo, degradación óptica, BD lenta, cortes de energía con respaldo…)
+  y 6 incidentes con impacto real que suman 24 min → **SLA global ≈ 99.972 %**, que cumple la meta de 99.97 % también mes a mes.
+- Un mantenimiento programado de 40 min (actualización del CAD) queda **excluido** del SLA.
+- SLA en Zabbix: *Services → SLA report* y el dashboard «CSC Ibarra · SLA e histórico».
+
+## Reporte ejecutivo
+
+```bash
+docker compose run --rm csc-sim python reporte.py            # --dias 30 para otro periodo
+```
+
+Genera `csc-sim/reportes/Reporte_SLA_CSC_Ibarra_<fecha>.html` con el SLA global y mensual, el SLA por servicio,
+los incidentes con impacto, la disponibilidad diaria de cámaras, el video recibido, el MTTR por severidad y los problemas
+más frecuentes. Se abre con doble clic y se imprime a PDF desde el navegador.
+
+## Escenarios de falla
+
+Edita `csc-sim/escenarios.json` mientras corre. Se relee en cada ciclo, así que no hay que reiniciar nada.
+
+- `"auto": true` dispara fallas aleatorias realistas (unas 7 por hora, máximo 4 a la vez). `"intensidad": 3` las triplica.
+  El modo automático no genera fallas con impacto en el SLA; esas se disparan a mano.
+- En `eventos` agregas fallas manuales. Con `"activo": false` quedan pausadas.
+
+| tipo | objetivo | efecto |
+|---|---|---|
+| `corte_fdt` | FDT-001 … FDT-010 | cae todo lo que cuelga del gabinete (Rx −40 dBm) |
+| `corte_fat` | FAT-001-01 … | cae la cámara de ese FAT |
+| `degradacion_optica` | FDT-xxx o FAT-xxx-yy (`"db": 6`) | baja la potencia Rx; con más de 9 dB las cámaras empiezan a caer |
+| `camara_caida` / `camara_sin_video` / `camara_sin_grabar` | CAM-U001 … CAM-R040 | falla puntual |
+| `corte_enlace` | ENL-E01, ENL-E02, ENL-E03 | el tráfico se reenruta por el otro lado del anillo; con dos cortes, una central queda aislada |
+| `falla_switch_nodo` | SWN-U046, SWN-R001 … | cae el switch PoE del nodo y su cámara (la ONT sigue arriba) |
+| `caida_router` / `caida_olt` | RTR-SAI-01 / OLT-002 … | cae la central completa |
+| `corte_enlace` / `caida_ecu911` / `integracion_ecu911_caida` | ENL-ECU911 / SIS-ECU911-IBARRA | interconexión con el ECU 911 (afecta el SLA) |
+| `latencia_alta` | ENL-E01..E03, ENL-ECU911, WAN-ISP-01/02 o una cámara (`"ms": 120`) | suma latencia; se ve en ping, traceroute y gráficas |
+| `perdida_paquetes` | los mismos (`"pct": 30`) | pérdida intermitente de paquetes |
+| `icmp_bloqueado` | cualquier equipo con IP | no responde ping, pero sigue operativo |
+| `bucle_enrutamiento` | SAI, CAR | la central queda inalcanzable desde el CSC; traceroute muestra el bucle |
+| `falla_energia` | CSC, SAI, CAR | las baterías se descargan (45 min) y luego cae la central; en el CSC arranca el generador |
+| `falla_generador` | GEN-CSC-01 | junto con `falla_energia` en CSC: la UPS se agota en 25 min |
+| `caida_isp` | WAN-ISP-01 / WAN-ISP-02 | el tráfico pasa al otro ISP |
+| `ataque_firewall` / `caida_firewall` | FW-CSC-01 | sesiones y CPU disparadas / conmutación HA |
+| `db_lenta` / `db_caida` / `replica_atrasada` | DB-… | la app dependiente se pone lenta o cae |
+| `app_lenta` / `app_caida` | APP-CAD, APP-PORTAL, … | tiempo de respuesta / disponibilidad |
+| `servidor_vms_caido` | SRV-VMS-REC-01..03 | un tercio de las cámaras deja de grabar |
+| `disco_lleno` / `falla_disco` | STG-NAS-01 o un servidor | capacidad / disco con falla |
+| `temperatura_alta` / `puerta_abierta` | AMB-DC-CSC | ambiente del centro de datos |
+
+Ejemplo para una demo de corte de fibra:
+
+```json
+{"auto": false, "eventos": [{"tipo": "corte_fdt", "objetivo": "FDT-003"}]}
+```
+
+## Ping y traceroute simulados
+
+En Zabbix: clic en el nombre de un host del CSC → *Red CSC* → *Ping simulado* o *Traceroute simulado*. Desde la terminal:
+
+```bash
+lab/ping.sh CAM-U001
+lab/traceroute.sh RTR-SAI-01
+```
+
+El origen es la sala de monitoreo. La respuesta se calcula con el último ciclo del simulador (30 s), así que refleja las fallas
+activas y el reenrutamiento del anillo. No se envían paquetes reales: los equipos y sus IP son ficticios. Por eso las acciones
+*Ping* y *Traceroute* que trae Zabbix no sirven con estos hosts.
+
+## Comandos útiles
+
+```bash
+docker compose logs -f csc-sim                                     # ver qué envía y qué fallas hay activas
+docker compose run --rm csc-sim python provision.py --reset        # borrar y recrear todo lo del CSC
+docker compose run --rm csc-sim python provision.py --solo-reset   # borrar todo lo del CSC
+docker compose stop csc-sim                                        # pausar la simulación
+```
