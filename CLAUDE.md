@@ -47,6 +47,11 @@ de Zabbix con datos (APM con ClickHouse, correo, usuarios, acciones, descubrimie
   `status` 0 es activo; solo un rol tipo Administrador puede gestionarlos. El dashboard estratégico se actualiza en su lugar
   porque los reportes lo referencian. Los usuarios ficticios usan `ZBX_LAB_CLAVE_USUARIOS` de `.env`: no mostrarla.
 
+- **Demo y marca:** `lab/demo.sh` (guion), `lab/reporte-pdf.sh` (PDF con marca OSC y QR firmado, Chromium del servicio
+  `zabbix-web-service`), `lab/modo.sh` (liviano/completo), `historia_lab.py` (7 días de analítica y APM). Marca de la web de
+  Zabbix en `lab/marca/` (archivo montado: si se edita con `sed -i`, reiniciar `zabbix-web`). Las demos de fibra y anillo
+  bajan el SLA simulado. La analítica histórica no pasa de 7 días por la compresión de TimescaleDB.
+
 ## Pruebas
 
 ```bash

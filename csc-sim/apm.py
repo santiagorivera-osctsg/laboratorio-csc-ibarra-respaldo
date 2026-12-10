@@ -25,19 +25,14 @@ from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.trace.export import BatchSpanProcessor
 from opentelemetry.trace import SpanKind, Status, StatusCode
 
+from apm_modelo import SERVICIOS, recurso, salud
+
 OPERACIONES_POR_S = 3
 TRABAJADORES = 4
 CONSULTA_FALLAS_S = 30
 ENVIO_METRICAS_S = 30
 VELOCIDAD = float(os.environ.get("APM_VELOCIDAD", "1"))      # las pruebas lo suben para no esperar
 
-# servicio → host de Zabbix cuyos problemas lo afectan
-SERVICIOS = {
-    "portal-ciudadano": "APP-PORTAL", "api-gateway": "APP-API", "cad-despacho": "APP-CAD",
-    "bd-incidentes": "DB-INCIDENTES-01", "notificaciones": "APP-NOTIF", "vms-gestion": "SRV-VMS-MGMT",
-    "vms-grabacion": "SRV-VMS-REC-01", "lpr-analitica": "SRV-LPR-01", "bd-placas": "DB-LPR-01",
-    "integracion-ecu911": "SIS-ECU911-IBARRA",
-}
 
 
 def log(*a):
@@ -53,13 +48,7 @@ class Salud:
 
     def actualizar(self, problemas):
         """problemas: {host: [(nombre, severidad)]}"""
-        nuevo = {}
-        for servicio, host in SERVICIOS.items():
-            ps = problemas.get(host, [])
-            caida = any(s >= 4 for _, s in ps)
-            lenta = any(s in (2, 3) for _, s in ps)
-            nuevo[servicio] = (6.0 if caida else 3.0 if lenta else 1.0, 0.6 if caida else 0.08 if lenta else 0.005)
-        self.estado = nuevo
+        self.estado = {servicio: salud([sev for _, sev in problemas.get(host, [])]) for servicio, host in SERVICIOS.items()}
 
     def de(self, servicio):
         return self.estado.get(servicio, (1.0, 0.005))
@@ -82,9 +71,8 @@ class Telemetria:
 
     def __init__(self, destino):
         self.trazadores, self.metricas, self.logs = {}, {}, {}
-        for servicio, host in SERVICIOS.items():
-            rec = Resource.create({"service.name": servicio, "service.namespace": "csc-ibarra", "deployment.environment": "laboratorio",
-                                   "host.name": host, "service.version": "2026.12"})
+        for servicio in SERVICIOS:
+            rec = Resource.create(recurso(servicio))
             tp = TracerProvider(resource=rec)
             tp.add_span_processor(BatchSpanProcessor(OTLPSpanExporter(endpoint=destino, insecure=True)))
             mp = MeterProvider(resource=rec, metric_readers=[PeriodicExportingMetricReader(

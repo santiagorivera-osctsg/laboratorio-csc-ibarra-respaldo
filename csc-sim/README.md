@@ -138,6 +138,25 @@ Notas: la telemetría de Zabbix 8.0 exige ClickHouse 26.8.17.4 o posterior (con 
 de tipo Administrador pueden gestionar reportes programados: por eso Supervisión y Dirección usan el rol «CSC · Supervisión y
 Dirección», limitado por los permisos de su grupo. La primera ejecución de un reporte nuevo queda para el día siguiente.
 
+## Herramientas de la demo
+
+| Comando | Qué hace |
+|---|---|
+| `lab/demo.sh fibra` | Corte de fibra en FDT-003: alarma en Zabbix, traceroute, una sola falla en la bitácora, correo a Supervisión; Enter repara y espera el cierre |
+| `lab/demo.sh anillo` | Corte del enlace E01: el traceroute muestra el reenrutamiento por el otro lado del anillo |
+| `lab/demo.sh aglomeracion` | Baja el umbral de personas en CAM-U101 para mostrar la alerta de la analítica |
+| `lab/reporte-pdf.sh` | Reporte ejecutivo de SLA en PDF con marca OSC y QR de verificación en cada página |
+| `lab/modo.sh liviano` / `completo` | Apaga o enciende video, analítica y APM (de ~370 % a ~10 % de CPU), con mantenimiento en Zabbix para no generar alarmas falsas |
+| `docker compose run --rm csc-sim python historia_lab.py` | Carga 7 días de historia de la analítica (Zabbix) y del APM (ClickHouse) |
+
+- `demo.sh` apaga las fallas al azar mientras corre y, al terminar o con Ctrl+C, deja `escenarios.json` y Zabbix como estaban.
+  Las fallas de la demo son reales para el SLA simulado: cada ensayo de `fibra` o `anillo` gasta presupuesto de indisponibilidad.
+- **Marca OSC en Zabbix:** logos y pie de página propios (`lab/marca/`, función oficial de cambio de marca de Zabbix). Los PDF
+  programados por Zabbix muestran el dashboard sin esa marca; el PDF con marca OSC es el de `lab/reporte-pdf.sh`.
+- **Verificación:** el QR apunta a `http://localhost:8090/v/<código firmado>` (HMAC con `VERIFICACION_CLAVE` de `.env`), que muestra
+  emisor, estado y la huella SHA-256 del PDF, sin su contenido. Para un despliegue real se define `VERIFICACION_URL` con la dirección pública.
+- La analítica histórica no pasa de 7 días: TimescaleDB comprime lo anterior y Zabbix descarta lo que llega a periodos comprimidos.
+
 ## Instalación
 
 ```bash

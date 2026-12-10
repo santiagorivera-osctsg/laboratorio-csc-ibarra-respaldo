@@ -74,3 +74,27 @@ class Pasos(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Historia(unittest.TestCase):
+    def test_traza_historica_coherente_y_lenta_en_falla(self):
+        import random
+        import historia_lab as h
+        rnd = random.Random(1)
+        arbol = h.am.OPERACIONES["alerta_ciudadana"][1]
+        filas, logs = [], []
+        h.tramos(arbol, T0, "t" * 32, "", {}, rnd, filas, logs)
+        self.assertEqual(len(filas), 5)
+        raiz = next(f for f in filas if f["ParentSpanId"] == "")
+        self.assertEqual(raiz["SpanName"], "POST /api/alertas")
+        self.assertTrue(all(f["Duration"] <= raiz["Duration"] for f in filas))
+        lentas = []
+        h.tramos(arbol, T0, "u" * 32, "", {"APP-CAD": [(T0 - 1, T0 + 99, 3)]}, random.Random(1), lentas, [])
+        cad = lambda fs: next(f["Duration"] for f in fs if f["SpanName"] == "crear incidente")
+        self.assertGreater(cad(lentas), cad(filas))
+
+    def test_actividad_de_dia_mayor_que_de_madrugada(self):
+        import historia_lab as h
+        dia = T0 - T0 % 86400 + 15 * 3600 + 5 * 3600      # 15:00 en Ecuador
+        madrugada = T0 - T0 % 86400 + 3 * 3600 + 5 * 3600  # 03:00
+        self.assertGreater(h.actividad(dia), h.actividad(madrugada))

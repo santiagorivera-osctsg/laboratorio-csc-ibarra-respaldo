@@ -102,6 +102,11 @@ services:
       <<: *db
       ZBX_SERVER_HOST: ""                # vacío: la web busca en la base el nodo activo del clúster HA
       PHP_TZ: America/Guayaquil
+      ZBX_SERVER_NAME: "CSC Ibarra · OSC"      # nombre en la pestaña y en la cabecera
+      ZBX_MEMORYLIMIT: 512M                    # el reporte ejecutivo consulta 60 días de eventos de una vez
+    volumes:                           # marca OSC (logos y pie de página)
+      - ./lab/marca/brand.conf.php:/usr/share/zabbix/local/conf/brand.conf.php:ro
+      - ./lab/marca/img:/usr/share/zabbix/assets/img/osc:ro
     ports:
       - "127.0.0.1:8080:8080"        # solo esta Mac
     networks: [core]
@@ -143,6 +148,7 @@ services:
       ETAPA5: "1"                            # módulos con datos simulados (etapa5.py)
       CLICKHOUSE_CLAVE: ${CLICKHOUSE_CLAVE:-}
       ZBX_LAB_CLAVE_USUARIOS: ${ZBX_LAB_CLAVE_USUARIOS:-}
+      VERIFICACION_CLAVE: ${VERIFICACION_CLAVE:-}         # firma del QR de los PDF con marca OSC
       RTSP_API: http://mediamtx:9997
       HISTORICO_AUTO: "1"
       MAC_AGENT_HOST: ${MAC_AGENT_HOST:-Mac-Santiago}
@@ -276,6 +282,16 @@ services:
       TZ: America/Guayaquil
     networks: [core, lan-csc]
     depends_on: [proxy-csc, zabbix-web]
+    restart: unless-stopped
+
+  verificacion:           # página pública de verificación de los PDF con marca OSC (detrás del mosaico, /v/)
+    build: ./csc-sim
+    command: ["python", "-u", "verificacion.py"]
+    environment:
+      VERIFICACION_CLAVE: ${VERIFICACION_CLAVE:?falta VERIFICACION_CLAVE en .env}
+    volumes:
+      - ./csc-sim/reportes:/app/reportes:ro
+    networks: [lan-csc]
     restart: unless-stopped
 
   mailpit:                # buzón local: aquí llegan los correos de Zabbix · http://localhost:8025

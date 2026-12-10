@@ -13,6 +13,8 @@ from collections import Counter, defaultdict
 from datetime import datetime
 
 import inventario as inv
+import marca_osc
+import verificacion
 from provision import SLA_NOMBRES
 from zbx import API, ZabbixError
 
@@ -235,6 +237,9 @@ def main():
     nota_zbx = (f"El motor de SLA de Zabbix reporta {sli_zbx:.4f} % para el mismo periodo."
                 if sli_zbx is not None else "")
 
+    doc_id = f"RPT-{datetime.now():%Y%m%d-%H%M%S}"
+    titulo = "Reporte de SLA y operación · Centro de Seguridad Ciudadana Ibarra"
+    verificacion.registrar(doc_id, documento=titulo, emitido=datetime.now().astimezone().isoformat(timespec="seconds"))
     doc = f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
 <title>Reporte de SLA · CSC Ibarra · {datetime.fromtimestamp(fin):%d/%m/%Y}</title>
 <style>
@@ -264,10 +269,11 @@ tr.mant td{{color:var(--muted);font-style:italic}}
 .barra>div{{height:100%;background:{color_ok}}}
 footer{{color:var(--muted);font-size:12px;margin-top:28px;text-align:center}}
 @media print{{body{{background:#fff}}section,.kpi{{break-inside:avoid}}}}
-</style></head><body><div class="wrap">
-<header><h1>Reporte de SLA y operación · Centro de Seguridad Ciudadana Ibarra</h1>
+{marca_osc.css()}
+</style></head><body>{marca_osc.inicio(doc_id)}<div class="wrap">
+<header>{marca_osc.cabecera_logo()}<div><h1>{titulo}</h1>
 <p>Periodo: {datetime.fromtimestamp(inicio):%d/%m/%Y} – {datetime.fromtimestamp(fin):%d/%m/%Y %H:%M} ({periodo / 86400:.0f} días) · Generado {datetime.now():%d/%m/%Y %H:%M}</p>
-<span class="badge">Datos sintéticos de demostración · fuente: Zabbix 8.0</span></header>
+<span class="badge">Datos sintéticos de demostración · fuente: Zabbix 8.0</span></div></header>
 
 <section><h2>SLA global del servicio integral</h2><p>Disponibilidad del conjunto de servicios distribuidos (cae si cae cualquiera de ellos).</p>
 <div class="resumen"><div><div class="big">{sli_global:.4f} %</div><div class="muted">meta {inv.SLO_GLOBAL} % · <b style="color:{color_ok}">{'CUMPLE' if ok else 'NO CUMPLE'}</b></div></div>
@@ -311,13 +317,14 @@ footer{{color:var(--muted);font-size:12px;margin-top:28px;text-align:center}}
 <table><tr><th>Tipo de problema</th><th class="num">Ocurrencias</th></tr>{filas_tipo}</table></section>
 
 <footer>CSC Ibarra · Reporte generado automáticamente desde Zabbix · Diseño de red basado en FibraPlan «Videovigilancia Ibarra 145 nodos»</footer>
-</div></body></html>"""
+</div>{marca_osc.fin()}</body></html>"""
     os.makedirs(SALIDA, exist_ok=True)
-    ruta = os.path.join(SALIDA, f"Reporte_SLA_CSC_Ibarra_{datetime.now():%Y-%m-%d_%H%M}.html")
+    ruta = os.path.join(SALIDA, f"Reporte_SLA_CSC_Ibarra_{doc_id}.html")
     with open(ruta, "w", encoding="utf-8") as f:
         f.write(doc)
     print(f"[reporte] SLA global {sli_global:.4f} % · {len(incidentes)} incidentes con impacto · {len(todos)} problemas")
     print(f"[reporte] guardado en {ruta.replace('/app/', 'csc-sim/')}")
+    print(f"[reporte] documento {doc_id}")
 
 
 if __name__ == "__main__":

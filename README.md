@@ -21,6 +21,14 @@ docker compose logs -f csc-sim
 
 En una instalación nueva, el primer arranque carga 60 días de historia sintética (20–40 min).
 
+## Demo
+
+```bash
+lab/demo.sh fibra          # corte de fibra paso a paso (también: anillo, aglomeracion)
+lab/reporte-pdf.sh         # reporte ejecutivo en PDF con marca OSC y QR de verificación
+lab/modo.sh liviano        # apaga video, analítica y APM para ahorrar recursos (lab/modo.sh completo para volver)
+```
+
 ## Carpetas
 
 | Carpeta | Contenido |
