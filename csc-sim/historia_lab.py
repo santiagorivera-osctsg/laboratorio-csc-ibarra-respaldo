@@ -23,6 +23,7 @@ from zbx import API, send
 DIA = 86400
 MARGEN_COMPRESION_S = 3600         # la analítica no se acerca al límite de 7 días de TimescaleDB
 PASO_ANALITICA_S = 60
+FPS_ANALITICA = (0.94, 1.0)        # medido en vivo con ANALITICA_INTERVALO_S = 1,0 (0,97); si cambia el intervalo, ajustar
 SEGUNDOS_POR_OPERACION = 20        # una operación cada 20 s de promedio en la historia del APM
 LOTE_CH = 20000
 
@@ -45,7 +46,7 @@ def valores_analitica(cam, t, rnd):
     tope = PERFIL[cam]
     a = actividad(t)
     conteo = [min(m, sum(rnd.random() < a * 0.7 for _ in range(m))) if m else 0 for m in tope]
-    return {"csc.ia.estado": 1, "csc.ia.fps": round(rnd.uniform(1.5, 1.7), 2), "csc.ia.personas": conteo[0],
+    return {"csc.ia.estado": 1, "csc.ia.fps": round(rnd.uniform(*FPS_ANALITICA), 2), "csc.ia.personas": conteo[0],
             "csc.ia.bicicletas": conteo[1], "csc.ia.vehiculos": conteo[2]}
 
 
