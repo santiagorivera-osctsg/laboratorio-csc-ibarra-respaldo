@@ -111,7 +111,8 @@ Alertas: **posible aglomeración** (dos envíos seguidos con `{$PERSONAS.MAX}` p
 detenida** (3 min sin datos). Los videos de muestra llegan a 3 personas: para la demo, crea en el host CAM-U101 la macro
 `{$PERSONAS.MAX}` = 1. Se borra al reiniciar `csc-sim`. Son de severidad media o menor, así que no pasan a la bitácora.
 
-Usa unos 3 núcleos. Para bajarlo, sube `INTERVALO_S` en `analitica.py`, o detenlo: `docker compose stop analitica`.
+Usa unos 2 núcleos con un análisis por segundo y cámara. Se ajusta con `ANALITICA_INTERVALO_S` en `docker-compose.yml`
+(0,5 a 1,6 s; 0,5 sube a ~3 núcleos y da recuadros más estables), o se detiene: `docker compose stop analitica`.
 
 Créditos: videos de [intel-iot-devkit/sample-videos](https://github.com/intel-iot-devkit/sample-videos) (CC BY 4.0), escalados a
 640×360 y 10 cuadros por segundo. Modelo [YOLOX-s](https://github.com/Megvii-BaseDetection/YOLOX) (Apache 2.0).

@@ -22,12 +22,24 @@ from zbx import send
 PUERTO = 8098
 ENTRADA = 640                # lado de la imagen que espera el modelo
 CONFIANZA, SOLAPE = 0.45, 0.45
-INTERVALO_S = 0.5            # 2 análisis por segundo y cámara
+INTERVALO_DEFECTO_S = 1.0    # 1 análisis por segundo y cámara (~1,5 núcleos con 5 cámaras; con 0,5 eran ~3)
+INTERVALO_MIN_S = 0.5
+INTERVALO_MAX_S = 1.6        # el mosaico acepta recuadros a ≤0,8 s del cuadro (DESFASE_MAX_S): más espacio y parpadean
 MEMORIA_S = 20
 ENVIO_S = 30
 SIN_VIDEO_S = 5
 CLASES = {0: "persona", 1: "bicicleta", 2: "vehiculo", 3: "vehiculo", 5: "vehiculo", 7: "vehiculo"}   # COCO
 ITEMS = {"persona": "csc.ia.personas", "bicicleta": "csc.ia.bicicletas", "vehiculo": "csc.ia.vehiculos"}
+
+
+def intervalo_analisis(valor):
+    """Segundos entre análisis de cada cámara (variable ANALITICA_INTERVALO_S), dentro del rango que no desalinea el mosaico."""
+    try:
+        v = float(valor) if valor is not None else INTERVALO_DEFECTO_S
+    except ValueError:
+        log(f"ANALITICA_INTERVALO_S inválido ({valor!r}), se usa {INTERVALO_DEFECTO_S}")
+        return INTERVALO_DEFECTO_S
+    return min(INTERVALO_MAX_S, max(INTERVALO_MIN_S, v))
 
 
 def log(*a):
@@ -217,14 +229,15 @@ def main():
         x.start()
     threading.Thread(target=crear_servidor(res).serve_forever, daemon=True).start()
     threading.Thread(target=enviar, args=(res, os.environ.get("ZBX_SERVER", "proxy-csc"), int(os.environ.get("ZBX_PORT", "10051"))), daemon=True).start()
-    log(f"analizando {len(res)} cámaras")
+    intervalo = intervalo_analisis(os.environ.get("ANALITICA_INTERVALO_S"))
+    log(f"analizando {len(res)} cámaras, un análisis cada {intervalo} s")
     while True:
         t0 = time.time()
         for x in lectores:
             cuadro = x.tomar()
             if cuadro:
                 res[x.cam].agregar(cuadro[0], detector(cuadro[1]))
-        time.sleep(max(0.01, INTERVALO_S - (time.time() - t0)))
+        time.sleep(max(0.01, intervalo - (time.time() - t0)))
 
 
 if __name__ == "__main__":

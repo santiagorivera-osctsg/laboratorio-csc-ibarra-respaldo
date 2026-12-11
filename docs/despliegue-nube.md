@@ -13,7 +13,7 @@ Es el **laboratorio de demostración**: para la plataforma real en producción, 
 | Dominio | Un dominio o subdominio propio, por ejemplo `lab.miempresa.com` | — |
 | Correo (opcional) | Un servidor SMTP para que los avisos lleguen a buzones reales | — |
 
-Consumo medido en el laboratorio: ~3,8 núcleos (3,4 son la analítica de video), 5,2 GB de memoria, 5,3 GB de datos
+Consumo medido en el laboratorio: ~2,4 núcleos (~2 son la analítica de video con un análisis por segundo; con 0,5 s eran 3,4), 5,2 GB de memoria, 5,3 GB de datos
 y ~8 GB de imágenes. Oracle Cloud «Always Free» (4 núcleos ARM y 24 GB) alcanza con la analítica en modo liviano.
 
 ## 2. Preparar la máquina

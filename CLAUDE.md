@@ -71,4 +71,5 @@ Pruebas de punta a punta: `lab/camara-real.sh off|on CAM-U101` (falla en la bit�
 - El autor de las notas de la bitácora lo envía el navegador, sin autenticación.
 - Zabbix muestra a la vez «Cámara sin conexión» y «Puerto de cámara caído» cuando cae un puerto (la bitácora ya las une).
 - Los videos llegan a 3 personas y la alerta de aglomeración salta con 5: para la demo, macro `{$PERSONAS.MAX}` = 1 en CAM-U101.
-- La analítica usa ~3 núcleos de forma constante.
+- La analítica usa ~2 núcleos con `ANALITICA_INTERVALO_S` = 1,0 (antes 0,5 s y ~3,2 núcleos). Más de 1,6 s hace parpadear los
+  recuadros (`DESFASE_MAX_S` = 0,8 en el mosaico). Con 1 s, los recuadros de autos rápidos (CAM-U078) son menos precisos.

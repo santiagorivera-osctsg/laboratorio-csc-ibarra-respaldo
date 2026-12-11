@@ -89,5 +89,21 @@ class Conteos(unittest.TestCase):
         self.assertEqual(e.exception.code, 400)
 
 
+@unittest.skipUnless(ia, "sin numpy/OpenCV")
+class Intervalo(unittest.TestCase):
+    def test_por_defecto_un_analisis_por_segundo(self):
+        self.assertEqual(ia.intervalo_analisis(None), 1.0)
+
+    def test_acepta_valor_valido(self):
+        self.assertEqual(ia.intervalo_analisis("0.5"), 0.5)
+
+    def test_limita_para_no_desalinear_recuadros(self):
+        self.assertEqual(ia.intervalo_analisis("5"), ia.INTERVALO_MAX_S)
+        self.assertEqual(ia.intervalo_analisis("0.1"), ia.INTERVALO_MIN_S)
+
+    def test_valor_invalido_usa_el_de_defecto(self):
+        self.assertEqual(ia.intervalo_analisis("rapido"), 1.0)
+
+
 if __name__ == "__main__":
     unittest.main()

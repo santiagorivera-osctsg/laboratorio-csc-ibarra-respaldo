@@ -232,6 +232,7 @@ services:
     environment:
       ZBX_SERVER: proxy-csc
       RTSP_URL: rtsp://mediamtx:8554
+      ANALITICA_INTERVALO_S: "1.0"       # 0,5 a 1,6 s; 0,5 duplica el CPU (~3 núcleos)
       TZ: America/Guayaquil
     volumes:
       - ./lab/analitica/modelo:/modelo:ro
