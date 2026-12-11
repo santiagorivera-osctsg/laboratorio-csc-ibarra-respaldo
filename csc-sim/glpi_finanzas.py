@@ -13,7 +13,7 @@ Escribe el SQL en la salida estándar.
 """
 import os
 import sys
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 
 import finanzas as fin
 import glpi_catalogo as cat
@@ -173,7 +173,7 @@ def proyecto_sql(fichas, activos_glpi, ids, hoy, ahora):
 
 def sql(fichas, activos_glpi, ids, hoy=None):
     hoy = hoy or date.today()
-    ahora = datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S")
+    ahora = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
     out = ["SET NAMES utf8mb4;", "START TRANSACTION;"]
     out += infocom_sql(fichas, activos_glpi, ids, ahora)
     out += contratos_sql(fichas, activos_glpi, ids, hoy)
