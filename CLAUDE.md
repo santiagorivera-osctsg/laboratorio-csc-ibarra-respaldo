@@ -73,6 +73,10 @@ de Zabbix con datos (APM con ClickHouse, correo, usuarios, acciones, descubrimie
   (la fecha efectiva del SLA está en UTC y no sirve). Maestros por la API; el perfil Technician, la base de conocimiento y
   los tickets van por SQL porque el perfil Admin de la API no puede dar ese perfil ni publicar artículos. GLPI guarda
   las fechas en UTC. Tickets sintéticos con `externalid` «HIST-…»; los reales no se tocan.
+  Gestión económica: `finanzas.py` es la fuente única (lógica PresuPlan: ECUADOR, USD, CeCo OPERACIONES, sin IVA, caja
+  CAPEX 70/20/10). `provision.py` la escribe en el inventario de Zabbix (el ONT de cada cámara pasó a `hardware`) y
+  `glpi-cmdb` copia serie, activo fijo (`otherserial`), fabricante y modelo. `glpi_finanzas.py` carga información
+  financiera, contratos, costos, presupuestos, proyecto y costos de tickets; corre dentro de `lab/glpi-historia.sh`.
   `lab/respaldo.sh` guarda la base de GLPI y `config/` (con `glpicrypt.key`: sin ella los tokens no se descifran).
 
 - **SLA sin terceros:** OLT, FDT y gestor de OLT (red del cliente) y energía pública (baterías críticas en RECT-* y UPS-CSC-01)

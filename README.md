@@ -61,6 +61,21 @@ solicitantes ficticios (sin contraseña), 5 problemas y 3 cambios enlazados, pro
 base de conocimiento. Así se ven con datos el panel, las estadísticas (*Soporte → Estadísticas*) y los informes de GLPI.
 Al repetirlo solo se reemplazan los tickets sintéticos (`externalid` «HIST-…»); los que abre Zabbix no se tocan.
 
+El mismo comando carga la **gestión económica** con la lógica de PresuPlan (Ecuador, USD, CeCo OPERACIONES, valores sin
+IVA 15 %, CAPEX con caja 70/20/10). La fuente única es `csc-sim/finanzas.py`:
+- **En Zabbix**, en el inventario de cada host: serie, activo fijo, fabricante, modelo, contrato, instalador y las
+  fechas de compra, instalación y fin de garantía.
+- **En GLPI**, en la pestaña *Gestión* de cada activo: proveedor, orden de compra, guía, factura, valor, depreciación
+  lineal y presupuesto CAPEX.
+- **Contratos:** 6 contratos de soporte con sus equipos cubiertos y sus costos mensuales.
+- **Presupuestos:** CAPEX 2025 (USD 998.625 de 1,12 M) y OPEX 2025 y 2026, con lo consumido por activos, contratos,
+  proyecto y tickets.
+- **Proyecto:** «CSC Ibarra · Implementación y operación», con 5 fases y los rubros por cuenta del modelo (obra, ingeniería,
+  personal de proyectos, movilidad, repuestos y seguros).
+- **Costos de cada ticket sintético:** horas por la tarifa del grupo, movilidad y repuestos.
+
+Lo del cliente (OLT, FDT, gestor de OLT) queda con valor 0.
+
 ## Nube
 
 Guía de despliegue con HTTPS, claves propias y respaldo diario: [docs/despliegue-nube.md](docs/despliegue-nube.md) (`lab/nube/instalar.sh`).

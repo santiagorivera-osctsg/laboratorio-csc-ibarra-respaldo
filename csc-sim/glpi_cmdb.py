@@ -89,20 +89,29 @@ def clasificar(h):
     gs = grupos(h)
     if any(g in OMITIR for g in gs):
         return None
+    inv = h.get("inventory") or {}
     if "CSC/Energía" in gs:
         pref = h["host"].split("-")[0]
+        fab, mod = _inv(inv, "vendor"), _inv(inv, "model")
         if pref == "AMB":
-            return {"clase": "Peripheral", "tipo": "Sensor ambiental", "fabricante": None, "modelo": None}
+            return {"clase": "Peripheral", "tipo": "Sensor ambiental", "fabricante": fab, "modelo": mod}
         tipo, modelo = ENERGIA.get(pref, ("Equipo de energía", None))
-        return {"clase": "PDU", "tipo": tipo, "fabricante": None, "modelo": modelo}
+        return {"clase": "PDU", "tipo": tipo, "fabricante": fab, "modelo": modelo or mod}
     for pref, clase, tipo, fab, modelo in GRUPOS:
         if any(g.startswith(pref) for g in gs):
             if clase == "Peripheral" and tipo == "Cámara IP":
                 modelo = etiquetas(h).get("tipo")
             if h["host"].startswith("STG-"):
                 tipo = "Almacenamiento de video"
-            return {"clase": clase, "tipo": tipo, "fabricante": fab, "modelo": modelo}
+            # sin dato propio, el fabricante y modelo del inventario de Zabbix
+            return {"clase": clase, "tipo": tipo, "fabricante": fab or _inv(inv, "vendor"),
+                    "modelo": modelo or _inv(inv, "model")}
     return None
+
+
+def _inv(inv, campo):
+    v = (inv.get(campo) or "").strip()
+    return v if v and v not in ("Del cliente", "Obra propia") else None
 
 
 def coordenadas(h):
@@ -164,8 +173,11 @@ def ficha(h, c, ids):
         ruta = ruta_ubicacion(h, c["clase"])
         f["locations_id"] = ids["ubicacion"].get(" > ".join(ruta), 0) if ruta else 0
         f["states_id"] = ids[("State", c["estado"])]
-    if c["clase"] in CON_INVENTARIO:
-        f["otherserial"] = "ZBX-" + h["hostid"]
+    if c["clase"] in CON_INVENTARIO:          # serie y activo fijo del inventario de Zabbix (finanzas.py)
+        inv = h.get("inventory") or {}
+        f["otherserial"] = inv.get("asset_tag") or "ZBX-" + h["hostid"]
+        if inv.get("serialno_a"):
+            f["serial"] = inv["serialno_a"]
     return f
 
 
@@ -228,7 +240,8 @@ class GLPI:
 def leer_zabbix(api):
     hosts = api.call("host.get", {"output": ["hostid", "host", "name", "status"], "selectHostGroups": ["name"],
                                   "selectTags": ["tag", "value"], "selectInterfaces": ["ip"],
-                                  "selectInventory": ["location_lat", "location_lon", "oob_ip"]})
+                                  "selectInventory": ["location_lat", "location_lon", "oob_ip", "serialno_a",
+                                                      "asset_tag", "vendor", "model"]})
     problemas = api.call("problem.get", {"output": ["objectid"], "severities": [4, 5], "suppressed": False})
     con_alarma = set()
     if problemas:

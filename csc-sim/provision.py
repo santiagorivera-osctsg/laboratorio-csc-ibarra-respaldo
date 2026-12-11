@@ -4,12 +4,14 @@ Es idempotente: se puede ejecutar varias veces; crea lo que falte y actualiza ho
 Con --reset borra antes todo lo creado por este script (hosts, plantillas, grupos CSC, mapa y dashboards).
 """
 import argparse
+import functools
 import os
 import sys
 
 import diagnostico
 import inventario as inv
 import etapa5
+import finanzas
 import plantillas_lab
 import snmpred
 from plantillas import HISTORY, PLANTILLAS, SLA_TRIGGERS, TRENDS, VALUEMAPS
@@ -142,6 +144,11 @@ def tpl_ids_for(h, tids):
     return out
 
 
+@functools.lru_cache(maxsize=1)
+def fichas_economicas():
+    return finanzas.fichas(inv.hosts())
+
+
 def ensure_host(api, h, tids, gcache):
     groups = [{"groupid": ensure_hostgroup(api, g, gcache)} for g in h["groups"]]
     tags = [{"tag": k, "value": str(v)} for k, v in h["tags"].items()]
@@ -152,7 +159,8 @@ def ensure_host(api, h, tids, gcache):
     ex = h.get("extra", {})
     if h["tpl"] == "camara":
         inventory.update({"type": ex["tipo"], "location": f"{ex['zona']} · {ex['fat']} / {ex['fdt']} / {ex['olt']}",
-                          "serialno_a": ex["ont"], "notes": f"Pérdida óptica de diseño {ex['loss_db']} dB · margen {ex['margin_db']} dB"})
+                          "hardware": f"ONT {ex['ont']}", "notes": f"Pérdida óptica de diseño {ex['loss_db']} dB · margen {ex['margin_db']} dB"})
+    inventory.update(finanzas.inventario_zabbix(fichas_economicas().get(h["host"])))  # serie, activo, compra, garantía
     templates = [{"templateid": t} for t in tpl_ids_for(h, tids)]
     tags.append({"tag": "servicio", "value": inv.SERVICIOS.get(h["servicio"], "Soporte")})
     params = {"name": h["name"], "groups": groups, "tags": tags, "inventory_mode": 0,
