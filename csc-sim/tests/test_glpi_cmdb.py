@@ -96,5 +96,37 @@ class Tickets(unittest.TestCase):
         self.assertEqual(c.nombre_en_ticket(contenido), "CAM-U101 · Urbano Centro")
 
 
+
+class CausaComun(unittest.TestCase):
+    from datetime import datetime as _dt
+    T0 = _dt(2026, 12, 11, 7, 25)
+    NODO = "Ibarra > Urbano Centro > Nodo CAM-U101"
+
+    def t(self, i, minutos, nodo=None, cierre=None):
+        from datetime import timedelta
+        return {"id": i, "fecha": self.T0 + timedelta(minutes=minutos), "nodo": nodo or self.NODO,
+                "cierre": None if cierre is None else self.T0 + timedelta(minutes=cierre)}
+
+    def test_un_ticket_nuevo_del_mismo_nodo_se_une_al_abierto(self):
+        self.assertEqual(c.ticket_principal(self.t(30, 3), [self.t(28, 0), self.t(29, 1, "Ibarra > CSC Ibarra")]), 28)
+
+    def test_se_une_al_recien_resuelto_porque_el_flujo_vuelve_tarde(self):
+        self.assertEqual(c.ticket_principal(self.t(30, 5), [self.t(28, 0, cierre=4)]), 28)
+
+    def test_un_corte_posterior_del_mismo_nodo_es_una_falla_nueva(self):
+        self.assertIsNone(c.ticket_principal(self.t(32, 10), [self.t(28, 0, cierre=4)]))
+
+    def test_otro_nodo_es_una_falla_nueva(self):
+        self.assertIsNone(c.ticket_principal(self.t(30, 3, "Ibarra > Urbano Sur > Nodo CAM-U009"), [self.t(28, 0)]))
+
+    def test_solo_agrupa_nodos_de_camara(self):
+        self.assertIsNone(c.ticket_principal(self.t(30, 1, "Ibarra > CSC Ibarra"), [self.t(28, 0, "Ibarra > CSC Ibarra")]))
+        self.assertIsNone(c.ticket_principal(self.t(28, 0), [self.t(28, 0)]))
+
+    def test_nodo_de_cada_equipo(self):
+        self.assertEqual(c.nodo_de(ONT), self.NODO)
+        self.assertIsNone(c.nodo_de(host("SRV-AD-01", ["CSC/Servidores/Infraestructura"], {"sitio": "CSC Ibarra"})))
+
+
 if __name__ == "__main__":
     unittest.main()

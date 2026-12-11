@@ -45,6 +45,8 @@ El servicio `glpi-cmdb` copia a GLPI, cada minuto, todo lo que Zabbix vigila: 49
 periféricos; ONT, switches PoE, OLT, routers y firewalls como equipos de red; servidores, FDT, energía y enlaces), el árbol
 de ubicaciones con coordenadas (Ibarra > zona > nodo de cada cámara), los 13 servicios de negocio como appliances con sus
 equipos y el estado «Con alarma activa» mientras haya una alarma alta o crítica. Cada ticket queda vinculado a su equipo.
+Una falla de nodo abre un solo ticket, el de la causa raíz (el ticket se abre al minuto; si otra alarma del mismo nodo
+llega tarde, queda como duplicado del primero). `lab/respaldo.sh` incluye la base y los datos de GLPI.
 Zabbix es la fuente: lo que se edite a mano en esos activos se sobrescribe. GLPI usa la paleta y el logo de OSC
 (`lab/glpi/osc.scss`, logos de `lab/marca/img`).
 

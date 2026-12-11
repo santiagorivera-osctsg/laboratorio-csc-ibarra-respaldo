@@ -67,7 +67,7 @@ Cambie también los correos de los usuarios en Zabbix por buzones reales: los de
 ## 5. Respaldos
 
 ```bash
-lab/respaldo.sh                                   # base de Zabbix, fallas y registro de documentos, con huella SHA-256
+lab/respaldo.sh                                   # base de Zabbix, fallas, registro de documentos y GLPI, con huella SHA-256
 crontab -e                                        # todos los días a las 02:30:
 30 2 * * * cd /ruta/al/laboratorio && lab/respaldo.sh >> respaldos/respaldo.log 2>&1
 ```

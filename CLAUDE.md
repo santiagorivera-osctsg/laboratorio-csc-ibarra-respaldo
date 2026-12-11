@@ -65,6 +65,9 @@ de Zabbix con datos (APM con ClickHouse, correo, usuarios, acciones, descubrimie
   como el host técnico y no se borra si el host desaparece. Tickets vinculados por la línea «Código: {HOST.HOST}» del
   mensaje (los antiguos, por «Equipo:» o «Host:»). Marca OSC: paleta `lab/glpi/osc.scss` montada en `_themes` y logos de
   `lab/marca/img` en `/pics/osc/`; tras editarla, `bin/console cache:clear`. El magenta nunca va de fondo de texto (contraste).
+  Una causa raíz, un ticket: dependencias «flujo RTSP / sin grabación ⟵ cámara sin conexión ⟵ puerto PoE» (`provision.py`),
+  operación en el paso 2 y, en `glpi-cmdb`, duplicados del mismo nodo unidos al ticket abierto o resuelto hace < 3 min.
+  `lab/respaldo.sh` guarda la base de GLPI y `config/` (con `glpicrypt.key`: sin ella los tokens no se descifran).
 
 - **Nube:** `docker-compose.nube.yml` + `lab/nube/` (Caddy HTTPS, acceso básico en bitácora/mosaico/correo, `/v/` público), `lab/respaldo.sh` y `lab/restaurar.sh`, guía en `docs/despliegue-nube.md`. `POSTGRES_CLAVE` solo vale al crear la base. Con `ZBX_PASSWORD` distinta de la de fábrica, el simulador cambia la clave inicial de Admin.
 
@@ -85,6 +88,7 @@ Pruebas de punta a punta: `lab/camara-real.sh off|on CAM-U101` (falla en la bit�
 - El autor de las notas de la bitácora lo envía el navegador, sin autenticación.
 - Zabbix muestra a la vez «Cámara sin conexión» y «Puerto de cámara caído» cuando cae un puerto (la bitácora ya las une).
 - Los videos llegan a 3 personas y la alerta de aglomeración salta con 5: para la demo, macro `{$PERSONAS.MAX}` = 1 en CAM-U101.
-- GLPI abre un ticket por alarma: una cámara caída abre hasta 3 (flujo, puerto y cámara). La bitácora ya las agrupa.
+- GLPI: una falla de nodo abre un solo ticket. La acción lo abre en el paso 2 (1 min) y Zabbix no ejecuta el paso de un trigger
+  cuya dependencia está en problema; si el flujo RTSP se recupera tarde y abre otro, `glpi-cmdb` lo une como duplicado.
 - La analítica usa ~2 núcleos con `ANALITICA_INTERVALO_S` = 1,0 (antes 0,5 s y ~3,2 núcleos). Más de 1,6 s hace parpadear los
   recuadros (`DESFASE_MAX_S` = 0,8 en el mosaico). Con 1 s, los recuadros de autos rápidos (CAM-U078) son menos precisos.

@@ -37,6 +37,11 @@ class Accion(unittest.TestCase):
         self.assertIn({"conditiontype": 1, "operator": 1, "value": "99"}, self.cond)
         self.assertIn({"conditiontype": 16, "operator": 11}, self.cond)
 
+    def test_espera_un_paso_para_que_solo_abra_la_causa_raiz(self):
+        op = self.a["operations"][0]
+        self.assertEqual((op["esc_step_from"], op["esc_step_to"]), (2, 2))
+        self.assertEqual(self.a["esc_period"], "1m")
+
     def test_abre_por_la_integracion_y_resuelve_al_recuperarse(self):
         op = self.a["operations"][0]
         self.assertEqual((op["opmessage"]["mediatypeid"], op["opmessage_grp"]), ("7", [{"usrgrpid": "30"}]))

@@ -14,6 +14,9 @@ from etapa5 import PREFIJO, _uno, grupos_csc, guardar, mensaje
 from zbx import API
 
 SEVERIDAD_MIN = 4                     # 4 = alta, 5 = crítica: lo mismo que registra la bitácora
+# El ticket se abre en el paso 2 (un minuto después). Zabbix no ejecuta un paso mientras el trigger depende de otro
+# que está en problema: así, si la cámara y el puerto PoE caen en el mismo ciclo, solo la causa raíz abre ticket.
+ESPERA = "1m"
 URL_GLPI = os.environ.get("GLPI_URL", "http://glpi")
 URL_ZABBIX = os.environ.get("ZABBIX_URL_PUBLICA", "http://localhost:8080")      # enlace del ticket a la alarma
 URL_GLPI_PUBLICA = os.environ.get("GLPI_URL_PUBLICA", "http://localhost:8092")   # enlace de la alarma al ticket
@@ -49,9 +52,10 @@ def accion_glpi(mediatypeid, usrgrpid, grupos, kpi_hostid):
                     {"conditiontype": 16, "operator": 11}]                  # no suprimido (mantenimiento)
     if kpi_hostid:
         condiciones.append({"conditiontype": 1, "operator": 1, "value": kpi_hostid})
-    return {"eventsource": 0, "status": 0, "esc_period": "1h",
+    return {"eventsource": 0, "status": 0, "esc_period": ESPERA,
             "filter": {"evaltype": 0, "conditions": condiciones},
-            "operations": [{**mensaje(mediatypeid, usrgrpid), "opmessage": {**APERTURA, "mediatypeid": mediatypeid}}],
+            "operations": [{**mensaje(mediatypeid, usrgrpid, desde=2, hasta=2),
+                            "opmessage": {**APERTURA, "mediatypeid": mediatypeid}}],
             "recovery_operations": [{"operationtype": 11, "opmessage": CIERRE}],
             "update_operations": [{"operationtype": 12, "opmessage": ACTUALIZACION}]}
 

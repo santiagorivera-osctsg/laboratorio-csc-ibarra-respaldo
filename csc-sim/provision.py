@@ -223,6 +223,10 @@ def dependencies(api, hid):
         b = trig.get(hid.get(cm["sw"]), {}).get(D_PORT)
         if a and b:
             add_dependency(api, a, b, est)          # cámara sin conexión ⟵ puerto PoE caído (causa raíz)
+        for d_video in ("Flujo RTSP real caído: {HOST.NAME}", "Cámara no está grabando: {HOST.NAME}"):
+            v = trig.get(hid.get(cm["id"]), {}).get(d_video)
+            if v and a:
+                add_dependency(api, v, a, est)      # sin video ni grabación ⟵ cámara sin conexión
         cadena = [(cm["id"], D_CAM), (cm["sw"], D_SW), (cm["ont_host"], D_ONT), (cm["fdt"], D_FDT)]
         for (h1, d1), (h2, d2) in zip(cadena, cadena[1:]):
             a = trig.get(hid.get(h1), {}).get(d1)

@@ -14,6 +14,7 @@ import html
 import os
 import re
 import time
+from datetime import datetime
 
 import requests
 
@@ -27,6 +28,7 @@ RAIZ = "Ibarra"
 COORD_IBARRA = (0.3517, -78.1223)
 EN_SERVICIO, CON_ALARMA = "En servicio", "Con alarma activa"
 LOTE = 100
+GRACIA_S = 3 * 60         # un ticket del nodo resuelto hace menos de esto aún es la misma falla (el flujo vuelve tarde)
 
 # Clase de GLPI → (dropdown de tipo, campo, dropdown de modelo, campo); None si la clase no tiene ese campo
 CAMPOS = {
@@ -332,22 +334,71 @@ def sincronizar_servicios(glpi, servicios, equipos, indice, ids_tipo):
         log(f"servicios: {len(nuevos)} nuevos, {len(faltan)} equipos vinculados")
 
 
+def _fecha(texto):
+    return datetime.strptime(texto, "%Y-%m-%d %H:%M:%S") if texto else None
+
+
+def nodo_de(h):
+    """Ubicación del nodo de cámara del host (cámara, switch PoE u ONT) o None."""
+    c = clasificar(h)
+    ruta = ruta_ubicacion(h, c["clase"]) if c else None
+    return " > ".join(ruta) if ruta and ruta[-1].startswith("Nodo ") else None
+
+
+def ticket_principal(nuevo, anteriores, gracia_s=GRACIA_S):
+    """Ticket anterior del mismo nodo de cámara que sigue abierto (o se resolvió hace menos de `gracia_s`).
+    None si es una falla nueva. Así se agrupa como en la bitácora: una falla por nodo mientras dure."""
+    if not (nuevo["nodo"] or "").split(" > ")[-1].startswith("Nodo "):
+        return None
+
+    def vigente(a):
+        if a["cierre"] is None:
+            return a["fecha"] <= nuevo["fecha"]
+        return 0 <= (nuevo["fecha"] - a["cierre"]).total_seconds() <= gracia_s
+    previos = [a["id"] for a in anteriores if a["nodo"] == nuevo["nodo"] and a["id"] < nuevo["id"] and vigente(a)]
+    return min(previos) if previos else None
+
+
+def unir_duplicado(glpi, nuevo, principal):
+    """Marca el ticket como duplicado del principal y lo resuelve; el seguimiento queda en el principal."""
+    glpi.crear("Ticket_Ticket", [{"tickets_id_1": nuevo, "tickets_id_2": principal, "link": 2}])
+    glpi.crear("ITILFollowup", [{"itemtype": "Ticket", "items_id": nuevo, "content":
+                                 f"Misma causa raíz que el ticket #{principal} (mismo nodo de cámara): se atiende ahí."}])
+    glpi.actualizar("Ticket", [{"id": nuevo, "status": 5}])
+
+
 def vincular_tickets(glpi, hosts, indice):
-    """Vincula cada ticket sin equipo con el host que nombra (código técnico o nombre visible)."""
+    """Vincula cada ticket sin equipo con el host que nombra y une los del mismo nodo en un solo ticket."""
     por_nombre = {h["name"]: h["host"] for h in hosts}
-    vinculados = {v["tickets_id"] for v in glpi.todos("Item_Ticket")}
+    nodos = {h["host"]: nodo_de(h) for h in hosts}
+    host_de = {ci: n for n, ci in indice.items()}
+    previos = {v["tickets_id"]: host_de.get((v["itemtype"], v["items_id"])) for v in glpi.todos("Item_Ticket")}
+    tickets = glpi.todos("Ticket")
+    fechas = {t["id"]: _fecha(t["date"]) for t in tickets if t.get("date")}
+    cierres = {t["id"]: _fecha(t.get("solvedate") or t.get("closedate")) for t in tickets}
     nuevos = []
-    for t in glpi.todos("Ticket"):
-        if t["id"] in vinculados:
+    for t in tickets:
+        if t["id"] in previos or t["id"] not in fechas:
             continue
         nombre = nombre_en_ticket(t.get("content"))
         host = nombre if nombre in indice else por_nombre.get(nombre)
         if host in indice and indice[host][0] != "Supplier":
             clase, i = indice[host]
-            nuevos.append({"tickets_id": t["id"], "itemtype": clase, "items_id": i})
-    if nuevos:
-        glpi.crear("Item_Ticket", nuevos)
-        log(f"tickets vinculados a su equipo: {len(nuevos)}")
+            nuevos.append(({"tickets_id": t["id"], "itemtype": clase, "items_id": i}, host))
+    if not nuevos:
+        return
+    glpi.crear("Item_Ticket", [v for v, _ in nuevos])
+    log(f"tickets vinculados a su equipo: {len(nuevos)}")
+    anteriores = [{"id": i, "fecha": fechas[i], "cierre": cierres.get(i), "nodo": nodos.get(h)}
+                  for i, h in previos.items() if i in fechas]
+    for v, host in sorted(nuevos, key=lambda x: x[0]["tickets_id"]):
+        i = v["tickets_id"]
+        actual = {"id": i, "fecha": fechas[i], "cierre": cierres.get(i), "nodo": nodos.get(host)}
+        principal = ticket_principal(actual, anteriores)
+        if principal:
+            unir_duplicado(glpi, actual["id"], principal)
+            log(f"ticket #{actual['id']} unido al #{principal} (mismo nodo)")
+        anteriores.append(actual)
 
 
 def ciclo(api, glpi):
