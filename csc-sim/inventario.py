@@ -110,6 +110,8 @@ CSC_CORE = [
     ("SRV-VIDEOWALL", "Controlador de videowall", "servidor", "CSC/Servidores/Video", {"ip": "10.16.10.40"}),
     ("SRV-AD-01", "Directorio y autenticación", "servidor", "CSC/Servidores/Infraestructura", {"ip": "10.16.20.10"}),
     ("SRV-BACKUP-01", "Respaldo", "servidor", "CSC/Servidores/Infraestructura", {"ip": "10.16.20.20"}),
+    ("SRV-GESTOR-OLT", "Gestión de OLT · Nokia Altiplano (del cliente)", "servidor", "CSC/Servidores/Gestión de OLT",
+     {"ip": "10.16.20.30"}),
     ("DB-INCIDENTES-01", "BD Incidentes · PostgreSQL primaria", "db", "CSC/Bases de datos", {"ip": "10.16.30.10", "rol": "primaria"}),
     ("DB-INCIDENTES-02", "BD Incidentes · PostgreSQL réplica", "db", "CSC/Bases de datos", {"ip": "10.16.30.11", "rol": "replica"}),
     ("DB-VMS-01", "BD del VMS (eventos de video)", "db", "CSC/Bases de datos", {"ip": "10.16.30.20", "rol": "primaria"}),
@@ -145,12 +147,32 @@ SERVICIOS = {
     "ECU911": "Interconexión SIS ECU 911 Ibarra",
 }
 SERVICIO_RAIZ = "CSC Ibarra · Servicio integral"
+
+# Afectaciones de terceros: la red del cliente (OLT, fibra troncal y el sistema que gestiona las OLT) y la energía
+# pública. Sus alarmas se atienden igual, pero llevan sla=TERCERO_* en lugar del código del servicio: no entran en el
+# cálculo del SLA y se informan aparte (servicios y SLA informativos, sección propia en el reporte, categoría en GLPI).
+GESTOR_OLT = "SRV-GESTOR-OLT"
+TERCEROS = {"TERCERO_OLT": "Terceros · OLT, fibra troncal y gestión de OLT (cliente)",
+            "TERCERO_ENERGIA": "Terceros · Energía pública (corte masivo)"}
+CAUSA_TERCERO = {"TERCERO_OLT": "OLT y fibra troncal del cliente", "TERCERO_ENERGIA": "Energía pública"}
+TERCEROS_RAIZ = "Afectaciones de terceros (fuera del SLA)"
+
+
+def tercero_de(host, tpl):
+    """Código TERCERO_* si las alarmas del host son de un tercero; None si cuentan para el SLA."""
+    if tpl in ("olt", "fdt") or host == GESTOR_OLT:
+        return "TERCERO_OLT"
+    if tpl == "energia":                          # rectificadores de las centrales y UPS del centro de datos
+        return "TERCERO_ENERGIA"
+    return None
 SLO_GLOBAL, SLO_SERVICIO = "99.97", "99.9"
 APP_SERV = {"APP-CAD": "CAD", "APP-PORTAL": "PORTAL", "APP-API": "API", "APP-GIS": "GIS",
             "APP-NOTIF": "NOTIF", "APP-VMS-WEB": "VMSWEB"}
 
 
 def servicio_de(host, tpl):
+    if host == GESTOR_OLT:
+        return "ACCESO"
     if host in APP_SERV:
         return APP_SERV[host]
     if tpl == "externo":
@@ -261,6 +283,10 @@ def hosts():
     for h in out:
         h["servicio"] = servicio_de(h["host"], h["tpl"])
         h["sitio"] = sitio_de(h)
+        h["tercero"] = tercero_de(h["host"], h["tpl"])
+        h["sla"] = h["tercero"] or h["servicio"]           # valor de {$SLA.SERVICIO}: el tag sla de sus alarmas
+        if h["tercero"]:
+            h["tags"] = {**h["tags"], "responsable": "tercero", "causa_tercero": CAUSA_TERCERO[h["tercero"]]}
     return out
 
 

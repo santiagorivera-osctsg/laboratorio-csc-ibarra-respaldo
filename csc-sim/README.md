@@ -27,6 +27,13 @@ Además:
   Cada FDT abre su **submapa de nodos** (ONT → switch PoE → cámara) con un clic.
 - **Correlación de alarmas en cadena:** cámara → switch del nodo → ONT → FDT → OLT → router.
 - **Servicios y SLA:** 12 servicios de negocio bajo «CSC Ibarra · Servicio integral», SLA global 99.97 % y por servicio 99.9 %.
+- **Afectaciones de terceros, fuera del SLA:** las OLT, la fibra troncal (FDT) y el gestor de OLT (`SRV-GESTOR-OLT`) son del
+  cliente, y los cortes de energía pública (baterías críticas en los RECT de las centrales o en `UPS-CSC-01`) también se excluyen.
+  Sus hosts llevan `{$SLA.SERVICIO}` = `TERCERO_OLT` / `TERCERO_ENERGIA` y las etiquetas `responsable=tercero` y `causa_tercero`.
+  Sus eventos no tocan ningún servicio del SLA: van al árbol «Afectaciones de terceros (fuera del SLA)» y al SLA informativo
+  del mismo nombre. Router y servidores dependen de «Baterías críticas» para que la causa raíz sea el corte eléctrico.
+  Las alarmas de terceros anteriores a la regla quedan como periodos «Tercero · …» excluidos de los SLA. Los enlaces del
+  anillo IP/MPLS y los routers siguen contando.
 - **Dashboards:** «CSC Ibarra · Centro de operaciones», «CSC Ibarra · Cámaras» y «CSC Ibarra · SLA e histórico».
 
 ## Laboratorio · Etapa 1 (plataforma)
@@ -151,7 +158,8 @@ Dirección», limitado por los permisos de su grupo. La primera ejecución de un
 | `docker compose run --rm csc-sim python historia_lab.py` | Carga 7 días de historia de la analítica (Zabbix) y del APM (ClickHouse) |
 
 - `demo.sh` apaga las fallas al azar mientras corre y, al terminar o con Ctrl+C, deja `escenarios.json` y Zabbix como estaban.
-  Las fallas de la demo son reales para el SLA simulado: cada ensayo de `fibra` o `anillo` gasta presupuesto de indisponibilidad.
+  Las fallas de la demo son reales para el SLA simulado: cada ensayo de `anillo` gasta presupuesto de indisponibilidad.
+  El de `fibra` (corte de FDT, del cliente) se registra como afectación de terceros y no baja el SLA.
 - **Marca OSC en Zabbix:** logos y pie de página propios (`lab/marca/`, función oficial de cambio de marca de Zabbix). Los PDF
   programados por Zabbix muestran el dashboard sin esa marca; el PDF con marca OSC es el de `lab/reporte-pdf.sh`.
 - **Verificación:** el QR apunta a `http://localhost:8090/v/<código firmado>` (HMAC con `VERIFICACION_CLAVE` de `.env`), que muestra
@@ -183,7 +191,8 @@ docker compose up -d csc-sim
 - La compresión de TimescaleDB se apaga durante la carga y se reactiva al final: con ella activa, Zabbix acepta
   los datos de más de 7 días pero los descarta sin guardarlos.
 - 411 eventos: fallas menores (cámaras, switches de nodo, degradación óptica, BD lenta, cortes de energía con respaldo…)
-  y 6 incidentes con impacto real que suman 24 min → **SLA global ≈ 99.972 %**, que cumple la meta de 99.97 % también mes a mes.
+  y 6 incidentes que suman 24 min; el corte de FDT-007 y la caída de OLT-002 (12 min) son del cliente y quedan fuera, así que
+  cuentan 12 min → **SLA global ≈ 99.986 %**, que cumple la meta de 99.97 % también mes a mes.
 - Un mantenimiento programado de 40 min (actualización del CAD) queda **excluido** del SLA.
 - SLA en Zabbix: *Services → SLA report* y el dashboard «CSC Ibarra · SLA e histórico».
 
@@ -196,6 +205,9 @@ docker compose run --rm csc-sim python reporte.py            # --dias 30 para ot
 Genera `csc-sim/reportes/Reporte_SLA_CSC_Ibarra_<fecha>.html` con el SLA global y mensual, el SLA por servicio,
 los incidentes con impacto, la disponibilidad diaria de cámaras, el video recibido, el MTTR por severidad y los problemas
 más frecuentes. Se abre con doble clic y se imprime a PDF desde el navegador.
+Incluye una sección aparte de **afectaciones de terceros**: incidencias por causa, equipo, duración, ticket de GLPI y el SLA
+que habría resultado si contaran (solo referencial).
+
 
 ## Escenarios de falla
 

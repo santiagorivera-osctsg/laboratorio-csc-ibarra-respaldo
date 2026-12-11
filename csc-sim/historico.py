@@ -55,7 +55,7 @@ def agenda(inicio, fin, seed=2026):
     fats = sorted({c["fat"] for c in inv.CAMARAS})
     dias = int((fin - inicio) // dia)
 
-    # ---- Incidentes que AFECTAN el SLA: 24 min en 60 días → ≈ 99.972 % global,
+    # ---- Incidentes de servicio: 24 min en 60 días; 12 son de terceros (FDT y OLT del cliente) y quedan fuera del SLA,
     #      repartidos para que cada mes cumpla también la meta de 99.97 %.
     sla = [
         (13, 14.2, "corte_fdt", "FDT-007", 9),               # corte de fibra rural, empalme provisional
@@ -67,7 +67,8 @@ def agenda(inicio, fin, seed=2026):
     ]
     escala = dias / 60
     for d, h, tipo, obj, mins in sla:
-        add(tipo, obj, inicio + int(d * escala) * dia + h * 3600, mins, sla=True)
+        # el corte de la FDT y la caída de la OLT son del cliente: se registran, pero quedan fuera del SLA
+        add(tipo, obj, inicio + int(d * escala) * dia + h * 3600, mins, sla=True, tercero=tipo in ("corte_fdt", "caida_olt"))
     # Mantenimiento programado (excluido del SLA): mismo instante que provision.build_slas
     add("app_caida", "APP-CAD", inicio + 27 * dia + 2 * 3600, 40, sla=True, mantenimiento=True)
 
@@ -120,7 +121,8 @@ def linea_de_tiempo(inicio, fin, paso, ev):
 
 
 def sla_esperado(inicio, fin, ev):
-    caida = sum(t1 - t0 for _, _, t0, t1, extra, sla in ev if sla and not extra.get("mantenimiento"))
+    caida = sum(t1 - t0 for _, _, t0, t1, extra, sla in ev
+                if sla and not extra.get("mantenimiento") and not extra.get("tercero"))
     return caida, 100 * (1 - caida / (fin - inicio))
 
 

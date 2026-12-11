@@ -28,6 +28,7 @@ SLA_TRIGGERS = {
     "Aplicación caída: {HOST.NAME}",
     "Servidor sin respuesta: {HOST.NAME}",
     "Sin comunicación con {HOST.NAME}",
+    "Baterías críticas en {HOST.NAME} (< 25 %)",     # corte de energía pública que deja sin respaldo a una central
 }
 HISTORY, TRENDS = "90d", "365d"
 

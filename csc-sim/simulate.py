@@ -426,7 +426,8 @@ class Sim:
             put(h, "csc.sw.errors", int(self.rw(f"{h}.err", 2, 1, 0, 500, revert=0.5)))
             put(h, "csc.sw.thru", thru)
 
-        servidores = {"SRV-VMS-MGMT": 30, "SRV-LPR-01": 64, "SRV-VIDEOWALL": 42, "SRV-AD-01": 12, "SRV-BACKUP-01": 20}
+        servidores = {"SRV-VMS-MGMT": 30, "SRV-LPR-01": 64, "SRV-VIDEOWALL": 42, "SRV-AD-01": 12, "SRV-BACKUP-01": 20,
+                      inv.GESTOR_OLT: 26}
         servidores.update({v: 48 for v in inv.VMS_REC})
         for h, cpu in servidores.items():
             up = dc_up and not on("servidor_caido", h) and not (h in inv.VMS_REC and on("servidor_vms_caido", h))

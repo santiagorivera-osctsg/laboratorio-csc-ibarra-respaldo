@@ -51,8 +51,8 @@ de Zabbix con datos (APM con ClickHouse, correo, usuarios, acciones, descubrimie
 
 - **Demo y marca:** `lab/demo.sh` (guion), `lab/reporte-pdf.sh` (PDF con marca OSC y QR firmado, Chromium del servicio
   `zabbix-web-service`), `lab/modo.sh` (liviano/completo), `historia_lab.py` (7 días de analítica y APM). Marca de la web de
-  Zabbix en `lab/marca/` (archivo montado: si se edita con `sed -i`, reiniciar `zabbix-web`). Las demos de fibra y anillo
-  bajan el SLA simulado. La analítica histórica no pasa de 7 días por la compresión de TimescaleDB.
+  Zabbix en `lab/marca/` (archivo montado: si se edita con `sed -i`, reiniciar `zabbix-web`). La demo de anillo baja el SLA
+  simulado; la de fibra no (la FDT es del cliente). La analítica histórica no pasa de 7 días por la compresión de TimescaleDB.
 
 - **GLPI (mesa de ayuda):** `lab/glpi.sh` lo configura todo y se puede repetir. Perfil de compose `mesa` (`COMPOSE_PROFILES=mesa` en
   `.env`): sin él no arranca. Integración oficial de Zabbix (tipo de medio «GLPI», API clásica con app token + user token del
@@ -67,7 +67,14 @@ de Zabbix con datos (APM con ClickHouse, correo, usuarios, acciones, descubrimie
   `lab/marca/img` en `/pics/osc/`; tras editarla, `bin/console cache:clear`. El magenta nunca va de fondo de texto (contraste).
   Una causa raíz, un ticket: dependencias «flujo RTSP / sin grabación ⟵ cámara sin conexión ⟵ puerto PoE» (`provision.py`),
   operación en el paso 2 y, en `glpi-cmdb`, duplicados del mismo nodo unidos al ticket abierto o resuelto hace < 3 min.
+  Un corte de FDT reúne en su ticket las LOS que reporta la OLT (llegadas hasta 10 min antes). Los tickets de equipos de
+  terceros (etiqueta `responsable=tercero`) van a la categoría «Eventos de terceros (fuera del SLA) > <causa>».
   `lab/respaldo.sh` guarda la base de GLPI y `config/` (con `glpicrypt.key`: sin ella los tokens no se descifran).
+
+- **SLA sin terceros:** OLT, FDT y gestor de OLT (red del cliente) y energía pública (baterías críticas en RECT-* y UPS-CSC-01)
+  no cuentan: `inventario.tercero_de` les pone `{$SLA.SERVICIO}` = `TERCERO_*`, que no coincide con ningún servicio del SLA.
+  Árbol y SLA informativos «Afectaciones de terceros». Las alarmas de terceros viejas se excluyen como periodos «Tercero · …»;
+  `build_slas` conserva las exclusiones ya creadas porque `periodo_inicio()` se mueve con los días. `reporte.py` las separa.
 
 - **Nube:** `docker-compose.nube.yml` + `lab/nube/` (Caddy HTTPS, acceso básico en bitácora/mosaico/correo, `/v/` público), `lab/respaldo.sh` y `lab/restaurar.sh`, guía en `docs/despliegue-nube.md`. `POSTGRES_CLAVE` solo vale al crear la base. Con `ZBX_PASSWORD` distinta de la de fábrica, el simulador cambia la clave inicial de Admin.
 

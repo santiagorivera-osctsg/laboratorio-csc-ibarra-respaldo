@@ -97,6 +97,13 @@ class Tickets(unittest.TestCase):
 
 
 
+class Terceros(unittest.TestCase):
+    def test_equipo_de_tercero_por_etiquetas_de_zabbix(self):
+        olt = host("OLT-001", ["CSC/Red/OLT GPON"], {"responsable": "tercero", "causa_tercero": "OLT y fibra troncal del cliente"})
+        self.assertEqual(c.causa_tercero(olt), "OLT y fibra troncal del cliente")
+        self.assertIsNone(c.causa_tercero(CAM))
+
+
 class CausaComun(unittest.TestCase):
     from datetime import datetime as _dt
     T0 = _dt(2026, 12, 11, 7, 25)
@@ -118,6 +125,29 @@ class CausaComun(unittest.TestCase):
 
     def test_otro_nodo_es_una_falla_nueva(self):
         self.assertIsNone(c.ticket_principal(self.t(30, 3, "Ibarra > Urbano Sur > Nodo CAM-U009"), [self.t(28, 0)]))
+
+    def fdt(self, i, minutos, cierre=None, nodo=None, es_fdt=False):
+        return {**self.t(i, minutos, nodo, cierre), "fdt": "FDT-001", "es_fdt": es_fdt}
+
+    def test_el_corte_de_la_fdt_reune_las_los_que_llegaron_antes(self):
+        f = self.fdt(42, 2, es_fdt=True, nodo="x")
+        self.assertEqual(c.ticket_principal(self.fdt(40, 0), [f]), 42)
+        self.assertEqual(c.ticket_principal(self.fdt(43, 3, nodo="Ibarra > Urbano Sur > Nodo CAM-U009"), [f]), 42)
+        self.assertIsNone(c.ticket_principal(f, [self.fdt(40, 0)]))           # la FDT es la causa raíz
+
+    def test_las_los_abiertas_mientras_la_fdt_seguia_abierta_van_juntas(self):
+        self.assertEqual(c.ticket_principal(self.fdt(43, 3), [self.fdt(42, 0, cierre=5, es_fdt=True)]), 42)
+
+    def test_una_fdt_resuelta_hace_rato_no_reune_fallas_nuevas(self):
+        self.assertIsNone(c.ticket_principal(self.fdt(50, 30), [self.fdt(42, 0, cierre=5, es_fdt=True)]))
+
+    def test_grupo_de_una_los_reportada_por_la_olt(self):
+        cam = host("CAM-U051", ["CSC/Cámaras/Urbano"], {"zona": "Urbano Noreste", "fdt": "FDT-004"})
+        fdt = host("FDT-004", ["CSC/Planta externa/FDT"])
+        hs = {"CAM-U051": cam, "FDT-004": fdt}
+        g = c.grupo_de("Alarma grave: CAM-U051: corte de fibra (LOS) en pon1/9 de OLT-001", "OLT-001", hs)
+        self.assertEqual(g, {"fdt": "FDT-004", "nodo": "Ibarra > Urbano Noreste > Nodo CAM-U051", "es_fdt": False})
+        self.assertEqual(c.grupo_de("Posible corte de fibra en FDT-004", "FDT-004", hs)["es_fdt"], True)
 
     def test_solo_agrupa_nodos_de_camara(self):
         self.assertIsNone(c.ticket_principal(self.t(30, 1, "Ibarra > CSC Ibarra"), [self.t(28, 0, "Ibarra > CSC Ibarra")]))

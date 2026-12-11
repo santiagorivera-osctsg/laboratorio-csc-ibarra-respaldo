@@ -115,8 +115,10 @@ def main():
     for s in slas.values():
         for x in s.get("excluded_downtimes", []):
             excl.append((int(x["period_from"]), int(x["period_to"]), x["name"]))
-    excl = sorted(set(excl))
+    # los periodos «Tercero · …» los agrega provision para el motor de Zabbix; aquí los terceros se separan por equipo
+    excl = sorted(x for x in set(excl) if not x[2].startswith("Tercero ·"))
     excl_iv = [(a0, a1) for a0, a1, _ in excl]
+    tercero_de = {h["host"]: h["tercero"] for h in inv.hosts() if h["tercero"]}
 
     # ---------------- problemas con impacto en SLA (tag sla)
     evs = api.call("event.get", {"source": 0, "object": 0, "value": 1, "time_from": inicio, "time_till": fin,
@@ -125,11 +127,18 @@ def main():
                                  "sortfield": ["clock"]})
     rids = [x["r_eventid"] for x in evs if x["r_eventid"] != "0"]
     rec = {r["eventid"]: int(r["clock"]) for r in (api.call("event.get", {"eventids": rids, "output": ["eventid", "clock"]}) if rids else [])}
-    incidentes, por_serv = [], defaultdict(list)
+    incidentes, por_serv, terceros = [], defaultdict(list), []
     for x in evs:
         t0 = int(x["clock"])
         t1 = rec.get(x["r_eventid"], fin)
         code = next((t["value"] for t in x["tags"] if t["tag"] == "sla"), "")
+        host = x["hosts"][0] if x.get("hosts") else {"host": "", "name": ""}
+        tercero = code if code.startswith("TERCERO") else tercero_de.get(host["host"])
+        if tercero:          # se gestiona y se informa, pero no entra en el cálculo del SLA
+            ticket = next((t["value"] for t in x["tags"] if t["tag"] == "__zbx_glpi_problem_id"), "")
+            terceros.append({"t0": t0, "t1": t1, "nombre": x["name"], "sev": int(x["severity"]), "causa": tercero,
+                             "host": host["name"], "ticket": ticket})
+            continue
         mant = any(a0 <= t0 < a1 for a0, a1 in excl_iv)
         incidentes.append({"t0": t0, "t1": t1, "nombre": x["name"], "sev": int(x["severity"]), "code": code,
                            "host": x["hosts"][0]["name"] if x.get("hosts") else "", "mant": mant})
@@ -137,6 +146,10 @@ def main():
 
     caida_global = union(recortar([iv for v in por_serv.values() for iv in v], excl_iv))
     sli_global = 100 * (1 - caida_global / periodo)
+    caida_terceros = union([(t["t0"], t["t1"]) for t in terceros])
+    caida_con_terceros = union(recortar([iv for v in por_serv.values() for iv in v] + [(t["t0"], t["t1"]) for t in terceros],
+                                        excl_iv))
+    sli_con_terceros = 100 * (1 - caida_con_terceros / periodo)        # solo referencial
     slo = float(inv.SLO_GLOBAL)
     presupuesto = periodo * (1 - slo / 100)
 
@@ -217,6 +230,19 @@ def main():
         f"<td class='num'>{fmt_dur(i['t1'] - i['t0'])}</td>"
         f"<td>{'Mantenimiento programado (excluido)' if i['mant'] else 'Cuenta para SLA'}</td></tr>"
         for i in incidentes) or "<tr><td colspan='6' class='muted'>Sin incidentes con impacto en el periodo</td></tr>"
+    filas_ter = "".join(
+        f"<tr><td>{datetime.fromtimestamp(t['t0']):%d/%m/%Y %H:%M}</td><td>{e(inv.CAUSA_TERCERO[t['causa']])}</td>"
+        f"<td>{e(t['host'])}</td><td>{e(t['nombre'])}</td>"
+        f"<td><span class='sev' style='background:{SEV_COLOR[t['sev']]}'>{SEV[t['sev']]}</span></td>"
+        f"<td class='num'>{fmt_dur(t['t1'] - t['t0'])}</td><td>{'#' + e(t['ticket']) if t['ticket'] else '—'}</td></tr>"
+        for t in terceros) or "<tr><td colspan='7' class='muted'>Sin afectaciones de terceros en el periodo</td></tr>"
+    por_causa = defaultdict(list)
+    for t in terceros:
+        por_causa[t["causa"]].append((t["t0"], t["t1"]))
+    kpis_ter = "".join(
+        f"<div class='kpi'><div class='l'>{e(inv.CAUSA_TERCERO[c])}</div><div class='v'>{len(por_causa.get(c, []))}</div>"
+        f"<div class='s'>{fmt_dur(union(por_causa[c])) if por_causa.get(c) else 'sin afectaciones'}</div></div>"
+        for c in inv.CAUSA_TERCERO)
     filas_s = "".join(
         f"<tr><td>{e(n)}</td><td class='num'>{k}</td><td class='num'>{fmt_dur(c) if c else '—'}</td>"
         f"<td class='num'><b>{s:.4f} %</b></td><td class='num'>{inv.SLO_SERVICIO} %</td>"
@@ -297,6 +323,14 @@ footer{{color:var(--muted);font-size:12px;margin-top:28px;text-align:center}}
 <section><h2>Incidentes con impacto en el SLA</h2><p>Mantenimientos programados excluidos del cálculo:</p><ul>{filas_excl}</ul>
 <table><tr><th>Inicio</th><th>Servicio</th><th>Problema</th><th>Severidad</th><th class="num">Duración</th><th>SLA</th></tr>{filas_inc}</table></section>
 
+<section><h2>Afectaciones de terceros (fuera del cálculo del SLA)</h2>
+<p>Red del cliente (OLT, fibra troncal y el sistema que gestiona las OLT) y cortes de energía pública que dejan sin respaldo
+a una central o al centro de datos. Se atienden y se registran, pero no descuentan disponibilidad del SLA del CSC.</p>
+<div class="kpis">{kpis_ter}
+<div class="kpi"><div class="l">Tiempo total de terceros</div><div class="v">{fmt_dur(caida_terceros) if terceros else '—'}</div><div class="s">{len(terceros)} incidencias</div></div>
+<div class="kpi"><div class="l">SLA si se contaran</div><div class="v">{sli_con_terceros:.4f} %</div><div class="s">solo referencial</div></div></div>
+<table><tr><th>Inicio</th><th>Causa</th><th>Equipo</th><th>Problema</th><th>Severidad</th><th class="num">Duración</th><th>Ticket GLPI</th></tr>{filas_ter}</table></section>
+
 <section><h2>Disponibilidad diaria de cámaras</h2><p>Promedio y mínimo diario del porcentaje de cámaras en línea.</p>
 {svg_linea(disp, ymin=min([v for _, v in disp_min] + [97]) if disp_min else None, ymax=100, unidad=" %", meta=95)}
 {svg_linea(disp_min, ymin=min([v for _, v in disp_min] + [97]) if disp_min else None, ymax=100, unidad=" %", color="#E97659")}</section>
@@ -322,7 +356,8 @@ footer{{color:var(--muted);font-size:12px;margin-top:28px;text-align:center}}
     ruta = os.path.join(SALIDA, f"Reporte_SLA_CSC_Ibarra_{doc_id}.html")
     with open(ruta, "w", encoding="utf-8") as f:
         f.write(doc)
-    print(f"[reporte] SLA global {sli_global:.4f} % · {len(incidentes)} incidentes con impacto · {len(todos)} problemas")
+    print(f"[reporte] SLA global {sli_global:.4f} % · {len(incidentes)} incidentes con impacto · "
+          f"{len(terceros)} de terceros fuera del SLA ({sli_con_terceros:.4f} % si se contaran) · {len(todos)} problemas")
     print(f"[reporte] guardado en {ruta.replace('/app/', 'csc-sim/')}")
     print(f"[reporte] documento {doc_id}")
 

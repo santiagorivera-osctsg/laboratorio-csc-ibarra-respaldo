@@ -28,7 +28,9 @@ RAIZ = "Ibarra"
 COORD_IBARRA = (0.3517, -78.1223)
 EN_SERVICIO, CON_ALARMA = "En servicio", "Con alarma activa"
 LOTE = 100
+CATEGORIA_TERCEROS = "Eventos de terceros (fuera del SLA)"   # se atienden, pero no entran en el SLA crítico
 GRACIA_S = 3 * 60         # un ticket del nodo resuelto hace menos de esto aún es la misma falla (el flujo vuelve tarde)
+ABSORBER_S = 10 * 60      # el ticket de la FDT reúne los de su zona que llegaron hasta 10 min antes
 
 # Clase de GLPI → (dropdown de tipo, campo, dropdown de modelo, campo); None si la clase no tiene ese campo
 CAMPOS = {
@@ -334,6 +336,45 @@ def sincronizar_servicios(glpi, servicios, equipos, indice, ids_tipo):
         log(f"servicios: {len(nuevos)} nuevos, {len(faltan)} equipos vinculados")
 
 
+def causa_tercero(h):
+    """Causa (texto) si el host es de un tercero: red del cliente u energía pública. Lo marca Zabbix con etiquetas."""
+    t = etiquetas(h)
+    return t.get("causa_tercero") if t.get("responsable") == "tercero" else None
+
+
+def asegurar_categorias(glpi, causas):
+    """Categoría ITIL «Eventos de terceros (fuera del SLA)» con una subcategoría por causa. Devuelve {causa: id}."""
+    existentes = {x["completename"]: x["id"] for x in glpi.todos("ITILCategory")}
+    if CATEGORIA_TERCEROS not in existentes:
+        existentes[CATEGORIA_TERCEROS] = glpi.crear("ITILCategory", [{
+            "name": CATEGORIA_TERCEROS, "entities_id": 0, "is_recursive": 1, "is_incident": 1, "is_request": 0,
+            "comment": "Afectaciones de terceros: se gestionan, pero no forman parte del reporte de SLA crítico."}])[0]
+    ids = {}
+    for causa in sorted(causas):
+        nombre = f"{CATEGORIA_TERCEROS} > {causa}"
+        if nombre not in existentes:
+            existentes[nombre] = glpi.crear("ITILCategory", [{
+                "name": causa, "itilcategories_id": existentes[CATEGORIA_TERCEROS], "entities_id": 0, "is_recursive": 1,
+                "is_incident": 1, "is_request": 0}])[0]
+            log("categoría creada:", nombre)
+        ids[causa] = existentes[nombre]
+    return ids
+
+
+def categorizar_terceros(glpi, hosts, tickets, host_de_ticket):
+    """Tickets de equipos de terceros con su categoría de terceros (Zabbix ya los dejó fuera del SLA)."""
+    causas = {h["host"]: causa_tercero(h) for h in hosts if causa_tercero(h)}
+    if not causas:
+        return
+    cat = asegurar_categorias(glpi, set(causas.values()))
+    cambios = [{"id": t["id"], "itilcategories_id": cat[causas[host_de_ticket[t["id"]]]]} for t in tickets
+               if causas.get(host_de_ticket.get(t["id"])) and
+               str(t.get("itilcategories_id")) != str(cat[causas[host_de_ticket[t["id"]]]])]
+    if cambios:
+        glpi.actualizar("Ticket", cambios)
+        log(f"tickets de terceros categorizados (fuera del SLA): {len(cambios)}")
+
+
 def _fecha(texto):
     return datetime.strptime(texto, "%Y-%m-%d %H:%M:%S") if texto else None
 
@@ -345,32 +386,51 @@ def nodo_de(h):
     return " > ".join(ruta) if ruta and ruta[-1].startswith("Nodo ") else None
 
 
-def ticket_principal(nuevo, anteriores, gracia_s=GRACIA_S):
-    """Ticket anterior del mismo nodo de cámara que sigue abierto (o se resolvió hace menos de `gracia_s`).
-    None si es una falla nueva. Así se agrupa como en la bitácora: una falla por nodo mientras dure."""
-    if not (nuevo["nodo"] or "").split(" > ")[-1].startswith("Nodo "):
-        return None
-
+def ticket_principal(nuevo, anteriores, gracia_s=GRACIA_S, absorber_s=ABSORBER_S):
+    """Ticket que ya atiende la causa raíz de `nuevo`; None si es una falla nueva. Como en la bitácora:
+    · un corte de fibra en la FDT reúne los tickets de sus nodos y las LOS que reporta la OLT, incluso los que llegaron
+      hasta `absorber_s` antes que el de la FDT;
+    · si no, los tickets del mismo nodo de cámara van juntos mientras el primero siga abierto (o lleve menos de
+      `gracia_s` resuelto: el flujo de video vuelve tarde)."""
     def vigente(a):
         if a["cierre"] is None:
-            return a["fecha"] <= nuevo["fecha"]
-        return 0 <= (nuevo["fecha"] - a["cierre"]).total_seconds() <= gracia_s
-    previos = [a["id"] for a in anteriores if a["nodo"] == nuevo["nodo"] and a["id"] < nuevo["id"] and vigente(a)]
+            return True
+        return (nuevo["fecha"] - a["cierre"]).total_seconds() <= gracia_s      # abierto antes del cierre, o justo después
+    otros = [a for a in anteriores if a["id"] != nuevo["id"] and vigente(a)]
+    if nuevo.get("fdt"):
+        fdts = [a["id"] for a in otros if a.get("es_fdt") and a.get("fdt") == nuevo["fdt"]
+                and (not nuevo.get("es_fdt") or a["id"] < nuevo["id"])
+                and (a["fecha"] - nuevo["fecha"]).total_seconds() <= absorber_s]
+        if fdts:
+            return min(fdts)
+    if nuevo.get("es_fdt") or not (nuevo.get("nodo") or "").split(" > ")[-1].startswith("Nodo "):
+        return None
+    previos = [a["id"] for a in otros if a.get("nodo") == nuevo["nodo"] and not a.get("es_fdt") and a["id"] < nuevo["id"]
+               and a["fecha"] <= nuevo["fecha"]]
     return min(previos) if previos else None
+
+
+def grupo_de(titulo, host, h_por_host):
+    """FDT, nodo y si es el ticket de la FDT. Las LOS que reporta la OLT nombran la cámara: «CAM-U051: corte…»."""
+    m = re.search(r"\b(CAM-[UR]\d+):", titulo or "")
+    h = h_por_host.get(m.group(1)) if m and host and host.startswith("OLT-") else h_por_host.get(host)
+    if not h:
+        return {"fdt": None, "nodo": None, "es_fdt": False}
+    es_fdt = h["host"].startswith("FDT-")
+    return {"fdt": h["host"] if es_fdt else etiquetas(h).get("fdt"), "nodo": nodo_de(h), "es_fdt": es_fdt}
 
 
 def unir_duplicado(glpi, nuevo, principal):
     """Marca el ticket como duplicado del principal y lo resuelve; el seguimiento queda en el principal."""
     glpi.crear("Ticket_Ticket", [{"tickets_id_1": nuevo, "tickets_id_2": principal, "link": 2}])
     glpi.crear("ITILFollowup", [{"itemtype": "Ticket", "items_id": nuevo, "content":
-                                 f"Misma causa raíz que el ticket #{principal} (mismo nodo de cámara): se atiende ahí."}])
+                                 f"Misma causa raíz que el ticket #{principal} (mismo nodo de cámara o gabinete FDT): se atiende ahí."}])
     glpi.actualizar("Ticket", [{"id": nuevo, "status": 5}])
 
 
 def vincular_tickets(glpi, hosts, indice):
     """Vincula cada ticket sin equipo con el host que nombra y une los del mismo nodo en un solo ticket."""
     por_nombre = {h["name"]: h["host"] for h in hosts}
-    nodos = {h["host"]: nodo_de(h) for h in hosts}
     host_de = {ci: n for n, ci in indice.items()}
     previos = {v["tickets_id"]: host_de.get((v["itemtype"], v["items_id"])) for v in glpi.todos("Item_Ticket")}
     tickets = glpi.todos("Ticket")
@@ -385,20 +445,29 @@ def vincular_tickets(glpi, hosts, indice):
         if host in indice and indice[host][0] != "Supplier":
             clase, i = indice[host]
             nuevos.append(({"tickets_id": t["id"], "itemtype": clase, "items_id": i}, host))
-    if not nuevos:
-        return
-    glpi.crear("Item_Ticket", [v for v, _ in nuevos])
-    log(f"tickets vinculados a su equipo: {len(nuevos)}")
-    anteriores = [{"id": i, "fecha": fechas[i], "cierre": cierres.get(i), "nodo": nodos.get(h)}
-                  for i, h in previos.items() if i in fechas]
-    for v, host in sorted(nuevos, key=lambda x: x[0]["tickets_id"]):
-        i = v["tickets_id"]
-        actual = {"id": i, "fecha": fechas[i], "cierre": cierres.get(i), "nodo": nodos.get(host)}
-        principal = ticket_principal(actual, anteriores)
+    vinculos = {**previos, **{v["tickets_id"]: h for v, h in nuevos}}
+    categorizar_terceros(glpi, hosts, tickets, vinculos)
+    if nuevos:
+        glpi.crear("Item_Ticket", [v for v, _ in nuevos])
+        log(f"tickets vinculados a su equipo: {len(nuevos)}")
+    unir_por_causa_raiz(glpi, hosts, tickets, vinculos, fechas, cierres)
+
+
+def unir_por_causa_raiz(glpi, hosts, tickets, vinculos, fechas, cierres):
+    """Revisa en cada ciclo los tickets abiertos y une como duplicados los que comparten causa raíz."""
+    h_por_host = {h["host"]: h for h in hosts}
+    duplicados = {v["tickets_id_1"] for v in glpi.todos("Ticket_Ticket") if str(v.get("link")) == "2"}
+    datos = [{"id": t["id"], "fecha": fechas[t["id"]], "cierre": cierres.get(t["id"]),
+              **grupo_de(t.get("name"), vinculos.get(t["id"]), h_por_host)}
+             for t in tickets if t["id"] in fechas and t["id"] in vinculos and t["id"] not in duplicados]
+    for d in sorted(datos, key=lambda x: x["id"]):
+        if d["cierre"] is not None or (not d["fdt"] and not d["nodo"]):
+            continue
+        principal = ticket_principal(d, [a for a in datos if a["id"] not in duplicados])
         if principal:
-            unir_duplicado(glpi, actual["id"], principal)
-            log(f"ticket #{actual['id']} unido al #{principal} (mismo nodo)")
-        anteriores.append(actual)
+            unir_duplicado(glpi, d["id"], principal)
+            duplicados.add(d["id"])
+            log(f"ticket #{d['id']} unido al #{principal} (misma causa raíz)")
 
 
 def ciclo(api, glpi):

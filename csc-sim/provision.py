@@ -18,6 +18,7 @@ from zbx import API, ZabbixError
 MAPA = "CSC Ibarra · Topología de red"
 DASH = ["CSC Ibarra · Centro de operaciones", "CSC Ibarra · Cámaras", "CSC Ibarra · SLA e histórico", "CSC Ibarra · Analítica de video"]
 SLA_NOMBRES = ["SLA global CSC Ibarra (periodo)", "SLA global CSC Ibarra (mensual)", "SLA por servicio (mensual)"]
+SLA_TERCEROS = "Afectaciones de terceros (informativo, fuera del SLA)"
 ORIGEN = {"tag": "origen", "value": "csc-sim"}
 TPL_GROUP = "Templates/CSC Simulación"
 # Zabbix 8.0: los items trapper solo aceptan datos de {$TRAPPER.ALLOWED_HOSTS} (por defecto 127.0.0.1).
@@ -155,7 +156,7 @@ def ensure_host(api, h, tids, gcache):
     templates = [{"templateid": t} for t in tpl_ids_for(h, tids)]
     tags.append({"tag": "servicio", "value": inv.SERVICIOS.get(h["servicio"], "Soporte")})
     params = {"name": h["name"], "groups": groups, "tags": tags, "inventory_mode": 0,
-              "macros": [{"macro": "{$SLA.SERVICIO}", "value": h["servicio"]}],
+              "macros": [{"macro": "{$SLA.SERVICIO}", "value": h["sla"]}],      # TERCERO_* fuera del SLA
               "inventory": inventory, "templates": templates,
               "description": "Host simulado (datos ficticios) · demo CSC Ibarra basada en diseño FibraPlan."}
     # Zabbix rechaza enlazar una plantilla SNMP si el host aún no tiene interfaz SNMP: va primero
@@ -243,6 +244,20 @@ def dependencies(api, hid):
         b = trig.get(hid[s["router"]], {}).get(D_RTR)
         if a and b:
             n += add_dependency(api, a, b, est); est['ok'] = est.get('ok') or n > 0
+    # Energía pública: si las baterías de la central (o la UPS del centro de datos) se agotan, la causa raíz es el corte
+    # eléctrico (tercero) y no el router o el servidor que se apaga por eso.
+    D_BAT = "Baterías críticas en {HOST.NAME} (< 25 %)"
+    for sid, s in inv.SITIOS.items():
+        a = trig.get(hid[s["router"]], {}).get(D_RTR)
+        b = trig.get(hid[s["rect"]], {}).get(D_BAT)
+        if a and b:
+            n += add_dependency(api, a, b, est)
+    bat_ups = trig.get(hid.get("UPS-CSC-01"), {}).get(D_BAT)
+    for h, _, tpl, _, _ in inv.CSC_CORE:
+        if tpl in ("servidor", "vms", "storage", "db", "app") and bat_ups:
+            for desc, t in trig.get(hid.get(h), {}).items():
+                if desc in SLA_TRIGGERS:
+                    n += add_dependency(api, t, bat_ups, est)
     e = inv.ECU911
     a = trig.get(hid.get(e["host"]), {}).get("Sin comunicación con {HOST.NAME}")
     b = trig.get(hid.get(e["enlace"]), {}).get("Enlace caído: {HOST.NAME}")
@@ -526,9 +541,34 @@ def build_dashboards(api, gcache, hid, mapid):
 
 
 # ------------------------------------------------------------------ servicios y SLA
+def build_services_terceros(api):
+    """Árbol aparte, fuera del servicio integral: afectaciones de terceros (sla=TERCERO_*). Solo informa."""
+    existentes = {s["name"]: s["serviceid"] for s in api.call("service.get", {"output": ["serviceid", "name"],
+                  "filter": {"name": [inv.TERCEROS_RAIZ, *inv.TERCEROS.values()]}})}
+    hijos = []
+    for orden, (code, nombre) in enumerate(inv.TERCEROS.items()):
+        if nombre not in existentes:
+            existentes[nombre] = api.call("service.create", {
+                "name": nombre, "algorithm": 2, "sortorder": orden,
+                "problem_tags": [{"tag": "sla", "operator": 0, "value": code}],
+                "tags": [ORIGEN, {"tag": "nivel", "value": "tercero"}, {"tag": "codigo", "value": code}],
+                "description": "Afectación de un tercero: se gestiona, pero no entra en el cálculo del SLA del CSC.",
+            })["serviceids"][0]
+        hijos.append({"serviceid": existentes[nombre]})
+    if inv.TERCEROS_RAIZ not in existentes:
+        existentes[inv.TERCEROS_RAIZ] = api.call("service.create", {
+            "name": inv.TERCEROS_RAIZ, "algorithm": 2, "sortorder": 99, "children": hijos,
+            "tags": [ORIGEN, {"tag": "nivel", "value": "terceros"}],
+            "description": "Red del cliente (OLT, fibra troncal y su gestión) y energía pública. Fuera del SLA.",
+        })["serviceids"][0]
+        log("servicios de terceros creados")
+    return existentes
+
+
 def build_services(api):
     """Árbol: raíz «CSC Ibarra · Servicio integral» con un hijo por servicio de negocio.
     Cada hijo se pone en falla con los problemas que llevan el tag sla=<código>."""
+    build_services_terceros(api)
     raiz = api.call("service.get", {"filter": {"name": [inv.SERVICIO_RAIZ]}, "output": ["serviceid"]})
     if raiz:
         ids = {s["name"]: s["serviceid"] for s in api.call("service.get", {"tags": [{"tag": "origen", "value": "csc-sim", "operator": 1}],
@@ -555,20 +595,55 @@ def build_services(api):
     return rid, ids
 
 
+def terceros_historicos(api, inicio):
+    """Alarmas de terceros registradas antes de esta regla, con el sla de un servicio: se excluyen por su periodo.
+    Las nuevas ya llevan sla=TERCERO_* y no afectan el SLA."""
+    nombres = [h["host"] for h in inv.hosts() if h["tercero"]]
+    hostids = [h["hostid"] for h in api.call("host.get", {"filter": {"host": nombres}, "output": ["hostid"]})]
+    if not hostids:
+        return []
+    evs = api.call("event.get", {"source": 0, "object": 0, "value": 1, "time_from": inicio, "hostids": hostids,
+                                 "tags": [{"tag": "sla", "operator": 4}], "selectTags": ["tag", "value"],
+                                 "selectHosts": ["host"], "output": ["clock", "name", "r_eventid"]})
+    evs = [e for e in evs if not any(t["tag"] == "sla" and t["value"].startswith("TERCERO") for t in e["tags"])]
+    rids = [e["r_eventid"] for e in evs if e["r_eventid"] != "0"]
+    fin = {r["eventid"]: int(r["clock"]) for r in (api.call("event.get", {"eventids": rids, "output": ["eventid", "clock"]})
+                                                  if rids else [])}
+    ventanas = {}                 # Zabbix no acepta dos periodos iguales: las alarmas del mismo corte van juntas
+    for e in sorted(evs, key=lambda x: int(x["clock"])):
+        if e["r_eventid"] in fin and fin[e["r_eventid"]] > int(e["clock"]):
+            host = e["hosts"][0]["host"] if e["hosts"] else ""
+            ventanas.setdefault((int(e["clock"]), fin[e["r_eventid"]]), []).append(f"{host} · {e['name']}")
+    return [{"name": ("Tercero · " + v[0] + (f" (+{len(v) - 1} alarmas)" if len(v) > 1 else ""))[:255],
+             "period_from": a0, "period_to": a1} for (a0, a1), v in sorted(ventanas.items())]
+
+
 def build_slas(api, inicio):
-    existentes = {s["name"]: s["slaid"] for s in api.call("sla.get", {"filter": {"name": SLA_NOMBRES}, "output": ["slaid", "name"]})}
+    existentes = {s["name"]: s for s in api.call("sla.get", {"filter": {"name": SLA_NOMBRES + [SLA_TERCEROS]},
+                                                           "output": ["slaid", "name"], "selectExcludedDowntimes": "extend"})}
     # Mantenimiento programado excluido del SLA (actualización del CAD, 40 min de madrugada)
     mant = inicio + 27 * 86400 + 2 * 3600
     excl = [{"name": "Mantenimiento programado · actualización CAD", "period_from": mant, "period_to": mant + 40 * 60}]
+    previo = next((s for s in existentes.values() if s["name"] in SLA_NOMBRES), None)
+    if previo:      # el inicio del periodo se mueve con los días: las exclusiones propias ya creadas se conservan tal cual
+        excl = [{k: x[k] for k in ("name", "period_from", "period_to")} for x in previo.get("excluded_downtimes", [])
+                if not x["name"].startswith("Tercero ·")] or excl
+    excl += terceros_historicos(api, inicio)
     defs = [
         (SLA_NOMBRES[0], 4, inv.SLO_GLOBAL, [{"tag": "nivel", "operator": 0, "value": "global"}]),
         (SLA_NOMBRES[1], 2, inv.SLO_GLOBAL, [{"tag": "nivel", "operator": 0, "value": "global"}]),
         (SLA_NOMBRES[2], 2, inv.SLO_SERVICIO, [{"tag": "nivel", "operator": 0, "value": "servicio"}]),
     ]
+    def clave(lista):
+        return sorted((x["name"], int(x["period_from"]), int(x["period_to"])) for x in lista)
     out = {}
     for nombre, periodo, slo, stags in defs:
         if nombre in existentes:
-            out[nombre] = existentes[nombre]
+            s = existentes[nombre]
+            out[nombre] = s["slaid"]
+            if clave(s.get("excluded_downtimes", [])) != clave(excl):
+                api.call("sla.update", {"slaid": s["slaid"], "excluded_downtimes": excl})
+                log(f"SLA {nombre}: {len(excl) - 1} periodos de terceros excluidos")
             continue
         out[nombre] = api.call("sla.create", {
             "name": nombre, "period": periodo, "slo": slo, "effective_date": inicio,
@@ -577,6 +652,16 @@ def build_slas(api, inicio):
             "description": "SLA de la demo CSC Ibarra (datos sintéticos).",
         })["slaids"][0]
         log("SLA creado:", nombre)
+    if SLA_TERCEROS in existentes:
+        out[SLA_TERCEROS] = existentes[SLA_TERCEROS]["slaid"]
+    else:
+        out[SLA_TERCEROS] = api.call("sla.create", {
+            "name": SLA_TERCEROS, "period": 2, "slo": inv.SLO_SERVICIO, "effective_date": inicio,
+            "timezone": "America/Guayaquil", "status": 1, "service_tags": [{"tag": "nivel", "operator": 0, "value": "tercero"}],
+            "description": "Solo informativo: disponibilidad afectada por la red del cliente (OLT, fibra troncal y su gestión) "
+                           "y por la energía pública. No entra en el SLA del CSC.",
+        })["slaids"][0]
+        log("SLA creado:", SLA_TERCEROS)
     return out, excl
 
 
@@ -626,6 +711,9 @@ def build_sla_dashboard(api, hid, slas, servicios):
         grafica("Tráfico del anillo IP/MPLS · 60 días", 0, 22, 36, 8, [("Enlace E01*", "Tráfico entrante", "FB8C00"), ("Enlace E02*", "Tráfico entrante", "8E24AA"), ("Enlace E03*", "Tráfico entrante", "00ACC1")]),
         grafica("Tiempo de respuesta del CAD · 60 días", 36, 22, 36, 8, [("Sistema de despacho*", "Tiempo de respuesta", "E53935")]),
     ]
+    if SLA_TERCEROS in slas:
+        w.append(sla_w("Afectaciones de terceros por mes · informativo, fuera del SLA (OLT, fibra troncal, energía pública)",
+                       0, 30, 72, 5, slas[SLA_TERCEROS], None, 3))
     create_dashboard(api, DASH[2], w)
 
 
@@ -705,7 +793,7 @@ def reset(api):
         for d in api.call("dashboard.get", {"filter": {"name": [name]}, "output": ["dashboardid"]}):
             api.call("dashboard.delete", [d["dashboardid"]])
     borrar_mapas(api)
-    sl = api.call("sla.get", {"filter": {"name": SLA_NOMBRES}, "output": ["slaid"]})
+    sl = api.call("sla.get", {"filter": {"name": SLA_NOMBRES + [SLA_TERCEROS]}, "output": ["slaid"]})
     if sl:
         api.call("sla.delete", [x["slaid"] for x in sl])
     sv = api.call("service.get", {"tags": [{"tag": "origen", "value": "csc-sim", "operator": 1}], "output": ["serviceid"]})
