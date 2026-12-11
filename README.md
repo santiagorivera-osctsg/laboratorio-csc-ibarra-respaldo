@@ -35,6 +35,7 @@ lab/modo.sh liviano        # apaga video, analítica y APM para ahorrar recursos
 ```bash
 lab/glpi.sh                # arranca GLPI 11, lo asegura y lo conecta con Zabbix (se puede repetir)
 lab/glpi.sh estado         # últimos tickets
+lab/glpi-historia.sh       # 60 días de historia sintética de la mesa de servicio (se puede repetir)
 lab/camara-real.sh off CAM-U101   # prueba: ticket en ~1 min; con «on» queda resuelto solo
 ```
 
@@ -49,6 +50,16 @@ Una falla de nodo abre un solo ticket, el de la causa raíz (el ticket se abre a
 llega tarde, queda como duplicado del primero). `lab/respaldo.sh` incluye la base y los datos de GLPI.
 Zabbix es la fuente: lo que se edite a mano en esos activos se sobrescribe. GLPI usa la paleta y el logo de OSC
 (`lab/glpi/osc.scss`, logos de `lab/marca/img`).
+
+`lab/glpi-historia.sh` llena GLPI con 60 días de mesa de servicio sintética, coherente con la historia de Zabbix: un
+ticket por cada falla de la agenda de `historico.py` (misma semilla, mismas fechas) y las solicitudes del día a día
+(exportaciones de video para Fiscalía y Policía, accesos al VMS, puestos de operador, videowall, mantenimiento preventivo
+semanal). Cada ticket trae grupo y técnico, seguimientos, tareas con tiempo, solución, equipo vinculado, SLA de atención y
+de resolución por prioridad (calendario 24×7) y, en las solicitudes cerradas, encuesta de satisfacción. Las fallas de
+terceros (OLT, fibra troncal, energía pública) van sin SLA y en su categoría. Además: 7 grupos, 13 técnicos y 8
+solicitantes ficticios (sin contraseña), 5 problemas y 3 cambios enlazados, proveedores, contratos y 5 artículos de la
+base de conocimiento. Así se ven con datos el panel, las estadísticas (*Soporte → Estadísticas*) y los informes de GLPI.
+Al repetirlo solo se reemplazan los tickets sintéticos (`externalid` «HIST-…»); los que abre Zabbix no se tocan.
 
 ## Nube
 

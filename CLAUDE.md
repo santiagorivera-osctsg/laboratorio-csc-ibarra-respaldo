@@ -69,6 +69,10 @@ de Zabbix con datos (APM con ClickHouse, correo, usuarios, acciones, descubrimie
   operación en el paso 2 y, en `glpi-cmdb`, duplicados del mismo nodo unidos al ticket abierto o resuelto hace < 3 min.
   Un corte de FDT reúne en su ticket las LOS que reporta la OLT (llegadas hasta 10 min antes). Los tickets de equipos de
   terceros (etiqueta `responsable=tercero`) van a la categoría «Eventos de terceros (fuera del SLA) > <causa>».
+  Historia sintética: `lab/glpi-historia.sh` (`glpi_historia.py` + `glpi_catalogo.py`). Inicio = ventana del CAD − 27 d − 2 h
+  (la fecha efectiva del SLA está en UTC y no sirve). Maestros por la API; el perfil Technician, la base de conocimiento y
+  los tickets van por SQL porque el perfil Admin de la API no puede dar ese perfil ni publicar artículos. GLPI guarda
+  las fechas en UTC. Tickets sintéticos con `externalid` «HIST-…»; los reales no se tocan.
   `lab/respaldo.sh` guarda la base de GLPI y `config/` (con `glpicrypt.key`: sin ella los tokens no se descifran).
 
 - **SLA sin terceros:** OLT, FDT y gestor de OLT (red del cliente) y energía pública (baterías críticas en RECT-* y UPS-CSC-01)
