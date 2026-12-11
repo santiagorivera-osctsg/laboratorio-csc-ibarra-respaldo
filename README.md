@@ -9,6 +9,7 @@ video de muestra con conteo de personas y vehículos, y registro de fallas en un
 | Mosaico con las 5 cámaras de video | http://localhost:8090 |
 | Bitácora local · Fallas técnicas | http://localhost:8091 |
 | Buzón de correo de Zabbix (Mailpit) | http://localhost:8025 |
+| Mesa de ayuda GLPI (opcional, `lab/glpi.sh`) | http://localhost:8092 |
 
 ## Arranque
 
@@ -28,6 +29,17 @@ lab/demo.sh fibra          # corte de fibra paso a paso (también: anillo, aglom
 lab/reporte-pdf.sh         # reporte ejecutivo en PDF con marca OSC y QR de verificación
 lab/modo.sh liviano        # apaga video, analítica y APM para ahorrar recursos (lab/modo.sh completo para volver)
 ```
+
+## Mesa de ayuda (GLPI)
+
+```bash
+lab/glpi.sh                # arranca GLPI 11, lo asegura y lo conecta con Zabbix (se puede repetir)
+lab/glpi.sh estado         # últimos tickets
+lab/camara-real.sh off CAM-U101   # prueba: ticket en ~1 min; con «on» queda resuelto solo
+```
+
+Cada alarma alta o crítica de los equipos del CSC abre un ticket con la integración oficial de Zabbix 8; cuando Zabbix
+confirma la recuperación, el ticket queda resuelto. Usuario `glpi`, clave `GLPI_CLAVE` de `.env` (la crea el script).
 
 ## Nube
 

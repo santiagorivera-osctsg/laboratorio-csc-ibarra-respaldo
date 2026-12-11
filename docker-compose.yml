@@ -214,6 +214,39 @@ services:
     depends_on: [zabbix-web]
     restart: unless-stopped
 
+  # ---------------- Mesa de ayuda · GLPI (Zabbix abre y resuelve tickets con su integración oficial)
+  glpi-db:
+    image: mariadb:11.4
+    profiles: [mesa]                      # lab/glpi.sh activa el perfil (COMPOSE_PROFILES=mesa en .env)
+    environment:
+      MARIADB_RANDOM_ROOT_PASSWORD: "yes"
+      MARIADB_DATABASE: glpi
+      MARIADB_USER: glpi
+      MARIADB_PASSWORD: ${GLPI_DB_CLAVE:-}
+    volumes:
+      - glpi-db:/var/lib/mysql
+    networks: [core]
+    restart: unless-stopped
+
+  glpi:                   # http://localhost:8092 · configuración: lab/glpi.sh
+    image: glpi/glpi:11.0.14             # la integración de Zabbix 8 está documentada para GLPI 11
+    profiles: [mesa]
+    environment:
+      GLPI_DB_HOST: glpi-db
+      GLPI_DB_PORT: "3306"
+      GLPI_DB_NAME: glpi
+      GLPI_DB_USER: glpi
+      GLPI_DB_PASSWORD: ${GLPI_DB_CLAVE:-}
+      TZ: America/Guayaquil
+    volumes:
+      - glpi-datos:/var/glpi
+      - ./lab/glpi/zona-horaria.ini:/usr/local/etc/php/conf.d/zz-zona-horaria.ini:ro
+    ports:
+      - "127.0.0.1:8092:80"      # solo esta Mac
+    networks: [core]
+    depends_on: [glpi-db]
+    restart: unless-stopped
+
   bitacora:               # http://localhost:8091 (menú «Fallas técnicas»)
     build:
       context: ./bitacora
@@ -356,6 +389,8 @@ networks:
 
 volumes:
   clickhouse-datos:
+  glpi-db:
+  glpi-datos:
   fallas-datos:
   pgdata-ts:
   pgdata:        # base anterior (sin TimescaleDB); se conserva por si quieres volver

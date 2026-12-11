@@ -15,6 +15,7 @@ Repo GitHub privado `santiagorivera-osctsg/laboratorio-csc-ibarra` (rama `main`)
 | Video RTSP/HLS y 5 cámaras ffmpeg | `lab/mediamtx.yml`, servicios `mediamtx`, `cam-*` | 127.0.0.1:8554, :8888 |
 | Mosaico de las 5 cámaras con recuadros | `lab/mosaico/` (servicio `mosaico`) | 127.0.0.1:8090 |
 | Analítica (personas, bicicletas, vehículos) | `csc-sim/analitica.py` (servicio `analitica`) | interno 8098 |
+| Mesa de ayuda GLPI 11 + MariaDB (perfil `mesa`) | servicios `glpi`, `glpi-db`; `lab/glpi.sh`, `csc-sim/glpi_zbx.py` | 127.0.0.1:8092 |
 
 Etapas: 1 plataforma HA, 2 SNMP emulado + video RTSP, 3 alarmas a la bitácora, 4 analítica de video, 5 todos los módulos
 de Zabbix con datos (APM con ClickHouse, correo, usuarios, acciones, descubrimiento, web, mantenimientos, reportes PDF).
@@ -52,6 +53,14 @@ de Zabbix con datos (APM con ClickHouse, correo, usuarios, acciones, descubrimie
   Zabbix en `lab/marca/` (archivo montado: si se edita con `sed -i`, reiniciar `zabbix-web`). Las demos de fibra y anillo
   bajan el SLA simulado. La analítica histórica no pasa de 7 días por la compresión de TimescaleDB.
 
+- **GLPI (mesa de ayuda):** `lab/glpi.sh` lo configura todo y se puede repetir. Perfil de compose `mesa` (`COMPOSE_PROFILES=mesa` en
+  `.env`): sin él no arranca. Integración oficial de Zabbix (tipo de medio «GLPI», API clásica con app token + user token del
+  usuario `zabbix`, perfil Technician por defecto) y acción «CSC · Alarmas graves: tickets en GLPI» (alta o crítica, sin CSC-KPI ni
+  lo suprimido). Tokens y claves en `.env` (`GLPI_*`); GLPI cifra el user token con su llave, por eso se escribe con PHP dentro
+  del contenedor. GLPI va por HTTP interno: `{$HTTP.TLS.VERIFY:"GLPI"}` = none. Imagen fijada en 11.0.14 (la integración está
+  documentada para GLPI 11; hay GLPI 12). La zona horaria necesita un permiso que da root de MariaDB con la clave que dejó en su log.
+  No está en `docker-compose.nube.yml`.
+
 - **Nube:** `docker-compose.nube.yml` + `lab/nube/` (Caddy HTTPS, acceso básico en bitácora/mosaico/correo, `/v/` público), `lab/respaldo.sh` y `lab/restaurar.sh`, guía en `docs/despliegue-nube.md`. `POSTGRES_CLAVE` solo vale al crear la base. Con `ZBX_PASSWORD` distinta de la de fábrica, el simulador cambia la clave inicial de Admin.
 
 ## Pruebas
@@ -71,5 +80,6 @@ Pruebas de punta a punta: `lab/camara-real.sh off|on CAM-U101` (falla en la bit�
 - El autor de las notas de la bitácora lo envía el navegador, sin autenticación.
 - Zabbix muestra a la vez «Cámara sin conexión» y «Puerto de cámara caído» cuando cae un puerto (la bitácora ya las une).
 - Los videos llegan a 3 personas y la alerta de aglomeración salta con 5: para la demo, macro `{$PERSONAS.MAX}` = 1 en CAM-U101.
+- GLPI abre un ticket por alarma: una cámara caída abre hasta 3 (flujo, puerto y cámara). La bitácora ya las agrupa.
 - La analítica usa ~2 núcleos con `ANALITICA_INTERVALO_S` = 1,0 (antes 0,5 s y ~3,2 núcleos). Más de 1,6 s hace parpadear los
   recuadros (`DESFASE_MAX_S` = 0,8 en el mosaico). Con 1 s, los recuadros de autos rápidos (CAM-U078) son menos precisos.
