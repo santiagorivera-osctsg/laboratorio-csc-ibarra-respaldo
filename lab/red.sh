@@ -16,7 +16,13 @@ def vals(keys):
     for k in keys:
         for i in a.call("item.get", {"search": {"key_": k}, "startSearch": True, "monitored": True,
                                      "output": ["key_", "lastvalue", "lastclock"], "selectHosts": ["host"]}):
-            out[(i["hosts"][0]["host"], i["key_"])] = float(i["lastvalue"]) if i["lastclock"] != "0" else None
+            if i["lastclock"] == "0":
+                out[(i["hosts"][0]["host"], i["key_"])] = None
+                continue
+            try:
+                out[(i["hosts"][0]["host"], i["key_"])] = float(i["lastvalue"])
+            except ValueError:
+                pass            # ítems de texto (p. ej. descripción SNMP): no se usan en el resumen
     return out
 
 def ok(v, bueno=1):
