@@ -1,0 +1,80 @@
+/* theme-name: OSC */
+// Paleta de marca OSC para GLPI (montada en /var/glpi/files/_themes/osc.scss; lab/glpi.sh la deja por defecto).
+// Azul OSC #000086 en menú, botones y enlaces (texto blanco 16:1). El magenta #ff0057 solo en acentos (franja,
+// elemento activo, foco): con texto blanco no llega a 4.5:1, así que nunca va de fondo de texto.
+// Logos: lab/marca/img montados en /pics/osc/ (los mismos de Zabbix).
+
+:root[data-glpi-theme="osc"] {
+    --osc-azul: #000086;
+    --osc-azul-claro: #2a2ab0;
+    --osc-azul-oscuro: #00005e;
+    --osc-magenta: #ff0057;
+    --osc-franja: linear-gradient(90deg, var(--osc-azul) 0%, var(--osc-magenta) 100%);
+
+    --glpi-palette-color-1: #000086;
+    --glpi-palette-color-2: #fff;
+    --glpi-palette-color-3: #2a2ab0;
+    --glpi-palette-color-4: #ff0057;
+
+    --tblr-primary: #000086;
+    --tblr-primary-rgb: 0, 0, 134;
+    --tblr-primary-fg: #fff;
+    --tblr-primary-darken: #00005e;
+    --tblr-link-color: #000086;
+    --tblr-link-color-rgb: 0, 0, 134;
+    --tblr-link-hover-color: #2a2ab0;
+    --glpi-form-header-fg: #000086;
+    --glpi-form-header-border-color: #ff0057;
+
+    --glpi-mainmenu-bg: #000086;
+    --glpi-mainmenu-fg: #fff;
+    --glpi-mainmenu-fg-muted: #ffffffb3;
+    --glpi-mainmenu-active-bg: #00005e;
+    --glpi-helpdesk-header: #000086;
+    --glpi-helpdesk-tiles-section-bg: #00005e;
+    --glpi-helpdesk-tabs-section-bg: #00004a;
+
+    --glpi-logo-light: url("/pics/osc/osc-menu.svg");
+    --glpi-logo-light-reduced: url("/pics/osc/osc-menu-compacto.svg");
+    --glpi-logo-dark: url("/pics/osc/osc-login.svg");
+    --glpi-logo-dark-reduced: url("/pics/osc/osc-menu-compacto.svg");
+    --glpi-logo-dark-login: url("/pics/osc/osc-login.svg");
+    --glpi-logo-light-login: url("/pics/osc/osc-menu.svg");
+    --glpi-logo: var(--glpi-logo-light);
+    --glpi-logo-reduced: var(--glpi-logo-light-reduced);
+}
+
+// Franja de marca bajo la cabecera y en la pantalla de acceso
+:root[data-glpi-theme="osc"] header.navbar {      // solo la cabecera: el menú lateral también es .navbar
+    border-bottom: 0;
+    box-shadow: none;
+    background-image: linear-gradient(var(--tblr-bg-surface), var(--tblr-bg-surface)), var(--osc-franja);
+    background-size: 100% calc(100% - 4px), 100% 4px;
+    background-position: top, bottom;
+    background-repeat: no-repeat;
+}
+
+:root[data-glpi-theme="osc"] .page-anonymous .card-md {
+    position: relative;
+    overflow: hidden;
+}
+
+:root[data-glpi-theme="osc"] .page-anonymous .card-md::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background: var(--osc-franja);
+}
+
+// Elemento activo del menú: borde magenta (acento, sin texto encima)
+:root[data-glpi-theme="osc"] .sidebar .nav-link.active,
+:root[data-glpi-theme="osc"] .sidebar .dropdown-item.active {
+    box-shadow: inset 4px 0 0 var(--osc-magenta);
+}
+
+// Foco visible con el magenta de marca (navegación con teclado)
+:root[data-glpi-theme="osc"] :focus-visible {
+    outline: 2px solid var(--osc-magenta);
+    outline-offset: 2px;
+}

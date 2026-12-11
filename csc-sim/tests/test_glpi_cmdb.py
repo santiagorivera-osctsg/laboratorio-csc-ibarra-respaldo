@@ -1,0 +1,100 @@
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+
+import glpi_cmdb as c  # noqa: E402
+
+
+def host(nombre, grupos, tags=None, lat="0.35", lon="-78.12", ip="", visible=None, hostid="100"):
+    return {"hostid": hostid, "host": nombre, "name": visible or nombre,
+            "hostgroups": [{"name": g} for g in grupos],
+            "tags": [{"tag": k, "value": v} for k, v in (tags or {}).items()],
+            "interfaces": [{"ip": ip}] if ip else [],
+            "inventory": {"location_lat": lat, "location_lon": lon, "oob_ip": ""}}
+
+
+CAM = host("CAM-U101", ["CSC/Cámaras/Urbano", "CSC/Nodos por FDT/FDT-001"],
+           {"zona": "Urbano Centro", "tipo": "Domo fija 1080p", "servicio": "Videovigilancia"}, ip="100.64.0.2",
+           visible="CAM-U101 · Urbano Centro", hostid="11918")
+ONT = host("ONT-00002", ["CSC/Nodos de videovigilancia/ONT"], {"zona": "Urbano Centro", "camara": "CAM-U101"})
+
+
+class Clasificar(unittest.TestCase):
+    def test_camara_es_periferico_con_modelo_de_la_etiqueta(self):
+        self.assertEqual(c.clasificar(CAM), {"clase": "Peripheral", "tipo": "Cámara IP", "fabricante": None,
+                                             "modelo": "Domo fija 1080p"})
+
+    def test_ont_es_equipo_de_red_nokia(self):
+        r = c.clasificar(ONT)
+        self.assertEqual((r["clase"], r["fabricante"], r["modelo"]), ("NetworkEquipment", "Nokia", "G-010G-Q"))
+
+    def test_energia_por_prefijo(self):
+        self.assertEqual(c.clasificar(host("UPS-CSC-01", ["CSC/Energía"]))["tipo"], "UPS")
+        self.assertEqual(c.clasificar(host("RECT-SAI-01", ["CSC/Energía"]))["clase"], "PDU")
+        self.assertEqual(c.clasificar(host("AMB-DC-CSC", ["CSC/Energía"]))["clase"], "Peripheral")
+
+    def test_enlaces_son_lineas_y_almacenamiento_es_computador(self):
+        self.assertEqual(c.clasificar(host("ENL-ECU911", ["CSC/Red/Enlaces externos"]))["clase"], "Line")
+        self.assertEqual(c.clasificar(host("STG-NAS-01", ["CSC/Servidores/Video"]))["tipo"], "Almacenamiento de video")
+
+    def test_indicadores_y_grupos_ajenos_no_son_equipos(self):
+        self.assertIsNone(c.clasificar(host("CSC-KPI", ["CSC/Indicadores"])))
+        self.assertIsNone(c.clasificar(host("X", ["Otro grupo"])))
+
+
+class Ubicacion(unittest.TestCase):
+    def test_camara_switch_y_ont_comparten_el_nodo(self):
+        self.assertEqual(c.ruta_ubicacion(CAM, "Peripheral"), ["Ibarra", "Urbano Centro", "Nodo CAM-U101"])
+        self.assertEqual(c.ruta_ubicacion(ONT, "NetworkEquipment"), ["Ibarra", "Urbano Centro", "Nodo CAM-U101"])
+
+    def test_fdt_sitio_y_lineas(self):
+        fdt = host("FDT-001", ["CSC/Planta externa/FDT"])
+        self.assertEqual(c.ruta_ubicacion(fdt, "PassiveDCEquipment"), ["Ibarra", "Planta externa", "FDT-001"])
+        rtr = host("RTR-SAI-01", ["CSC/Red/Routers"], {"sitio": "Central San Antonio"})
+        self.assertEqual(c.ruta_ubicacion(rtr, "NetworkEquipment"), ["Ibarra", "Central San Antonio"])
+        self.assertIsNone(c.ruta_ubicacion(host("ENL-E01", ["CSC/Red/Enlaces IP-MPLS"]), "Line"))
+
+    def test_coordenadas_fuera_de_ecuador_se_ignoran(self):
+        self.assertEqual(c.coordenadas(CAM), (0.35, -78.12))
+        self.assertIsNone(c.coordenadas(host("Zabbix server", [], lat="56.97612", lon="24.16553")))
+        self.assertIsNone(c.coordenadas(host("X", [], lat="", lon="")))
+
+
+class Ficha(unittest.TestCase):
+    IDS = {("PeripheralType", "Cámara IP"): 1, ("PeripheralModel", "Domo fija 1080p"): 2,
+           ("State", "En servicio"): 3, ("State", "Con alarma activa"): 4,
+           "ubicacion": {"Ibarra > Urbano Centro > Nodo CAM-U101": 9}}
+
+    def test_campos_del_activo(self):
+        clase = {**c.clasificar(CAM), "estado": "Con alarma activa"}
+        f = c.ficha(CAM, clase, self.IDS)
+        self.assertEqual((f["name"], f["peripheraltypes_id"], f["peripheralmodels_id"], f["states_id"],
+                          f["locations_id"], f["otherserial"]), ("CAM-U101", 1, 2, 4, 9, "ZBX-11918"))
+        self.assertIn("IP de gestión: 100.64.0.2", f["comment"])
+        self.assertIn("filter_host=CAM-U101", f["comment"])
+
+    def test_diferencias_ignora_tipos_y_saltos_de_linea(self):
+        actual = {"name": "A", "states_id": 3, "comment": "x\r\ny"}
+        self.assertEqual(c.diferencias(actual, {"name": "A", "states_id": "3", "comment": "x\ny"}), {})
+        self.assertEqual(c.diferencias(actual, {"states_id": 4}), {"states_id": 4})
+
+
+class Tickets(unittest.TestCase):
+    def test_prefiere_el_codigo_del_host(self):
+        contenido = "&lt;p&gt;Equipo: CAM-U101 · Urbano Centro&lt;br&gt;Código: CAM-U101&lt;br&gt;Alarma: x&lt;/p&gt;"
+        self.assertEqual(c.nombre_en_ticket(contenido), "CAM-U101")
+
+    def test_tickets_antiguos_usan_el_nombre_visible(self):
+        self.assertEqual(c.nombre_en_ticket("<p>Inicio: hoy<br>Equipo: UPS centro de datos 40 kVA<br>Alarma: y</p>"),
+                         "UPS centro de datos 40 kVA")
+        self.assertIsNone(c.nombre_en_ticket("sin datos"))
+
+    def test_mensaje_original_de_zabbix_en_ingles(self):
+        contenido = "<dl><dd><b>Problem name:</b> x</dd><dd><b>Host:</b> CAM-U101 · Urbano Centro</dd></dl>"
+        self.assertEqual(c.nombre_en_ticket(contenido), "CAM-U101 · Urbano Centro")
+
+
+if __name__ == "__main__":
+    unittest.main()

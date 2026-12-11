@@ -41,6 +41,13 @@ lab/camara-real.sh off CAM-U101   # prueba: ticket en ~1 min; con «on» queda r
 Cada alarma alta o crítica de los equipos del CSC abre un ticket con la integración oficial de Zabbix 8; cuando Zabbix
 confirma la recuperación, el ticket queda resuelto. Usuario `glpi`, clave `GLPI_CLAVE` de `.env` (la crea el script).
 
+El servicio `glpi-cmdb` copia a GLPI, cada minuto, todo lo que Zabbix vigila: 495 equipos con su clase (cámaras como
+periféricos; ONT, switches PoE, OLT, routers y firewalls como equipos de red; servidores, FDT, energía y enlaces), el árbol
+de ubicaciones con coordenadas (Ibarra > zona > nodo de cada cámara), los 13 servicios de negocio como appliances con sus
+equipos y el estado «Con alarma activa» mientras haya una alarma alta o crítica. Cada ticket queda vinculado a su equipo.
+Zabbix es la fuente: lo que se edite a mano en esos activos se sobrescribe. GLPI usa la paleta y el logo de OSC
+(`lab/glpi/osc.scss`, logos de `lab/marca/img`).
+
 ## Nube
 
 Guía de despliegue con HTTPS, claves propias y respaldo diario: [docs/despliegue-nube.md](docs/despliegue-nube.md) (`lab/nube/instalar.sh`).

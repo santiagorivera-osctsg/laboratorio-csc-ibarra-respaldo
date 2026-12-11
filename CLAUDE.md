@@ -16,6 +16,7 @@ Repo GitHub privado `santiagorivera-osctsg/laboratorio-csc-ibarra` (rama `main`)
 | Mosaico de las 5 cámaras con recuadros | `lab/mosaico/` (servicio `mosaico`) | 127.0.0.1:8090 |
 | Analítica (personas, bicicletas, vehículos) | `csc-sim/analitica.py` (servicio `analitica`) | interno 8098 |
 | Mesa de ayuda GLPI 11 + MariaDB (perfil `mesa`) | servicios `glpi`, `glpi-db`; `lab/glpi.sh`, `csc-sim/glpi_zbx.py` | 127.0.0.1:8092 |
+| Inventario de GLPI desde Zabbix (perfil `mesa`) | `csc-sim/glpi_cmdb.py` (servicio `glpi-cmdb`, cada 60 s) | interno |
 
 Etapas: 1 plataforma HA, 2 SNMP emulado + video RTSP, 3 alarmas a la bitácora, 4 analítica de video, 5 todos los módulos
 de Zabbix con datos (APM con ClickHouse, correo, usuarios, acciones, descubrimiento, web, mantenimientos, reportes PDF).
@@ -60,6 +61,10 @@ de Zabbix con datos (APM con ClickHouse, correo, usuarios, acciones, descubrimie
   del contenedor. GLPI va por HTTP interno: `{$HTTP.TLS.VERIFY:"GLPI"}` = none. Imagen fijada en 11.0.14 (la integración está
   documentada para GLPI 11; hay GLPI 12). La zona horaria necesita un permiso que da root de MariaDB con la clave que dejó en su log.
   No está en `docker-compose.nube.yml`.
+  Inventario (`glpi-cmdb`, usuario `cmdb` con perfil Admin y `GLPI_CMDB_TOKEN`): Zabbix es la fuente; el activo se llama
+  como el host técnico y no se borra si el host desaparece. Tickets vinculados por la línea «Código: {HOST.HOST}» del
+  mensaje (los antiguos, por «Equipo:» o «Host:»). Marca OSC: paleta `lab/glpi/osc.scss` montada en `_themes` y logos de
+  `lab/marca/img` en `/pics/osc/`; tras editarla, `bin/console cache:clear`. El magenta nunca va de fondo de texto (contraste).
 
 - **Nube:** `docker-compose.nube.yml` + `lab/nube/` (Caddy HTTPS, acceso básico en bitácora/mosaico/correo, `/v/` público), `lab/respaldo.sh` y `lab/restaurar.sh`, guía en `docs/despliegue-nube.md`. `POSTGRES_CLAVE` solo vale al crear la base. Con `ZBX_PASSWORD` distinta de la de fábrica, el simulador cambia la clave inicial de Admin.
 

@@ -33,7 +33,7 @@ def parametros_glpi(actuales, url, app_token, user_token):
 
 
 APERTURA = {"default_msg": 0, "subject": "Alarma grave: {EVENT.NAME}",       # el nombre de la severidad en Zabbix está en inglés
-            "message": "Inicio: {EVENT.DATE} {EVENT.TIME}\nEquipo: {HOST.NAME}\nAlarma: {EVENT.NAME}\n"
+            "message": "Inicio: {EVENT.DATE} {EVENT.TIME}\nEquipo: {HOST.NAME}\nCódigo: {HOST.HOST}\nAlarma: {EVENT.NAME}\n"
                        "Severidad: {EVENT.SEVERITY}\nDato: {EVENT.OPDATA}\nEvento de Zabbix: {EVENT.ID}"}
 CIERRE = {"default_msg": 0, "subject": "Resuelta en {EVENT.DURATION}: {EVENT.NAME}",
           "message": "Zabbix confirmó la recuperación el {EVENT.RECOVERY.DATE} a las {EVENT.RECOVERY.TIME} "

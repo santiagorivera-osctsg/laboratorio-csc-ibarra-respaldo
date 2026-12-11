@@ -3,7 +3,8 @@
 #   lab/glpi.sh            configura todo
 #   lab/glpi.sh estado     tickets abiertos por Zabbix
 # Claves en .env (las crea si faltan): GLPI_DB_CLAVE, GLPI_CLAVE (usuario glpi, administrador), GLPI_ZABBIX_CLAVE,
-# GLPI_APP_TOKEN y GLPI_USER_TOKEN (los usa la integración de Zabbix). Nunca se muestran.
+# GLPI_APP_TOKEN y GLPI_USER_TOKEN (los usa la integración de Zabbix) y GLPI_CMDB_TOKEN (inventario desde Zabbix,
+# servicio glpi-cmdb). Nunca se muestran.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -12,7 +13,7 @@ consola() { docker compose exec -T -u www-data glpi php /var/www/glpi/bin/consol
 clave() {   # usuario, variable de .env. GLPI rechaza repetir una clave reciente: entonces ya está puesta.
   local r; r=$(docker compose exec -T -u www-data -e P="$(valor "$2")" glpi \
     sh -c "php /var/www/glpi/bin/console --no-interaction user:reset_password $1 -p \"\$P\"" 2>&1) && return 0
-  grep -q "used too recently" <<<"$r" && return 0
+  grep -Eq "used too recently|usó muy recientemente" <<<"$r" && return 0    # el mensaje sale en el idioma de GLPI
   echo "no se pudo poner la clave de $1: $(grep -v '^$' <<<"$r" | head -2)"; return 1
 }
 
@@ -24,7 +25,7 @@ if [ "${1:-}" = "estado" ]; then
   exit 0
 fi
 
-for v in GLPI_DB_CLAVE GLPI_CLAVE GLPI_ZABBIX_CLAVE GLPI_APP_TOKEN GLPI_USER_TOKEN; do
+for v in GLPI_DB_CLAVE GLPI_CLAVE GLPI_ZABBIX_CLAVE GLPI_APP_TOKEN GLPI_USER_TOKEN GLPI_CMDB_TOKEN; do
   [ -n "$(valor $v)" ] || { echo "$v=$(openssl rand -hex 20)" >> .env; echo "· $v creada en .env"; }
 done
 
@@ -41,6 +42,9 @@ done
 consola config:set enable_api_login_credentials 0 >/dev/null
 consola config:set enable_api_login_external_token 1 >/dev/null
 consola config:set url_base http://localhost:8092 >/dev/null
+consola config:set palette osc >/dev/null                      # marca OSC por defecto (lab/glpi/osc.scss)
+consola config:set language es_ES >/dev/null                   # interfaz en español
+consola config:set is_demo_dashboards 0 >/dev/null              # panel con datos reales, no los de demostración
 
 # Hora de Ecuador: GLPI guarda en UTC y muestra en la zona configurada. Necesita leer las zonas de MariaDB: ese permiso
 # lo da root, cuya clave aleatoria dejó la imagen en su log al instalar (se usa dentro del contenedor, no se muestra).
@@ -59,11 +63,17 @@ docker compose exec -T -u www-data -e P="$(valor GLPI_ZABBIX_CLAVE)" glpi \
   sh -c 'php /var/www/glpi/bin/console --no-interaction user:create zabbix -p "$P"' >/dev/null 2>&1 || clave zabbix GLPI_ZABBIX_CLAVE
 tecnico=$(docker compose exec -T glpi-db sh -c 'mariadb -N -uglpi -p"$MARIADB_PASSWORD" glpi -e "SELECT id FROM glpi_profiles WHERE name=\"Technician\""')
 consola user:grant zabbix -p "$tecnico" -r >/dev/null 2>&1 || true     # falla si ya lo tiene: no es error
+# Usuario del inventario (servicio glpi-cmdb): perfil Admin para crear ubicaciones y tipos. Solo entra con su token.
+docker compose exec -T -u www-data -e P="$(openssl rand -hex 24)" glpi \
+  sh -c 'php /var/www/glpi/bin/console --no-interaction user:create cmdb -p "$P"' >/dev/null 2>&1 || true
+admin=$(docker compose exec -T glpi-db sh -c 'mariadb -N -uglpi -p"$MARIADB_PASSWORD" glpi -e "SELECT id FROM glpi_profiles WHERE name=\"Admin\""')
+consola user:grant cmdb -p "$admin" -r >/dev/null 2>&1 || true
 
 # Tokens cifrados con la llave de GLPI. El cliente de la API solo acepta la red interna de los contenedores.
 red=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.NetworkID}}{{end}}' "$(docker compose ps -q glpi)")
 subred=$(docker network inspect -f '{{range .IPAM.Config}}{{.Subnet}}{{end}}' "$red")
-docker compose exec -T -u www-data -e SUBRED="$subred" -e PERFIL="$tecnico" -e APP="$(valor GLPI_APP_TOKEN)" -e USR="$(valor GLPI_USER_TOKEN)" glpi php -r '
+docker compose exec -T -u www-data -e SUBRED="$subred" -e PERFIL="$tecnico" -e APP="$(valor GLPI_APP_TOKEN)" -e USR="$(valor GLPI_USER_TOKEN)" \
+  -e ADMIN="$admin" -e CMDB="$(valor GLPI_CMDB_TOKEN)" glpi php -r '
   $k = file_get_contents("/var/glpi/config/glpicrypt.key");
   $cifrar = function ($s) use ($k) {
     $n = random_bytes(SODIUM_CRYPTO_AEAD_XCHACHA20POLY1305_IETF_NPUBBYTES);
@@ -75,6 +85,9 @@ docker compose exec -T -u www-data -e SUBRED="$subred" -e PERFIL="$tecnico" -e A
   $t = $cifrar(getenv("USR"));
   $perfil = (int)getenv("PERFIL");      // perfil por defecto: la API inicia sesión con él (Self-Service no resuelve tickets)
   $q = $db->prepare("UPDATE glpi_users SET api_token=?, api_token_date=NOW(), profiles_id=? WHERE name=\"zabbix\"");
+  $q->bind_param("si", $t, $perfil); $q->execute();
+  $t = $cifrar(getenv("CMDB")); $perfil = (int)getenv("ADMIN");
+  $q = $db->prepare("UPDATE glpi_users SET api_token=?, api_token_date=NOW(), profiles_id=? WHERE name=\"cmdb\"");
   $q->bind_param("si", $t, $perfil); $q->execute();
   $nombre = "Zabbix (red interna del laboratorio)"; $a = $cifrar(getenv("APP"));
   $q = $db->prepare("SELECT id FROM glpi_apiclients WHERE name=?"); $q->bind_param("s", $nombre); $q->execute();
@@ -92,4 +105,5 @@ echo "· GLPI asegurado: API solo con tokens desde ${subred}, usuarios de demost
 
 docker compose exec -T -e GLPI_APP_TOKEN="$(valor GLPI_APP_TOKEN)" -e GLPI_USER_TOKEN="$(valor GLPI_USER_TOKEN)" \
   csc-sim python - < csc-sim/glpi_zbx.py          # por stdin: no hace falta reconstruir la imagen de csc-sim
+docker compose up -d --build glpi-cmdb           # inventario de GLPI desde Zabbix (equipos, servicios, tickets)
 echo "Listo: GLPI en http://localhost:8092 (usuario glpi, clave GLPI_CLAVE de .env). Prueba: lab/camara-real.sh off CAM-U101"

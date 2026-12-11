@@ -215,6 +215,22 @@ services:
     restart: unless-stopped
 
   # ---------------- Mesa de ayuda · GLPI (Zabbix abre y resuelve tickets con su integración oficial)
+  glpi-cmdb:              # inventario de GLPI desde Zabbix y tickets vinculados a su equipo (csc-sim/glpi_cmdb.py)
+    build: ./csc-sim
+    profiles: [mesa]
+    command: ["python", "-u", "glpi_cmdb.py"]
+    environment:
+      ZBX_URL: http://zabbix-web:8080/api_jsonrpc.php
+      ZBX_USER: ${ZBX_USER:-Admin}
+      ZBX_PASSWORD: ${ZBX_PASSWORD:-zabbix}
+      GLPI_URL: http://glpi
+      GLPI_APP_TOKEN: ${GLPI_APP_TOKEN:-}
+      GLPI_CMDB_TOKEN: ${GLPI_CMDB_TOKEN:-}
+      TZ: America/Guayaquil
+    networks: [core]
+    depends_on: [zabbix-web, glpi]
+    restart: unless-stopped
+
   glpi-db:
     image: mariadb:11.4
     profiles: [mesa]                      # lab/glpi.sh activa el perfil (COMPOSE_PROFILES=mesa en .env)
@@ -241,6 +257,8 @@ services:
     volumes:
       - glpi-datos:/var/glpi
       - ./lab/glpi/zona-horaria.ini:/usr/local/etc/php/conf.d/zz-zona-horaria.ini:ro
+      - ./lab/glpi/osc.scss:/var/glpi/files/_themes/osc.scss:ro   # paleta de marca OSC
+      - ./lab/marca/img:/var/www/glpi/public/pics/osc:ro            # logos OSC (los mismos de Zabbix)
     ports:
       - "127.0.0.1:8092:80"      # solo esta Mac
     networks: [core]
